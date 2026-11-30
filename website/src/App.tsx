@@ -746,7 +746,7 @@ function App() {
                     </p>
 
                     <div className="mark-explanation-grid">
-                      {quizItem.syllables.map((syllable, index) => {
+                      {quizItem.syllables.map((_, index) => {
                         const accent = expectedAccent(index)
                         const sourceChunk = quizItem.sourceMarkedSyllables[index]
                         const visiblyMarked =
