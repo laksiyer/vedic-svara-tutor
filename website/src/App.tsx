@@ -3,6 +3,7 @@ import './App.css'
 import ReadingLesson from './ReadingLesson'
 import RecoveryLesson from './RecoveryLesson'
 import FlowLesson from './FlowLesson'
+import DirghaLesson from './DirghaLesson'
 import {
   lessonOneExercises,
   positionLabels,
@@ -195,7 +196,7 @@ function App() {
             <span className="brand-mark" lang="sa">ॐ</span>
             <span>Vedic Svara Tutor</span>
           </div>
-          <span className="lesson-label">Lessons 01–05</span>
+          <span className="lesson-label">Lessons 01–06</span>
         </nav>
 
         <div className="hero-content">
@@ -225,7 +226,7 @@ function App() {
                 <p className="section-kicker">Course map</p>
                 <h2>From finding the udātta to reading real Vedic text.</h2>
               </div>
-              <span className="course-progress">Lessons 1–5 available</span>
+              <span className="course-progress">Lessons 1–6 available</span>
             </div>
 
             <div className="course-map-grid">
@@ -264,6 +265,7 @@ function App() {
                   <small>प्रचयः, सन्नतरः, एकश्रुतिः, and phrase flow.</small>
                 </span>
               </a>
+              <a className="course-map-item current" href="#dirgha-svarita"><span className="course-map-number">06</span><span><strong>Extended svarita</strong><small>दीर्घस्वरितः and special nasal signs.</small></span></a>
             </div>
           </div>
 
@@ -818,6 +820,7 @@ function App() {
       <ReadingLesson />
       <RecoveryLesson />
       <FlowLesson />
+      <DirghaLesson />
 
       <section className="lesson-section tradition-section">
         <div className="tradition-card">
@@ -879,7 +882,7 @@ function App() {
 
       <footer>
         <span>Vedic Svara Tutor</span>
-        <span>Lessons 01–05 · Find, derive, read, recover, and connect</span>
+        <span>Lessons 01–06 · Find, derive, read, recover, connect, and extend</span>
       </footer>
     </main>
   )
