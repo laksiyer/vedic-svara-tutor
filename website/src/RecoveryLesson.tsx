@@ -17,7 +17,7 @@ function explain(item: LessonOneExercise) {
   const u = item.udattaIndex
   const s = item.sourceMarkedSyllables[u]
   if (u === item.syllables.length - 1) return `The earlier syllables have lower marks. The final unmarked tile ${s} is the udātta in this pattern.`
-  return `The upper mark on ${item.sourceMarkedSyllables[u + 1]} is a derived svarita. The preceding unmarked tile ${s} is the udātta. ${u + 2 < item.syllables.length ? 'The subsequent unmarked tiles are anudātta, not additional udāttas.' : ''}`
+  return `The upper mark on ${item.sourceMarkedSyllables[u + 1]} is a derived svarita. The preceding unmarked tile ${s} is the udātta. ${u + 2 < item.syllables.length ? 'The subsequent unmarked tiles are pracaya (underlying anudātta), not additional udāttas in this isolated pattern.' : ''}`
 }
 
 export default function RecoveryLesson() {
@@ -44,7 +44,7 @@ export default function RecoveryLesson() {
       <p className="section-kicker">Three ordinary patterns</p>
       <div className="recovery-rules">
         {[
-          ['धन्व॑ने', 'ध', 'An ordinary derived svarita follows the udātta. Look immediately before the upper mark. The unmarked ने is anudātta.'],
+          ['धन्व॑ने', 'ध', 'An ordinary derived svarita follows the udātta. Look immediately before the upper mark. The unmarked ने is pracaya (underlying anudātta) in this isolated pattern.'],
           ['अ॒रु॒णः', 'णः', 'When all earlier tiles have lower marks and the final tile is unmarked, the final tile is the udātta in this pattern.'],
           ['रु॒द्र॒', 'None', 'When every tile has a lower mark, this pada has no udātta in its present context.'],
         ].map(([word, u, rule]) => <div className="reading-legend-item" key={word}>
@@ -71,8 +71,8 @@ export default function RecoveryLesson() {
           <div className="reading-tiles">{item.sourceMarkedSyllables.map((s,i) => {
             const mark = writtenMark(s)
             const isU = i === item.udattaIndex
-            const label = isU ? 'उदात्त' : mark === 'upper' ? 'स्वरित' : 'अनुदात्त'
-            return <div key={i} className={`reading-tile recovery-result ${isU ? 'recovery-u' : mark === 'upper' ? 'recovery-s' : 'recovery-a'}`}><span className="reading-glyph" lang="sa">{s}</span><strong lang="sa">{label}</strong>{label === 'अनुदात्त' && <small>{mark === 'lower' ? 'Marked' : 'Unmarked'}</small>}</div>
+            const label = isU ? 'उदात्त' : mark === 'upper' ? 'स्वरित' : mark === 'none' ? 'प्रचय' : 'अनुदात्त'
+            return <div key={i} className={`reading-tile recovery-result ${isU ? 'recovery-u' : mark === 'upper' ? 'recovery-s' : mark === 'none' ? 'derive-pracaya' : 'recovery-a'}`}><span className="reading-glyph" lang="sa">{s}</span><strong lang="sa">{label}</strong>{label === 'अनुदात्त' && <small>{mark === 'lower' ? 'Marked' : 'Unmarked'}</small>}</div>
           })}</div><p>{explain(item)}</p>
         </div>}
         <div className="quiz-actions"><button className="reading-option" type="button" onClick={reset}>Reset</button>{correct ? <button className="reveal-button" type="button" onClick={next}>{index === questions.length - 1 ? 'Finish lesson' : 'Next pada'}</button> : <button className="reveal-button" type="button" disabled={choice === undefined} onClick={() => setChecked(true)}>Check answer</button>}</div>

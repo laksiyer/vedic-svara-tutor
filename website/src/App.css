@@ -1418,3 +1418,6 @@ footer {
 .recovery-a { color:var(--indigo); background:#e8e6e0; }
 .recovery-s { color:var(--gold); background:#f4e9d5; }
 @media(max-width:700px){.recovery-rules{grid-template-columns:1fr;}}
+
+.pracaya-text { color: #56796b; }
+.derive-pracaya { color: #56796b !important; background: #e1eae3 !important; border-color: #a9bfb0; }

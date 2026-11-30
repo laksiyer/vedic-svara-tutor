@@ -3,7 +3,7 @@ import { lessonOneExercises } from './lesson1Exercises'
 
 type WrittenMark = 'none' | 'lower' | 'upper' | 'double'
 const options: { id: WrittenMark; label: string; sample: string; meaning: string }[] = [
-  { id: 'none', label: 'Unmarked', sample: 'अ', meaning: 'May be udātta or an unmarked anudātta. Context matters.' },
+  { id: 'none', label: 'Unmarked', sample: 'अ', meaning: 'May be udātta or pracaya (underlying anudātta). Context matters.' },
   { id: 'lower', label: 'Lower mark', sample: 'अ॒', meaning: 'Marked anudātta.' },
   { id: 'upper', label: 'Single upper mark', sample: 'अ॑', meaning: 'Svarita in these examples.' },
   { id: 'double', label: 'Double upper mark', sample: 'अ᳚', meaning: 'Dīrgha-svarita. Recognize its sign now; its derivation comes later.' },
@@ -62,11 +62,11 @@ export default function ReadingLesson() {
         <p className="section-kicker">Worked example · TS 4.5.1.1</p>
         <div className="reading-full" lang="sa">धन्व॑ने</div>
         <div className="reading-example-grid">
-          {[['ध', 'Unmarked', 'उदात्त'], ['न्व॑', 'Single upper mark', 'स्वरित'], ['ने', 'Unmarked', 'अनुदात्त']].map(([s, mark, accent]) => <div key={s}>
+          {[['ध', 'Unmarked', 'उदात्त'], ['न्व॑', 'Single upper mark', 'स्वरित'], ['ने', 'Unmarked', 'प्रचय']].map(([s, mark, accent]) => <div key={s}>
             <span className="reading-glyph" lang="sa">{s}</span><strong>{mark}</strong><span lang="sa">{accent}</span>
           </div>)}
         </div>
-        <p>ध and ने have the same written status, but different accents. न्व॑ is the derived svarita. In this simple pattern, the final anudātta is unmarked.</p>
+        <p>ध and ने have the same written status, but different accents. न्व॑ is the derived svarita. In this isolated pattern, the final underlying anudātta is pracaya.</p>
         <p className="reading-question">Does the absence of a mark, by itself, establish udātta?</p>
         <div className="reading-concept-options">{['Yes', 'No'].map(answer => <button key={answer} type="button" className={`reading-option ${concept === answer ? 'reading-selected' : ''}`} onClick={() => setConcept(answer)} aria-pressed={concept === answer}>{answer}</button>)}</div>
         {concept && <p role="status" className={`quiz-feedback ${concept === 'No' ? 'correct' : 'incorrect'}`}>{concept === 'No' ? 'Correct. An unmarked syllable can also be anudātta.' : 'Look again at ध and ने. Both are unmarked, but their accents differ.'}</p>}
