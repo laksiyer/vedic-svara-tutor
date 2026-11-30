@@ -1,0 +1,13 @@
+RUDRAM ACCENT SOURCE POLICY
+
+Canonical machine-readable source:
+- User-supplied Baraha Pada-pāṭha text.
+
+Use:
+- Baraha source determines accent semantics.
+- Curated Devanāgarī Pada-pāṭha is used as a visual/textual cross-check.
+- Navapadaśayyā is used for accent-position classification.
+- Browser rendering must never rely on a Unicode combining Vedic mark after visarga.
+- Visarga accent is rendered from Baraha metadata with CSS.
+
+Do not expose source affiliation details publicly unless the user later requests it.
