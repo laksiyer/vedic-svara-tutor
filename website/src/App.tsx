@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import './App.css'
 import ReadingLesson from './ReadingLesson'
 import RecoveryLesson from './RecoveryLesson'
+import FlowLesson from './FlowLesson'
 import {
   lessonOneExercises,
   positionLabels,
@@ -26,21 +27,21 @@ interface Syllable {
 
 const accentInformation = [
   {
-    name: 'उदात्त',
+    name: 'उदात्तः',
     accent: 'udatta' as const,
     symbol: 'मध्य',
     description:
       'The primary accent from which the surrounding pattern is derived. In the usual Devanāgarī notation, it is left unmarked.',
   },
   {
-    name: 'अनुदात्त',
+    name: 'अनुदात्तः',
     accent: 'anudatta' as const,
     symbol: 'नीच',
     description:
       'The lower accent. In traditional notation, the relevant vowel-bearing syllable is marked below.',
   },
   {
-    name: 'स्वरित',
+    name: 'स्वरितः',
     accent: 'svarita' as const,
     symbol: 'उच्च',
     description:
@@ -83,9 +84,9 @@ const stageInformation = [
 
 const filterOptions: { value: 'all' | AccentPosition; label: string }[] = [
   { value: 'all', label: 'All examples' },
-  { value: 'initial', label: 'आद्य उदात्तम्' },
-  { value: 'medial', label: 'मध्य उदात्तम्' },
-  { value: 'final', label: 'अन्त उदात्तम्' },
+  { value: 'initial', label: 'आद्युदात्तम्' },
+  { value: 'medial', label: 'मध्योदात्तम्' },
+  { value: 'final', label: 'अन्तोदात्तम्' },
   { value: 'all-anudatta', label: 'सर्वानुदात्तम्' },
 ]
 
@@ -194,7 +195,7 @@ function App() {
             <span className="brand-mark" lang="sa">ॐ</span>
             <span>Vedic Svara Tutor</span>
           </div>
-          <span className="lesson-label">Lessons 01–03</span>
+          <span className="lesson-label">Lessons 01–05</span>
         </nav>
 
         <div className="hero-content">
@@ -224,7 +225,7 @@ function App() {
                 <p className="section-kicker">Course map</p>
                 <h2>From finding the udātta to reading real Vedic text.</h2>
               </div>
-              <span className="course-progress">Lessons 1–4 available</span>
+              <span className="course-progress">Lessons 1–5 available</span>
             </div>
 
             <div className="course-map-grid">
@@ -256,14 +257,13 @@ function App() {
                   <small>Infer udātta from visible anudātta and svarita marks.</small>
                 </span>
               </a>
-              <div className="course-map-item upcoming">
+              <a className="course-map-item current" href="#accent-flow">
                 <span className="course-map-number">05</span>
                 <span>
-                  <strong>After svarita</strong>
-                  <small>प्रचय, सन्नतर, एकश्रुति, and phrase flow.</small>
-                  <em>Upcoming</em>
+                  <strong>Accent flow</strong>
+                  <small>प्रचयः, सन्नतरः, एकश्रुतिः, and phrase flow.</small>
                 </span>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -307,14 +307,14 @@ function App() {
             {learningMode && (
               <>
                 <div className="learning-key">
-                  <span><i className="key-dot anudatta-dot" />अनुदात्त</span>
-                  <span><i className="key-dot udatta-dot" />उदात्त</span>
-                  <span><i className="key-dot svarita-dot" />स्वरित</span>
-                  <span><i className="key-dot ekashruti-dot" />एकश्रुति</span>
+                  <span><i className="key-dot anudatta-dot" />अनुदात्तः</span>
+                  <span><i className="key-dot udatta-dot" />उदात्तः</span>
+                  <span><i className="key-dot svarita-dot" />स्वरितः</span>
+                  <span><i className="key-dot ekashruti-dot" />एकश्रुतिः</span>
                 </div>
                 <p className="mantra-note">
-                  After the स्वरित on <strong lang="sa">प॑</strong>, the
-                  following unmarked stretch continues in एकश्रुति until the
+                  After the स्वरितः on <strong lang="sa">प॑</strong>, the
+                  following unmarked stretch continues in एकश्रुतिः until the
                   next accent condition changes the flow.
                 </p>
               </>
@@ -420,17 +420,17 @@ function App() {
             {derivationStage === 3 && (
               <div className="rule-reveal">
                 <div className="rule-formula">
-                  <span className="udatta-rule">उदात्त</span>
+                  <span className="udatta-rule">उदात्तः</span>
                   <span>+</span>
-                  <span className="anudatta-rule">अनुदात्त</span>
+                  <span className="anudatta-rule">अनुदात्तः</span>
                   <span>→</span>
-                  <span className="udatta-rule">उदात्त</span>
+                  <span className="udatta-rule">उदात्तः</span>
                   <span>+</span>
-                  <span className="svarita-rule">स्वरित</span>
+                  <span className="svarita-rule">स्वरितः</span>
                 </div>
                 <p>
                   Therefore the complete pattern is
-                  <strong> अनुदात्त–उदात्त–स्वरित</strong>.
+                  <strong> अनुदात्तः–उदात्तः–स्वरितः</strong>.
                 </p>
                 <p className="traditional-result" lang="sa">दे॒वता॑</p>
               </div>
@@ -464,9 +464,9 @@ function App() {
           <p className="section-number">02</p>
           <div>
             <p className="section-kicker">A key notation lesson</p>
-            <h2>Unmarked does not automatically mean udātta.</h2>
+            <h2><span lang="sa">प्रचयः</span> · Pracaya</h2>
             <p>
-              Stay with a single pada first. In traditional Vedic Devanāgarī,
+              Pracaya is an anudātta after svarita that acquires a level tone under the applicable recitation rules. It is normally unmarked. In traditional Vedic Devanāgarī,
               both an udātta and some anudātta syllables may appear without a
               visible accent mark.
             </p>
@@ -481,17 +481,17 @@ function App() {
           <div className="single-word-breakdown">
             <div className="single-word-part">
               <span className="single-word-akshara udatta-text" lang="sa">ध</span>
-              <strong lang="sa">उदात्त</strong>
+              <strong lang="sa">उदात्तः</strong>
               <small>unmarked</small>
             </div>
             <div className="single-word-part">
               <span className="single-word-akshara svarita-text" lang="sa">न्व॑</span>
-              <strong lang="sa">स्वरित</strong>
+              <strong lang="sa">स्वरितः</strong>
               <small>marked above</small>
             </div>
             <div className="single-word-part">
               <span className="single-word-akshara pracaya-text" lang="sa">ने</span>
-              <strong lang="sa">प्रचय</strong>
+              <strong lang="sa">प्रचयः</strong>
               <small>Underlying anudātta · unmarked</small>
             </div>
           </div>
@@ -503,11 +503,11 @@ function App() {
             </p>
           </div>
 
-          <p className="later-preview"><strong lang="sa">प्रचय</strong> (Pracaya): an anudātta after svarita, normally left unmarked and recited at udātta pitch in the Taittirīya rule.</p>
+          <p className="later-preview"><strong lang="sa">प्रचयः</strong> (Pracaya): an anudātta after svarita, normally left unmarked and recited at udātta pitch in the Taittirīya rule.</p>
           <details className="later-preview">
             <summary>Technical note and source</summary>
             <p lang="sa">स्वरितात्संहितायामनुदात्तानां प्रचय उदात्तश्रुतिः । नोदात्तस्वरितपरः ।</p>
-            <p>Taittirīya Prātiśākhya 21.10–11. In continuous recitation, the immediately preceding anudātta before a new udātta or svarita is excluded from pracaya. The green tile illustrates the ordinary isolated pattern, not an invariant accent across word boundaries. Lesson 5 will examine context and initial low sequences.</p>
+            <p>Taittirīya Prātiśākhya 21.10–11. In continuous recitation, the immediately preceding anudātta before a new udātta or svarita is excluded from pracaya. The green tile illustrates the ordinary isolated pattern, not an invariant accent across word boundaries. Lesson 5 examines context and initial low sequences.</p>
             <a href="https://titus.uni-frankfurt.de/texte/etcs/ind/aind/ved/yvs/tp/tp021.htm" target="_blank" rel="noreferrer">Read the source rules</a>
           </details>
         </div>
@@ -657,8 +657,8 @@ function App() {
           ) : (
             <>
               <div className="derive-instruction">
-                <span className="derive-pill udatta-pill">उदात्त is fixed</span>
-                <span>Click each remaining syllable to cycle through marked अनुदात्त, unmarked अनुदात्त (प्रचय in these patterns), and स्वरित.</span>
+                <span className="derive-pill udatta-pill">उदात्तः is fixed</span>
+                <span>Click each remaining syllable to cycle through marked अनुदात्तः, unmarked अनुदात्तः (प्रचयः in these patterns), and स्वरितः.</span>
               </div>
 
               <div className="quiz-word derivation-quiz-word" lang="sa">
@@ -691,11 +691,11 @@ function App() {
                       </span>
                       <small>
                         {isUdatta
-                          ? 'उदात्त'
+                          ? 'उदात्तः'
                           : chosen?.startsWith('anudatta')
-                            ? (chosen === 'anudatta-unmarked' ? 'प्रचय' : 'अनुदात्त')
+                            ? (chosen === 'anudatta-unmarked' ? 'प्रचयः' : 'अनुदात्तः')
                             : chosen === 'svarita'
-                              ? 'स्वरित'
+                              ? 'स्वरितः'
                               : 'Choose'}
                       </small>
                       {!isUdatta && chosen?.startsWith('anudatta') && (
@@ -760,10 +760,10 @@ function App() {
                             <span className="mark-example" lang="sa">{sourceChunk}</span>
                             <strong lang="sa">
                               {accent === 'udatta'
-                                ? 'उदात्त'
+                                ? 'उदात्तः'
                                 : accent === 'svarita'
-                                  ? 'स्वरित'
-                                  : !visiblyMarked ? 'प्रचय' : 'अनुदात्त'}
+                                  ? 'स्वरितः'
+                                  : !visiblyMarked ? 'प्रचयः' : 'अनुदात्तः'}
                             </strong>
                             <small>
                               {accent === 'udatta'
@@ -817,6 +817,7 @@ function App() {
 
       <ReadingLesson />
       <RecoveryLesson />
+      <FlowLesson />
 
       <section className="lesson-section tradition-section">
         <div className="tradition-card">
@@ -826,9 +827,9 @@ function App() {
           </div>
           <div className="tradition-copy">
             <p>
-              The concepts of <span lang="sa">उदात्त</span>,{' '}
-              <span lang="sa">अनुदात्त</span>, and{' '}
-              <span lang="sa">स्वरित</span> belong to the wider tradition of
+              The concepts of <span lang="sa">उदात्तः</span>,{' '}
+              <span lang="sa">अनुदात्तः</span>, and{' '}
+              <span lang="sa">स्वरितः</span> belong to the wider tradition of
               Vedic accent.
             </p>
             <p>
@@ -868,7 +869,7 @@ function App() {
           </h2>
           <p>
             You have learned to find, derive, read, and recover the accents.
-            Lesson 5 will explore what happens after स्वरित.
+            You have also begun to explore accent flow in continuous recitation.
           </p>
           <a className="primary-action dark-action" href="#practice">
             Practice again <span aria-hidden="true">↑</span>
@@ -878,7 +879,7 @@ function App() {
 
       <footer>
         <span>Vedic Svara Tutor</span>
-        <span>Lessons 01–04 · Find, derive, read, and recover</span>
+        <span>Lessons 01–05 · Find, derive, read, recover, and connect</span>
       </footer>
     </main>
   )

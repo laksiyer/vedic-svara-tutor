@@ -15,7 +15,7 @@ export interface LessonOneExercise {
 }
 
 export const lessonOneExercises: LessonOneExercise[] = [
-  // आद्य उदात्तम्
+  // आद्युदात्तम्
   {
     id: 'namah', word: 'नमः', syllables: ['न', 'मः'],
     sourceMarkedSyllables: ['न', 'मः॑'], markedPadaPatha: 'नमः॑',
@@ -74,7 +74,7 @@ export const lessonOneExercises: LessonOneExercise[] = [
     lessonOneSafe: true
   },
 
-  // मध्य उदात्तम्
+  // मध्योदात्तम्
   {
     id: 'manyave', word: 'मन्यवे', syllables: ['म', 'न्य', 'वे'],
     sourceMarkedSyllables: ['म॒', 'न्य', 'वे᳚'], markedPadaPatha: 'म॒न्यवे᳚',
@@ -135,7 +135,7 @@ export const lessonOneExercises: LessonOneExercise[] = [
     laterNote: 'Contains dīrgha-svarita; reserved for a later lesson.'
   },
 
-  // अन्त उदात्तम्
+  // अन्तोदात्तम्
   {
     id: 'tamrah', word: 'ताम्रः', syllables: ['ता', 'म्रः'],
     sourceMarkedSyllables: ['ता॒', 'म्रः'], markedPadaPatha: 'ता॒म्रः',
@@ -239,8 +239,8 @@ export const lessonOneExercises: LessonOneExercise[] = [
 ]
 
 export const positionLabels: Record<AccentPosition, string> = {
-  initial: 'आद्य उदात्तम्',
-  medial: 'मध्य उदात्तम्',
-  final: 'अन्त उदात्तम्',
+  initial: 'आद्युदात्तम्',
+  medial: 'मध्योदात्तम्',
+  final: 'अन्तोदात्तम्',
   'all-anudatta': 'सर्वानुदात्तम्',
 }

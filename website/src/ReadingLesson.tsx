@@ -62,7 +62,7 @@ export default function ReadingLesson() {
         <p className="section-kicker">Worked example · TS 4.5.1.1</p>
         <div className="reading-full" lang="sa">धन्व॑ने</div>
         <div className="reading-example-grid">
-          {[['ध', 'Unmarked', 'उदात्त'], ['न्व॑', 'Single upper mark', 'स्वरित'], ['ने', 'Unmarked', 'प्रचय']].map(([s, mark, accent]) => <div key={s}>
+          {[['ध', 'Unmarked', 'उदात्तः'], ['न्व॑', 'Single upper mark', 'स्वरितः'], ['ने', 'Unmarked', 'प्रचयः']].map(([s, mark, accent]) => <div key={s}>
             <span className="reading-glyph" lang="sa">{s}</span><strong>{mark}</strong><span lang="sa">{accent}</span>
           </div>)}
         </div>

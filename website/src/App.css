@@ -1421,3 +1421,41 @@ footer {
 
 .pracaya-text { color: #56796b; }
 .derive-pracaya { color: #56796b !important; background: #e1eae3 !important; border-color: #a9bfb0; }
+
+.flow-tiles { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:18px 0; }
+.flow-tile { display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 9px; min-width:84px; border-radius:12px; background:#ece8df; color:#52657e; }
+.flow-tile > span { font-size:2.15rem; line-height:1.65; }
+.flow-tile > strong { font-size:.92rem; }
+.flow-U {color:#a83b2d;background:#f2e0d7;}
+.flow-S {color:#b87925;background:#f4e9d5;}
+.flow-P {color:#56796b;background:#e1eae3;}
+.flow-N {color:#344866;background:#dbe1ea;}
+.flow-unknown {color:inherit;background:transparent;border:2px dashed #9b8a71;}
+.flow-pattern + .flow-pattern {border-top:1px solid #d9d1c3;margin-top:20px;padding-top:20px;}
+.flow-legend {grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+
+.flow-choice-wrap { flex-wrap: wrap; }
+.flow-choice-wrap .reading-option { flex: 0 1 auto; }
+
+/* Lesson 5: keep each word together when wrapping */
+.flow-wide { max-width: 1000px; width: 100%; box-sizing: border-box; }
+.flow-word-groups, .flow-choice-key { display:flex; flex-wrap:wrap; gap:14px 20px; justify-content:center; margin:20px 0; }
+.flow-word-group {display:inline-flex; flex-wrap:nowrap; gap:4px; max-width:100%; }
+.flow-word-group .flow-tile, .flow-choice-key .flow-tile {min-width:0; padding:8px 6px; width:72px; box-sizing:border-box; border:1px solid transparent; }
+.flow-word-group .flow-tile > strong, .flow-choice-key .flow-tile > strong {font-size:.8rem;}
+.flow-word-group button.flow-tile {cursor:pointer; font:inherit;}
+.flow-word-group .flow-unknown {border:1px dashed #9b8a71;}
+.flow-word-group .flow-wrong {outline:2px solid #b83b36;}
+.flow-word-group .flow-right {outline:2px solid #56796b;}
+.flow-context {font-size:.85rem;color:#675d50;}
+@media(max-width:600px){.flow-word-group .flow-tile,.flow-choice-key .flow-tile{width:56px;padding:5px 3px}.flow-word-group .flow-tile > span,.flow-choice-key .flow-tile > span{font-size:1.65rem}.flow-word-group .flow-tile > strong,.flow-choice-key .flow-tile > strong{font-size:.68rem}.flow-word-groups{gap:12px}}
+
+.flow-progress { margin: 1rem auto; text-align: center; }
+.flow-progress h3 { margin: .25rem 0; font-size: 1.4rem; }
+.flow-progress p { margin: .25rem 0; }
+.flow-progress progress { width: min(100%, 420px); height: .65rem; accent-color: #56796b; }
+.flow-progress-grid, .flow-navigation { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: .85rem 0; }
+.flow-progress-step { border: 1px solid #d4cdbf; border-radius: 8px; background: transparent; color: #25283c; padding: .45rem .65rem; cursor: pointer; min-width: 2.4rem; }
+.flow-progress-step.is-solved { background: #e1eae3; color: #365b4b; }
+.flow-progress-step.is-current { outline: 2px solid #a83b2d; outline-offset: 2px; }
+.flow-navigation button:disabled { opacity: .45; cursor: not-allowed; }

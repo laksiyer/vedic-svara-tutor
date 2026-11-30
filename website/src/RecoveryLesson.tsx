@@ -71,8 +71,8 @@ export default function RecoveryLesson() {
           <div className="reading-tiles">{item.sourceMarkedSyllables.map((s,i) => {
             const mark = writtenMark(s)
             const isU = i === item.udattaIndex
-            const label = isU ? 'उदात्त' : mark === 'upper' ? 'स्वरित' : mark === 'none' ? 'प्रचय' : 'अनुदात्त'
-            return <div key={i} className={`reading-tile recovery-result ${isU ? 'recovery-u' : mark === 'upper' ? 'recovery-s' : mark === 'none' ? 'derive-pracaya' : 'recovery-a'}`}><span className="reading-glyph" lang="sa">{s}</span><strong lang="sa">{label}</strong>{label === 'अनुदात्त' && <small>{mark === 'lower' ? 'Marked' : 'Unmarked'}</small>}</div>
+            const label = isU ? 'उदात्तः' : mark === 'upper' ? 'स्वरितः' : mark === 'none' ? 'प्रचयः' : 'अनुदात्तः'
+            return <div key={i} className={`reading-tile recovery-result ${isU ? 'recovery-u' : mark === 'upper' ? 'recovery-s' : mark === 'none' ? 'derive-pracaya' : 'recovery-a'}`}><span className="reading-glyph" lang="sa">{s}</span><strong lang="sa">{label}</strong>{label === 'अनुदात्तः' && <small>{mark === 'lower' ? 'Marked' : 'Unmarked'}</small>}</div>
           })}</div><p>{explain(item)}</p>
         </div>}
         <div className="quiz-actions"><button className="reading-option" type="button" onClick={reset}>Reset</button>{correct ? <button className="reveal-button" type="button" onClick={next}>{index === questions.length - 1 ? 'Finish lesson' : 'Next pada'}</button> : <button className="reveal-button" type="button" disabled={choice === undefined} onClick={() => setChecked(true)}>Check answer</button>}</div>
