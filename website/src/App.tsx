@@ -4,6 +4,9 @@ import ReadingLesson from './ReadingLesson'
 import RecoveryLesson from './RecoveryLesson'
 import FlowLesson from './FlowLesson'
 import DirghaLesson from './DirghaLesson'
+import IndependentLesson from './IndependentLesson'
+import VarietiesLesson from './VarietiesLesson'
+import PhoneticsSection from './PhoneticsSection'
 import {
   lessonOneExercises,
   positionLabels,
@@ -196,7 +199,7 @@ function App() {
             <span className="brand-mark" lang="sa">ॐ</span>
             <span>Vedic Svara Tutor</span>
           </div>
-          <span className="lesson-label">Lessons 01–06</span>
+          <span className="lesson-label">Lessons 01–07</span>
         </nav>
 
         <div className="hero-content">
@@ -226,10 +229,10 @@ function App() {
                 <p className="section-kicker">Course map</p>
                 <h2>From finding the udātta to reading real Vedic text.</h2>
               </div>
-              <span className="course-progress">Lessons 1–6 available</span>
+              <span className="course-progress">Lessons 1–8 available</span>
             </div>
 
-            <div className="course-map-grid">
+            <h3 className="course-tier">Part I · स्वरशिक्षा · Foundations</h3><p className="course-tier-note">Lessons 1–6: interpret and derive ordinary Taittirīya accent patterns.</p><div className="course-map-grid">
               <a className="course-map-item current" href="#practice">
                 <span className="course-map-number">01</span>
                 <span>
@@ -265,7 +268,9 @@ function App() {
                   <small>प्रचयः, सन्नतरः, एकश्रुतिः, and phrase flow.</small>
                 </span>
               </a>
-              <a className="course-map-item current" href="#dirgha-svarita"><span className="course-map-number">06</span><span><strong>Extended svarita</strong><small>दीर्घस्वरितः and special nasal signs.</small></span></a>
+              <a className="course-map-item current" href="#dirgha-svarita"><span className="course-map-number">06</span><span><strong>Extended svarita</strong><small>दीर्घस्वरितः and vowel duration.</small></span></a>
+              </div><h3 className="course-tier">Part II · स्वरशिक्षा · Advanced</h3><p className="course-tier-note">Special accents and recitational transformations. Open to all learners.</p><div className="course-map-grid"><a className="course-map-item current" href="#independent-svarita"><span className="course-map-number">07</span><span><strong>Independent svarita</strong><small>स्वतन्त्रस्वरितः and नित्यस्वरितः.</small></span></a>
+              <a className="course-map-item current" href="#svarita-varieties"><span className="course-map-number">08</span><span><strong>Seven varieties of svarita</strong><small>स्वरितस्य प्रकाराः · TP 20.</small></span></a><div className="course-map-item"><span className="course-map-number">09</span><span><strong>Kampa</strong><small>Planned</small></span></div><div className="course-map-item"><span className="course-map-number">10</span><span><strong>Vikrama and advanced rules</strong><small>Planned</small></span></div></div><h3 className="course-tier">Part III · वर्णशिक्षा</h3><div className="course-map-grid"><a className="course-map-item current" href="#varna-shiksha"><span className="course-map-number">III</span><span><strong>वर्णशिक्षा</strong><small>Special nasal signs and future phonetics lessons.</small></span></a>
             </div>
           </div>
 
@@ -821,6 +826,9 @@ function App() {
       <RecoveryLesson />
       <FlowLesson />
       <DirghaLesson />
+      <IndependentLesson />
+      <VarietiesLesson />
+      <PhoneticsSection />
 
       <section className="lesson-section tradition-section">
         <div className="tradition-card">
@@ -882,7 +890,7 @@ function App() {
 
       <footer>
         <span>Vedic Svara Tutor</span>
-        <span>Lessons 01–06 · Find, derive, read, recover, connect, and extend</span>
+        <span>Lessons 01–07 · Find, derive, read, recover, connect, extend, and recognize independent svarita</span>
       </footer>
     </main>
   )

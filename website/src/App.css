@@ -1461,3 +1461,20 @@ footer {
 .flow-navigation button:disabled { opacity: .45; cursor: not-allowed; }
 
 .dirgha-pair,.dirgha-nasals{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:20px 0;text-align:center}.dirgha-pair>div,.dirgha-pair>button{min-width:120px}.dirgha-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:24px auto;max-width:1000px}.dirgha-rules .quiz-card{width:100%;box-sizing:border-box;margin:0}.dirgha-target{background:#f4e9d5;color:#a06b20;border-bottom:2px solid #b87925;border-radius:5px;padding:0 3px}.dirgha-option{border:2px solid transparent;cursor:pointer}.dirgha-option.is-selected{border-color:#b87925;outline:2px solid #b87925;outline-offset:3px}.flow-boundary-note{background:#eee9dc;padding:12px;border-radius:8px;font-size:.9rem}.dirgha-nasals .flow-tile{min-width:105px}.dirgha-pair .reading-full{font-size:2rem}
+
+/* Lesson 7: independent svarita */
+.independent-tiles { display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem; margin:1rem 0; }
+.independent-tiles .flow-tile { min-width:76px; }
+.independent-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:0.65rem; margin:1rem 0; }
+.independent-option { display:flex; flex-direction:column; gap:0.35rem; align-items:center; padding:0.9rem; }
+.independent-option small { font-weight:normal; }
+.independent-selected { outline:2px solid #b87925; outline-offset:2px; }
+
+.course-tier { margin: 1.6rem 0 .35rem; font-size: 1.15rem; }
+.course-tier-note { margin: 0 0 .85rem; font-size: .9rem; }
+.varieties-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1rem; }
+.variety-transform { display:flex; align-items:center; justify-content:center; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
+.variety-transform span { padding:.5rem; border-radius:.5rem; background:#ede8de; }
+.variety-transform span:last-child { background:#f4e9d5; color:#985e20; }
+.variety-effort { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem; }
+.variety-effort div { background:#f4e9d5; padding:.8rem; border-radius:.6rem; }
