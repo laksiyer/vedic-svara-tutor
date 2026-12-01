@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import './App.css'
+import PracticeCenter from './PracticeCenter'
 import ReadingLesson from './ReadingLesson'
 import RecoveryLesson from './RecoveryLesson'
 import FlowLesson from './FlowLesson'
@@ -199,7 +200,7 @@ function App() {
             <span className="brand-mark" lang="sa">ॐ</span>
             <span>Vedic Svara Tutor</span>
           </div>
-          <span className="lesson-label">Lessons 01–07</span>
+          <span className="lesson-label">Lessons 01–08</span>
         </nav>
 
         <div className="hero-content">
@@ -230,6 +231,7 @@ function App() {
                 <h2>From finding the udātta to reading real Vedic text.</h2>
               </div>
               <span className="course-progress">Lessons 1–8 available</span>
+              <a className="reading-option" href="#practice-center">अभ्यासः · Practice centre</a>
             </div>
 
             <h3 className="course-tier">Part I · स्वरशिक्षा · Foundations</h3><p className="course-tier-note">Lessons 1–6: interpret and derive ordinary Taittirīya accent patterns.</p><div className="course-map-grid">
@@ -828,6 +830,7 @@ function App() {
       <DirghaLesson />
       <IndependentLesson />
       <VarietiesLesson />
+      <PracticeCenter />
       <PhoneticsSection />
 
       <section className="lesson-section tradition-section">
@@ -890,7 +893,7 @@ function App() {
 
       <footer>
         <span>Vedic Svara Tutor</span>
-        <span>Lessons 01–07 · Find, derive, read, recover, connect, extend, and recognize independent svarita</span>
+        <span>Lessons 01–08 · Find, derive, read, recover, connect, extend, and recognize independent svarita</span>
       </footer>
     </main>
   )
