@@ -1,0 +1,12 @@
+#kampa .kampa-wide { margin-block: 1rem; }
+#kampa .kampa-reading, #kampa .kampa-demo { font-size: clamp(1.55rem, 4vw, 2.1rem); line-height: 2.05; overflow-wrap: anywhere; }
+#kampa .kampa-sign { display: inline-block; font-size: .65em; vertical-align: baseline; line-height: 1.8; white-space: nowrap; margin-inline: .08em .12em; color: inherit; }
+#kampa .kampa-learning { color: #a36c22; }
+#kampa .kampa-learning .kampa-sign { color: #52657e; }
+#kampa .kampa-verse { text-align: center; font-size: clamp(1.15rem, 3vw, 1.6rem); line-height: 1.9; }
+#kampa .kampa-example { border-top: 1px solid #d9cdbb; padding-block: 1rem; margin-top: 1rem; }
+#kampa .kampa-example h4 { margin: .7rem 0 .1rem; }
+#kampa .kampa-key { font-size: .9rem; }
+#kampa .kampa-transition { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+#kampa .kampa-transition span:nth-child(odd) { border: 1px solid #d9cdbb; border-radius: .5rem; padding: .5rem; }
+#kampa button[aria-pressed=true] { outline: 2px solid #a36c22; outline-offset: 2px; }
