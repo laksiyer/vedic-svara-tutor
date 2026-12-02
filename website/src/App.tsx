@@ -10,6 +10,7 @@ import VarietiesLesson from './VarietiesLesson'
 import KampaLesson from './KampaLesson'
 import { VikramaLesson, PassageLesson } from './AdvancedLessons'
 import PhoneticsSection from './PhoneticsSection'
+import NasalLesson, { References } from './NasalLesson'
 import {
   lessonOneExercises,
   positionLabels,
@@ -200,7 +201,7 @@ function App() {
         <nav className="navbar">
           <div className="brand">
             <span className="brand-mark" lang="sa">ॐ</span>
-            <span>Vedic Svara Tutor</span>
+            <span>Vedic Svara Tutor · <a href="#references">References</a></span>
           </div>
           <span className="lesson-label">Lessons 01–08</span>
         </nav>
@@ -274,7 +275,7 @@ function App() {
               </a>
               <a className="course-map-item current" href="#dirgha-svarita"><span className="course-map-number">06</span><span><strong>Extended svarita</strong><small>दीर्घस्वरितः and vowel duration.</small></span></a>
               </div><h3 className="course-tier">Part II · स्वरशिक्षा · Advanced</h3><p className="course-tier-note">Special accents and recitational transformations. Open to all learners.</p><div className="course-map-grid"><a className="course-map-item current" href="#independent-svarita"><span className="course-map-number">07</span><span><strong>Independent svarita</strong><small>स्वतन्त्रस्वरितः and नित्यस्वरितः.</small></span></a>
-              <a className="course-map-item current" href="#svarita-varieties"><span className="course-map-number">08</span><span><strong>Seven varieties of svarita</strong><small>स्वरितस्य प्रकाराः · TP 20.</small></span></a><a className="course-map-item current" href="#kampa"><span className="course-map-number">09</span><span><strong>Kampa</strong><small>कम्पः · Independent svarita transitions.</small></span></a><a className="course-map-item current" href="#vikrama"><span className="course-map-number">10</span><span><strong>Vikrama</strong><small>विक्रमः · Accent intervals</small></span></a><a className="course-map-item current" href="#passage-derivation"><span className="course-map-number">11</span><span><strong>Passage derivation</strong><small>पद-संहिता-क्रमपाठाः</small></span></a></div><h3 className="course-tier">Part III · वर्णशिक्षा</h3><div className="course-map-grid"><a className="course-map-item current" href="#varna-shiksha"><span className="course-map-number">III</span><span><strong>वर्णशिक्षा</strong><small>Special nasal signs and future phonetics lessons.</small></span></a>
+              <a className="course-map-item current" href="#svarita-varieties"><span className="course-map-number">08</span><span><strong>Seven varieties of svarita</strong><small>स्वरितस्य प्रकाराः · TP 20.</small></span></a><a className="course-map-item current" href="#kampa"><span className="course-map-number">09</span><span><strong>Kampa</strong><small>कम्पः · Independent svarita transitions.</small></span></a><a className="course-map-item current" href="#vikrama"><span className="course-map-number">10</span><span><strong>Vikrama</strong><small>विक्रमः · Accent intervals</small></span></a><a className="course-map-item current" href="#passage-derivation"><span className="course-map-number">11</span><span><strong>Passage derivation</strong><small>पद-संहिता-क्रमपाठाः</small></span></a></div><h3 className="course-tier">Part III · वर्णशिक्षा</h3><div className="course-map-grid"><a className="course-map-item current" href="#varna-shiksha"><span className="course-map-number">III</span><span><strong>वर्णशिक्षा</strong><small>Special nasal signs and future phonetics lessons.</small></span></a><a className="course-map-item current" href="#anusvara"><span className="course-map-number">12</span><span><strong>अनुस्वारानुनासिकौ</strong><small>Introduction to nasal realizations and practice.</small></span></a>
             </div>
           </div>
 
@@ -837,6 +838,7 @@ function App() {
       <PassageLesson />
       <PracticeCenter />
       <PhoneticsSection />
+      <NasalLesson />
 
       <section className="lesson-section tradition-section">
         <div className="tradition-card">
@@ -863,7 +865,9 @@ function App() {
             </p>
 
             <div className="acknowledgment-note">
-              <p className="section-kicker">Acknowledgment</p>
+              <details><summary>गुरुभ्यो नमः · Acknowledgements</summary>
+              <p lang="sa">आचार्यात् पादमादत्ते पादं शिष्यः स्वमेधया ।<br />पादं सब्रह्मचारिभ्यः पादं कालक्रमेण च ॥</p>
+              <p>With profound gratitude, I acknowledge my Vedic teachers, <strong>Shri AravindArya</strong> and <strong>Brahmashri Pranav Swaminathan GhanapAthigal</strong>, whose teaching and guidance have shaped my understanding of Vedic recitation and inspired this educational resource.</p>
               <p>
                 We gratefully acknowledge <strong>Śrī Venkita Krishnan Mama</strong>
                 for generously sharing and curating source material used in the
@@ -873,7 +877,7 @@ function App() {
               <p>
                 The educational presentation and any errors in interpretation
                 or implementation are the responsibility of the project.
-              </p>
+              </p></details>
             </div>
           </div>
         </div>
@@ -896,9 +900,10 @@ function App() {
         </div>
       </section>
 
+      <References />
       <footer>
-        <span>Vedic Svara Tutor</span>
-        <span>Lessons 01–11 · Svara and passage derivation</span>
+        <span>Vedic Svara Tutor · <a href="#references">References</a></span>
+        <span>Lessons 01–12 · Svara and introductory varṇa śikṣā</span>
       </footer>
     </main>
   )
