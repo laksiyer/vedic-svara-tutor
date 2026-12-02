@@ -6,7 +6,7 @@ const options: { id: WrittenMark; label: string; sample: string; meaning: string
   { id: 'none', label: 'Unmarked', sample: 'अ', meaning: 'May be udātta or pracaya (underlying anudātta). Context matters.' },
   { id: 'lower', label: 'Lower mark', sample: 'अ॒', meaning: 'Marked anudātta.' },
   { id: 'upper', label: 'Single upper mark', sample: 'अ॑', meaning: 'Svarita in these examples.' },
-  { id: 'double', label: 'Double upper mark', sample: 'अ᳚', meaning: 'Dīrgha-svarita. Recognize its sign now; its derivation comes later.' },
+  { id: 'double', label: 'Double upper mark', sample: 'आ᳚', meaning: 'Dīrgha-svarita. Recognize its sign now; its derivation comes later.' },
 ]
 export function writtenMark(s: string): WrittenMark {
   if (s.includes('᳚')) return 'double'

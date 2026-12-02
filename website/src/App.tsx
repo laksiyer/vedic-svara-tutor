@@ -516,7 +516,7 @@ function App() {
           <details className="later-preview">
             <summary>Technical note and source</summary>
             <p lang="sa">स्वरितात्संहितायामनुदात्तानां प्रचय उदात्तश्रुतिः । नोदात्तस्वरितपरः ।</p>
-            <p>Taittirīya Prātiśākhya 21.10–11. In continuous recitation, the immediately preceding anudātta before a new udātta or svarita is excluded from pracaya. The green tile illustrates the ordinary isolated pattern, not an invariant accent across word boundaries. Lesson 5 examines context and initial low sequences.</p>
+            <p>Taittirīya Prātiśākhya 21.10–11. In continuous recitation, the immediately preceding anudātta before a new udātta or svarita is excluded from pracaya. TP 21.10 describes pracaya as having udātta pitch. Its origin differs from the lexical udātta, even where the pitch is similar. The green tile illustrates the ordinary isolated pattern, not an invariant accent across word boundaries. Lesson 5 examines context and initial low sequences.</p>
             <a href="https://titus.uni-frankfurt.de/texte/etcs/ind/aind/ved/yvs/tp/tp021.htm" target="_blank" rel="noreferrer">Read the source rules</a>
           </details>
         </div>
