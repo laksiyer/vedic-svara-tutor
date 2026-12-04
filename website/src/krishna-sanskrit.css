@@ -1,0 +1,25 @@
+/* Krishna Sanskrit Project; SIL OFL 1.1. See fonts/OFL.txt.
+   Restricted to Sanskrit script so the existing Latin typography is retained. */
+@font-face {
+  font-family: 'Krishna Sanskrit';
+  src: url('./fonts/KrishnaSanskrit-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 108.69%;
+  descent-override: 50.05%;
+  line-gap-override: 0%;
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF, U+200C-200D, U+25CC;
+}
+:root {
+  --vedic-font-prefix: 'Krishna Sanskrit',;
+  --vedic-font-sanskrit: var(--vedic-font-prefix) 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  --vedic-font-serif: var(--vedic-font-prefix) Georgia, 'Times New Roman', serif;
+  --vedic-font-ui: var(--vedic-font-prefix) Inter, Avenir, Helvetica, Arial, sans-serif;
+}
+/* Optional CSS-only comparison: set data-vedic-font="legacy" on <html>. */
+:root[data-vedic-font="legacy"] { --vedic-font-prefix: ; }
+/* Preserve the old inline mnemonic styling while switching its font only. */
+[lang="sa"][style*="Nirmala UI"] { font-family: var(--vedic-font-sanskrit) !important; }
+/* To restore the old font permanently, remove the Krishna Sanskrit prefix above:
+   --vedic-font-prefix: ; */

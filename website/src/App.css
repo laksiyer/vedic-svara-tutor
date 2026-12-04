@@ -1,3 +1,5 @@
+@import "./krishna-sanskrit.css";
+
 :root {
   --ivory: #f7f1e5;
   --paper: #fffaf0;
@@ -70,7 +72,7 @@ main {
   color: var(--saffron);
   border: 1px solid var(--saffron-light);
   border-radius: 50%;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 1.3rem;
 }
 
@@ -100,7 +102,7 @@ main {
 
 h1 {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: clamp(3rem, 7vw, 6.5rem);
   font-weight: 400;
   line-height: 0.98;
@@ -153,7 +155,7 @@ h1 span {
 
 .scope-note span[lang='sa'], .tradition-copy span[lang='sa'] {
   color: var(--ink);
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-weight: 600;
 }
 
@@ -190,7 +192,7 @@ h1 span {
 
 .panel-title {
   margin: 8px 0 0;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 1.55rem;
   font-weight: 600;
 }
@@ -210,7 +212,7 @@ h1 span {
   min-height: 120px;
   margin: 30px 0 15px;
   text-align: center;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: clamp(2rem, 4.5vw, 4.3rem);
   line-height: 1.7;
 }
@@ -227,7 +229,7 @@ h1 span {
   gap: 22px;
   margin: -2px 0 12px;
   color: var(--muted);
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 0.86rem;
 }
 
@@ -300,7 +302,7 @@ h1 span {
   height: 54px;
   place-items: center;
   border-radius: 50%;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -311,7 +313,7 @@ h1 span {
 
 .accent-card h2 {
   margin: 0 0 10px;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 1.65rem;
   font-weight: 600;
 }
@@ -338,14 +340,14 @@ h1 span {
 .section-number {
   margin: 2px 0 0;
   color: rgba(168, 59, 45, 0.32);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: 3.3rem;
   line-height: 1;
 }
 
 .section-heading h2 {
   margin: 12px 0 18px;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: clamp(2.4rem, 5vw, 4.8rem);
   font-weight: 400;
   line-height: 1.05;
@@ -392,7 +394,7 @@ h1 span {
 
 .stage-header h3 {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   font-weight: 400;
 }
@@ -447,7 +449,7 @@ h1 span {
 }
 
 .syllable-text {
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: clamp(2.8rem, 7vw, 5.3rem);
   line-height: 1;
 }
@@ -459,7 +461,7 @@ h1 span {
   place-items: center;
   opacity: 0;
   border-radius: 999px;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 0.78rem;
   font-weight: 800;
 }
@@ -483,7 +485,7 @@ h1 span {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-weight: 700;
 }
 
@@ -493,7 +495,7 @@ h1 span {
 
 .traditional-result {
   color: var(--ink) !important;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 2.3rem;
 }
 
@@ -507,7 +509,7 @@ h1 span {
 
 .principle-card blockquote {
   margin: 20px 0 34px;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   line-height: 1.35;
 }
@@ -565,7 +567,7 @@ h1 span {
   height: 65px;
   place-items: center;
   border-radius: 50%;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-weight: 800;
 }
 
@@ -605,7 +607,7 @@ h1 span {
 .exercise-bank-word {
   margin: 24px 0 18px;
   text-align: center;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 2.3rem;
 }
 
@@ -622,7 +624,7 @@ h1 span {
   margin: 0;
   color: var(--saffron);
   text-align: center;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 0.88rem;
   font-weight: 650;
 }
@@ -650,7 +652,7 @@ h1 span {
   border: 1px solid var(--line);
   border-radius: 16px;
   cursor: pointer;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: clamp(2rem, 6vw, 3.4rem);
 }
 
@@ -698,7 +700,7 @@ h1 span {
 
 .tradition-card h2 {
   margin: 16px 0 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: clamp(2.1rem, 4.5vw, 4rem);
   font-weight: 400;
   line-height: 1.08;
@@ -758,7 +760,7 @@ h1 span {
 
 .final-card h2 {
   margin: 20px auto;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: clamp(2.5rem, 6vw, 5.2rem);
   font-weight: 400;
   line-height: 1.05;
@@ -815,7 +817,7 @@ footer {
 .course-map-heading h2 {
   max-width: 650px;
   margin: 8px 0 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: clamp(1.55rem, 3vw, 2.45rem);
   font-weight: 400;
   line-height: 1.15;
@@ -860,14 +862,14 @@ footer {
 
 .course-map-number {
   color: var(--saffron);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: 1.2rem;
 }
 
 .course-map-item strong {
   display: block;
   margin-bottom: 7px;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.15;
@@ -909,7 +911,7 @@ footer {
 .derive-pill {
   padding: 7px 11px;
   border-radius: 999px;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -928,7 +930,7 @@ footer {
 
 .derivation-quiz-word .quiz-syllable small {
   color: var(--muted);
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 0.68rem;
 }
 
@@ -997,7 +999,7 @@ footer {
 
 .exception-mantra {
   margin: 18px 0 14px;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: clamp(2.4rem, 5vw, 4.4rem);
   line-height: 1.5;
 }
@@ -1045,7 +1047,7 @@ footer {
   height: 70px;
   place-items: center;
   border-radius: 50%;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 1.5rem;
   font-weight: 800;
 }
@@ -1095,7 +1097,7 @@ footer {
 
 .marked-form {
   margin: 10px 0 6px;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 2.6rem;
 }
 
@@ -1133,7 +1135,7 @@ footer {
 
 .key-learning-card h3 {
   margin: 0 0 10px;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: clamp(1.45rem, 3vw, 2.15rem);
   font-weight: 500;
   line-height: 1.18;
@@ -1163,12 +1165,12 @@ footer {
 }
 
 .mark-example {
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 1.65rem;
 }
 
 .mark-explanation-item strong {
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 0.82rem;
 }
 
@@ -1188,7 +1190,7 @@ footer {
 .memory-line {
   margin: 16px 0 0;
   color: var(--vermilion);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: 1.1rem;
   font-weight: 700;
 }
@@ -1209,7 +1211,7 @@ footer {
 }
 
 .source-form-mini strong {
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 1.15rem;
   font-weight: 500;
 }
@@ -1254,7 +1256,7 @@ footer {
 
 .normalization-note strong {
   color: var(--ink);
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-weight: 600;
 }
 
@@ -1272,7 +1274,7 @@ footer {
 
 .single-word-display {
   margin: 20px 0 4px;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: clamp(3rem, 7vw, 5.6rem);
   line-height: 1.35;
 }
@@ -1301,12 +1303,12 @@ footer {
 }
 
 .single-word-akshara {
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 2.35rem;
 }
 
 .single-word-part strong {
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  font-family: var(--vedic-font-sanskrit);
   font-size: 0.88rem;
 }
 
@@ -1327,7 +1329,7 @@ footer {
 
 .single-word-key strong {
   color: var(--vermilion);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--vedic-font-serif);
   font-size: 1.25rem;
 }
 
@@ -1380,11 +1382,11 @@ footer {
 /* Lesson 3: written signs, distinct from grammatical accent. */
 .reading-legend { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin: 24px 0 32px; }
 .reading-legend-item { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--paper); text-align: center; }
-.reading-glyph { display: block; font-family: 'Nirmala UI','Noto Sans Devanagari','Mangal',sans-serif; font-size: 2.6rem; line-height: 1.6; padding: 6px 0; }
+.reading-glyph { display: block; font-family: var(--vedic-font-sanskrit); font-size: 2.6rem; line-height: 1.6; padding: 6px 0; }
 .reading-legend-item p { font-size: .88rem; line-height: 1.5; color: var(--muted); }
 .mark-lower .reading-glyph { color: var(--indigo); }
 .mark-upper .reading-glyph, .mark-double .reading-glyph { color: var(--gold); }
-.reading-full { font-family: 'Nirmala UI','Noto Sans Devanagari','Mangal',sans-serif; font-size: clamp(2.3rem,6vw,3.4rem); line-height: 1.6; margin: 16px 0; }
+.reading-full { font-family: var(--vedic-font-sanskrit); font-size: clamp(2.3rem,6vw,3.4rem); line-height: 1.6; margin: 16px 0; }
 .reading-example { margin-bottom: 28px; }
 .reading-example-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 16px 0; }
 .reading-example-grid > div { border: 1px solid var(--line); border-radius: 14px; padding: 10px; display:flex; flex-direction:column; }
@@ -1478,12 +1480,12 @@ footer {
 .variety-transform span:last-child { background:#f4e9d5; color:#985e20; }
 .variety-effort { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem; }
 .variety-effort div { background:#f4e9d5; padding:.8rem; border-radius:.6rem; }
-.practice-center-card{max-width:980px;margin:24px auto}.practice-mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}.practice-mode{border-radius:12px;text-align:left;display:flex;flex-direction:column;gap:6px}.practice-mode strong{font-size:1.2rem}.practice-mode small{font-size:.85rem}.practice-selected{outline:2px solid #b87925;outline-offset:2px;background:#f4e9d5!important;color:#52391e!important}.practice-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:20px 0}.practice-controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:140px}.practice-controls select{font:inherit;padding:10px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;max-width:100%}.practice-note{font-size:.9rem;line-height:1.5;margin:18px 0}.practice-session{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}.practice-options{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.practice-options button{min-height:44px}.practice-right{border-color:#56796b!important;background:#e1eae3!important;color:#325347!important}.practice-wrong{border-color:#a83b2d!important;background:#f2e0d7!important;color:#813b30!important}.practice-word{font-size:clamp(1.5rem,4vw,2.8rem);overflow-wrap:anywhere}.practice-context{white-space:pre-line;line-height:1.8}.practice-target,.practice-source-reading{font-family:'Nirmala UI','Noto Sans Devanagari','Mangal',sans-serif;font-size:1.5rem;line-height:1.8}.practice-target{color:#a06b20}.practice-review{border-top:1px solid var(--line);padding:14px 0}.practice-review p{margin:6px 0;overflow-wrap:anywhere}.practice-review strong{overflow-wrap:anywhere}
+.practice-center-card{max-width:980px;margin:24px auto}.practice-mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}.practice-mode{border-radius:12px;text-align:left;display:flex;flex-direction:column;gap:6px}.practice-mode strong{font-size:1.2rem}.practice-mode small{font-size:.85rem}.practice-selected{outline:2px solid #b87925;outline-offset:2px;background:#f4e9d5!important;color:#52391e!important}.practice-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:20px 0}.practice-controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:140px}.practice-controls select{font:inherit;padding:10px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;max-width:100%}.practice-note{font-size:.9rem;line-height:1.5;margin:18px 0}.practice-session{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}.practice-options{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.practice-options button{min-height:44px}.practice-right{border-color:#56796b!important;background:#e1eae3!important;color:#325347!important}.practice-wrong{border-color:#a83b2d!important;background:#f2e0d7!important;color:#813b30!important}.practice-word{font-size:clamp(1.5rem,4vw,2.8rem);overflow-wrap:anywhere}.practice-context{white-space:pre-line;line-height:1.8}.practice-target,.practice-source-reading{font-family:var(--vedic-font-sanskrit);font-size:1.5rem;line-height:1.8}.practice-target{color:#a06b20}.practice-review{border-top:1px solid var(--line);padding:14px 0}.practice-review p{margin:6px 0;overflow-wrap:anywhere}.practice-review strong{overflow-wrap:anywhere}
 
 /* Visual practice: keep the original course's accent palette. */
-.practice-visual{margin:22px auto;text-align:center}.practice-visual-groups{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.practice-visual-group{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.practice-visual-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:74px;padding:10px 12px 7px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-family:'Nirmala UI','Noto Sans Devanagari','Mangal',sans-serif}.practice-visual-tile>span{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.65;white-space:nowrap}.practice-visual-tile small{font-size:.72rem;min-height:1.2em;color:var(--muted);white-space:nowrap}.practice-visual-tile.derive-udatta{background:var(--vermilion-soft);color:var(--vermilion)}.practice-visual-tile.derive-udatta small{color:var(--vermilion)}.practice-visual-target{outline:2px dashed var(--ink);outline-offset:3px}.practice-visual-key{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--muted);margin-top:16px}.practice-option-sign{display:block;font-size:1.8rem;line-height:1.6;font-family:'Nirmala UI','Noto Sans Devanagari','Mangal',sans-serif}.practice-options{justify-content:center}.practice-options button{flex:0 1 auto}.practice-review .practice-visual-tile>span{font-size:1.65rem}
+.practice-visual{margin:22px auto;text-align:center}.practice-visual-groups{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.practice-visual-group{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.practice-visual-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:74px;padding:10px 12px 7px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-family:var(--vedic-font-sanskrit)}.practice-visual-tile>span{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.65;white-space:nowrap}.practice-visual-tile small{font-size:.72rem;min-height:1.2em;color:var(--muted);white-space:nowrap}.practice-visual-tile.derive-udatta{background:var(--vermilion-soft);color:var(--vermilion)}.practice-visual-tile.derive-udatta small{color:var(--vermilion)}.practice-visual-target{outline:2px dashed var(--ink);outline-offset:3px}.practice-visual-key{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--muted);margin-top:16px}.practice-option-sign{display:block;font-size:1.8rem;line-height:1.6;font-family:var(--vedic-font-sanskrit)}.practice-options{justify-content:center}.practice-options button{flex:0 1 auto}.practice-review .practice-visual-tile>span{font-size:1.65rem}
 
 /* Consolidation: complete-pada derivation, with the original native accent shaping. */
-.full-derive-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0}.full-derive-cell{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);min-width:92px}.full-derive-cell.derive-udatta{color:#a83b2d;background:#f2e0d7}.full-derive-letter{font-family:'Nirmala UI','Noto Sans Devanagari','Mangal',sans-serif;font-size:2.5rem;line-height:1.65}.full-derive-options{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.full-derive-options button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:50px;min-height:56px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:7px;cursor:pointer;padding:5px}.full-derive-options button span{font-family:'Nirmala UI','Noto Sans Devanagari','Mangal',sans-serif;font-size:1.5rem;line-height:1.4}.full-derive-options button small{font-size:.65rem}.full-derive-cell>small{font-size:.8rem}.practice-visual-tile.flow-S{color:#a06b20;background:#f4e9d5}.practice-visual-tile.flow-P{color:#56796b;background:#e1eae3}.practice-visual-tile.flow-A,.practice-visual-tile.flow-N{color:#52657e;background:#e8e6ee}@media(max-width:600px){.full-derive-cell{padding:8px;min-width:72px}.full-derive-letter{font-size:2rem}.full-derive-options button{min-width:44px}}
+.full-derive-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0}.full-derive-cell{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);min-width:92px}.full-derive-cell.derive-udatta{color:#a83b2d;background:#f2e0d7}.full-derive-letter{font-family:var(--vedic-font-sanskrit);font-size:2.5rem;line-height:1.65}.full-derive-options{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.full-derive-options button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:50px;min-height:56px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:7px;cursor:pointer;padding:5px}.full-derive-options button span{font-family:var(--vedic-font-sanskrit);font-size:1.5rem;line-height:1.4}.full-derive-options button small{font-size:.65rem}.full-derive-cell>small{font-size:.8rem}.practice-visual-tile.flow-S{color:#a06b20;background:#f4e9d5}.practice-visual-tile.flow-P{color:#56796b;background:#e1eae3}.practice-visual-tile.flow-A,.practice-visual-tile.flow-N{color:#52657e;background:#e8e6ee}@media(max-width:600px){.full-derive-cell{padding:8px;min-width:72px}.full-derive-letter{font-size:2rem}.full-derive-options button{min-width:44px}}
 
 .full-derive-cell.derive-feedback-right{border:2px solid #56796b}.full-derive-cell.derive-feedback-wrong{border:2px dashed #a83b2d}.full-derive-cell.derive-mark-2{color:#a06b20;background:#f4e9d5}.full-derive-cell.derive-mark-1{color:#52657e;background:#e8e6ee}.full-derive-cell.derive-mark-0{color:var(--ink);background:var(--paper)}

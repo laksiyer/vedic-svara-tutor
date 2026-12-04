@@ -1,61 +1,42 @@
-VEDIC SVARA TUTOR — NEXT REVISION
+VEDIC SVARA TUTOR — KRISHNA SANSKRIT FONT-ONLY PATCH
 
-What changed:
-- Added a compact course map / index.
-- Corrected “Navapadasayyā” to “Navapadaśayyā”.
-- Removed the separate “Check answer” button.
-- Udātta selection now gives immediate feedback.
-- A correct udātta answer flows directly into a second exercise:
-  derive the remaining anudātta and svarita values from the same pada.
-- Added one-click RUN-VEDIC-SVARA.bat.
-- Preserved the acknowledgment to Śrī Venkita Krishnan Mama.
+1. Extract this patch ZIP outside the repository. Keep your original
+   KrishnaSanskrit.zip available. This patch does not redistribute font files.
+2. Double-click INSTALL-KRISHNA.bat (requires Python 3 installed on Windows).
+3. Accept F:\github\vedic-svara-tutor or enter your actual repo location.
+   When prompted, enter or drag in the original KrishnaSanskrit.zip path.
+4. The installer edits recognized font-family declarations in website/src CSS
+   in place, imports krishna-sanskrit.css, and extracts the original WOFF2
+   and OFL.txt into website/src/fonts. It does not edit TypeScript, JSX,
+   exercise data, source text or encoding. It prints a backup path outside
+   the repository. Unrecognized CSS declarations are left alone.
+5. Run your existing RUN-VEDIC-SVARA.bat, then refresh Chrome (Ctrl+F5).
+   Check Lesson 1 नमः॑ and the interactive examples, Lesson 6 dīrghasvarita,
+   Lesson 9 kampa and Lesson 12 nasal signs. Check small buttons and tall
+   accent stacks for clipping. If a mark is in a separate span, changing the
+   font alone may not solve a dotted-circle problem.
+6. Review GitHub Desktop Changes. Only CSS and the font/licence assets should
+   appear from this installer. Commit and push after local review.
 
-Replace:
-- website/src/App.tsx
-- website/src/App.css
-- website/src/index.css
-- website/src/lesson1Exercises.ts
+COMPARISON
+Double-click FONT-TEST.html, then choose the WOFF2 file from the extracted
+original font archive. This test is separate from the app and stays outside
+its repo. It compares identical strings with both font stacks, including
+an intentional standalone combining-mark control and split-span control.
+To temporarily switch the tutor to the old font in Chrome, open Developer
+Tools > Console and enter:
+  document.documentElement.dataset.vedicFont = 'legacy'
+To restore Krishna Sanskrit:
+  delete document.documentElement.dataset.vedicFont
+These change only the temporary DOM attribute, not the files. Alternatively,
+change the CSS variable --vedic-font-prefix to an empty value (a space before
+its semicolon) in website/src/krishna-sanskrit.css. No JSX changes are needed.
 
-Then double-click RUN-VEDIC-SVARA.bat from the repo root.
-
-Consolidated revision adds:
-- Upcoming labels for lessons 3–5.
-- Traditional accent marks on derivation tiles.
-- Combined marked form after successful derivation.
-- Real Rudram U–A–U visual example using शिवेन वचसा.
-
-SOURCE-FAITHFUL REVISION
-- Traditional marked forms are no longer generated mechanically.
-- Each exercise now stores the actual curated Rudram Pada-pāṭha form.
-- The guided Lesson 1 drill excludes dīrgha-svarita, pragṛhya, upasarga, and unresolved visarga-display cases.
-- Added the key teaching point: “An unmarked syllable is not automatically an udātta.”
-- धन्व॑ने now explicitly explains: ध = unmarked udātta, न्व॑ = svarita, ने = unmarked anudātta.
-
-VISARGA NORMALIZATION REVISION
-- Preserves the exact curated source form separately from the learner-facing display form.
-- Normalizes known final-visarga cases such as नम॑ः -> नमः॑ for display.
-- Simple normalized visarga examples are returned to Lesson 1 practice.
-- The site shows a short note whenever a learner-facing form differs from the preserved source form.
-
-VISARGA RENDERING FIX
-- No longer relies on a Unicode Vedic combining mark after visarga in the browser.
-- Visarga accents are drawn with CSS, so the dotted-circle artifact disappears.
-- Original source text remains preserved.
-- Added rudram-padapatha-display-safe.txt, which uses explicit labels such as
-  ः{स्वरित} rather than problematic combining sequences.
-- Removed the multiword शिवेन वचसा example from Lesson 1.
-- Replaced Section 02 with the single-word धन्व॑ने notation lesson.
-
-BARAHA CANONICAL-SOURCE REVISION
-- Added website/src/data/rudram-padapatha-baraha.txt
-- Added website/src/data/rudramBaraha.ts
-- Baraha source now drives visarga accent semantics.
-- Browser-safe visarga rendering uses CSS, so no dotted circle appears.
-- धन्वने remains the single-word worked example.
-- Multiword U-A-U material remains postponed to a later lesson.
-
-FINAL VISARGA RENDERING FIX
-- The visarga is never rendered as a standalone span.
-- The preceding akṣara + visarga stay in one text cluster.
-- CSS draws only the accent mark.
-- This removes the dotted-circle artifact caused by isolated ः.
+TEST STATUS
+Installer was tested on an earlier archived tutor source tree; existing TS/TSX
+files were byte-for-byte unchanged and repeat installation made no further
+changes. The current local Windows checkout was not accessible. Browser
+navigation was blocked by the environment, so test in the user's own Chrome.
+Independent HarfBuzz-based rendering of contiguous samples was inspected.
+Krishna Sanskrit lacks private-use U+F184/U+F185; those remain untouched.
+Credit: https://github.com/iamsridhar/krishna-sanskrit (SIL OFL 1.1).
