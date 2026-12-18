@@ -1,5 +1,7 @@
-import RigTraining, { KampaBridge } from './RigTraining'
-import { rigMarks, rigPadaMarks } from './rigMarks'
+import {Chapter,Classify,RigMap} from './RigMap'
+import Svarankusha from './Svarankusha'
+import RigTraining, { KampaBridge, historyOf } from './RigTraining'
+import { rigReading } from './rigMarks'
 import { AccentCards, AccentWalkthrough } from './AccentIntroduction'
 import { useState } from 'react'
 import { passage, rigExamples, witnessUrl, type RigExample } from './rigPractice'
@@ -30,23 +32,12 @@ const lessons = [
 
 function FirstWord() {
   const first = passage('2.23.1')
-  const reading = rigMarks(first.samhita).split(' ')[0]
+  const reading = rigReading(first,'samhita').split(' ')[0]
   return <>
-    <AccentCards descriptions={{
-      udatta: 'The primary accent. In ग॒णानां᳚, the middle syllable णा carries the udātta. It has no written accent mark.',
-      anudatta: 'The lower accent. The horizontal line below ग॒ marks the anudātta immediately before णा.',
-      svarita: 'The raised accent. In this word, नां᳚ takes a dependent svarita because it follows the udātta णा. The two strokes above show its length.',
-    }} />
-    <div className="section-heading" id="rp-derivation">
-      <p className="section-number">01</p>
-      <div>
-        <p className="section-kicker">The central method · RV 2.23.1</p>
-        <h2>Begin with the udātta.</h2>
-        <p>Read गणानां in three syllables. Follow the middle syllable as the marks on either side take shape.</p>
-      </div>
-    </div>
     <AccentWalkthrough example={{
       reading,
+      condition: 'Here the next vowel after नां bears neither udātta nor svarita. Compare इन्द्र॒मिद् in Lesson 10, where the following udātta blocks this change.',
+      principles: ['Locate णा in the pada reading.', 'Check the syllable after नां.', 'Apply the ordinary rule only when the next accent allows it.'],
       syllables: [
         {text: 'ग', accent: 'anudatta'},
         {text: first.focus, accent: 'udatta'},
@@ -61,7 +52,8 @@ function FirstWord() {
       reminder: 'Both णा and त्वा are unmarked in the opening. Only णा is udātta here. The unmarked त्वा follows the svarita in pracaya.',
     }} />
     <div className="rv-actions rv-after-steps">
-      <a href="#rp-practice">Try the exercises ↓</a>
+      <a href="#rp-3-9">स्वरितनिमित्तम् · ३.९</a>
+      <a href="#rp-drill-2">Try the exercises ↓</a>
       <a href="#rp-3-4">ऋक्प्रातिशाख्यम् ३.४</a>
       <a href="#rp-3-11">प्रचयः · ३.११</a>
     </div>
@@ -71,7 +63,7 @@ function FirstWord() {
 function Opening() {
   const first = passage('2.23.1')
   const [learning, setLearning] = useState(false)
-  const [word, ...rest] = rigMarks(first.samhita).split(' ')
+  const [word, ...rest] = rigReading(first,'samhita').split(' ')
   const middle = word.indexOf(first.focus)
   return <section className="rv-opening">
     <div className="rv-label">
@@ -85,26 +77,28 @@ function Opening() {
       <span className="rv-high">{first.focus}</span>
       <span className="rv-fall">{word.slice(middle+first.focus.length)}</span>
       {' '}{rest.join(' ')}
-    </> : rigMarks(first.samhita)}</p>
+    </> : rigReading(first,'samhita')}</p>
     <details className="rv-source"><summary>Source notation · RV 2.23.1</summary>
       <span lang="sa">{first.samhita}</span>
     </details>
-    <a href="#rp-derivation">Begin the derivation ↓</a>
+    <a href="#rp-drill-1">Find the udātta ↓</a>
   </section>
 }
 
 function Reading({item, reveal}: {item: RigExample, reveal: boolean}) {
   const start = item.samhita.indexOf(item.focus)
+  const joined = rigReading(item,'samhita')
+  const separate = rigReading(item,'pada')
   return <div className="rv-text">
     <div className="rv-label"><span lang="sa">पदपाठः</span>
       <a href={witnessUrl(item)} target="_blank" rel="noreferrer">RV {item.ref} ↗</a>
     </div>
-    <p lang="sa">{rigPadaMarks(item.pada)}</p>
+    <p lang="sa">{separate}</p>
     {reveal && <>
       <div className="rv-label" lang="sa">संहितापाठः</div>
-      <p lang="sa">{rigMarks(item.samhita).slice(0,start)}<mark>{rigMarks(item.focus)}</mark>{rigMarks(item.samhita).slice(start+item.focus.length)}</p>
+      <p lang="sa">{joined.slice(0,start)}<mark>{joined.slice(start,start+item.focus.length)}</mark>{joined.slice(start+item.focus.length)}</p>
     </>}
-    {(rigPadaMarks(item.pada)!==item.pada || (reveal && rigMarks(item.samhita)!==item.samhita)) &&
+    {(separate!==item.pada || (reveal && joined!==item.samhita)) &&
       <details className="rv-source"><summary>Source notation</summary>
         <span lang="sa">{item.pada}</span>
         {reveal && <span lang="sa">{item.samhita}</span>}
@@ -126,7 +120,7 @@ function GuidedReading({item}: {item: RigExample}) {
     </button>
     {shown && <div className="rv-feedback">
       <strong>{item.answer}</strong>
-      <p>{rigMarks(item.explanation)}</p>
+      <p>{item.explanation}</p>
       <RuleLink item={item} />
     </div>}
   </div>
@@ -173,7 +167,7 @@ function Practice() {
         onClick={() => setAnswers({...answers,[ref]:choice})}>{choice}</button>)}</div>
     <div aria-live="polite">{answer && <div className="rv-feedback">
       <strong>{answer === item.answer ? 'Correct' : 'Answer · '+item.answer}</strong>
-      <p>{rigMarks(item.explanation)}</p>
+      <p>{item.explanation}</p>
       <div className="rv-actions">
         <button onClick={() => remaining.length ? setRef(remaining[0].ref) : setFinished(true)}>
           {remaining.length ? 'Next question →' : 'See results'}
@@ -184,21 +178,48 @@ function Practice() {
   </div>
 }
 
+function GuidedTopic({topic}:{topic:number}){
+ const lesson=lessons[topic]
+ const [ref,setRef]=useState(lesson.refs[0])
+ return <div className="rv-course rv-card">
+   <p className="section-kicker">Guided reading · {lesson.name}</p>
+        <p>{lesson.guide}</p>
+        {lesson.refs.length > 1 && <div className="rv-actions">{lesson.refs.map(id =>
+          <button key={id} aria-pressed={ref===id} onClick={() => setRef(id)}>RV {id}</button>)}</div>}
+        <GuidedReading key={ref} item={passage(ref)} />
+ </div>
+}
+
 export default function RigCourse() {
-  const [lesson,setLesson] = useState(lessons[0])
-  const [ref,setRef] = useState(lesson.refs[0])
-  return <section className="lesson-section rv-intro" id="rp-course">
-    <div className="rv-actions">
-      <a href="#rp-practice">अभ्यासः · Practice</a>
-      <a href="#rp-kampa">प्रकम्पः</a>
-      <a href="#rp-lessons">Guided readings</a>
-      <a href="#rp-index">ऋग्वेदप्रातिशाख्यम् · Reference</a>
-    </div>
-    <div className="rv-course"><Opening /></div>
+ const [history,save]=useState(historyOf)
+ const drills=(unit:number)=><RigTraining unit={unit-1} history={history} save={save} />
+ return <section className="lesson-section rv-intro" id="rp-course">
+  <RigMap />
+  <Chapter n={1}>
+   <div className="rv-course"><Opening /></div>
+    <AccentCards symbols={{udatta:"उ",anudatta:"अ",svarita:"स्व"}} descriptions={{
+      udatta: 'The primary accent. In ग॒णानां᳚, the middle syllable णा carries the udātta. It has no written accent mark.',
+      anudatta: 'The lower accent. The horizontal line below ग॒ marks the anudātta immediately before णा.',
+      svarita: 'A combination of udātta and anudātta in one syllable (RP 3.2–3). In this word, नां᳚ takes a dependent svarita because it follows the udātta णा. The two strokes above show its length.',
+    }} />
+   <p>In this first example, look back from the dependent svarita. An independent svarita needs a different test in <a href="#rp-lesson-7">Lesson 7</a>.</p>
+   <GuidedTopic topic={0} />
+   {drills(1)}
+  </Chapter>
+  <Chapter n={2}>
+   <div id="rp-derivation"><FirstWord /></div>
+   <GuidedTopic topic={1} />
+   {drills(2)}
+  </Chapter>
+  <Chapter n={3}>{drills(3)}</Chapter>
+  <Chapter n={4}>{drills(4)}</Chapter>
+  <Chapter n={5}><GuidedTopic topic={2} />{drills(5)}</Chapter>
+  <Chapter n={6}>
     <aside id="rp-dirgha" className="rv-length">
+      <p className="section-kicker">Reading convention · Double strokes are a teaching aid</p>
       <h2 lang="sa">दीर्घस्वरितः</h2>
-      <p>Find the two svaritas in the opening. In <b lang="sa">नां᳚</b> the vowel आ is long, so we show two strokes above. In <b lang="sa">प॑</b> the vowel अ is short and takes one stroke. Both are svaritas.</p>
-      <p>First locate the svarita, then check its length. The long आ in <b lang="sa">णा</b> carries udātta and stays unmarked.</p>
+      <p>Find the two svaritas in <b lang="sa">ग॒णानां᳚ त्वा ग॒णप॑तिं हवामहे</b>. In <b lang="sa">नां᳚</b> the vowel आ is long, so we show two strokes above. In <b lang="sa">प॑</b> the vowel अ is short and takes one stroke. Both are svaritas.</p>
+      <p>First locate the svarita, then check the vowel and its surroundings. The long आ in <b lang="sa">णा</b> carries udātta and stays unmarked.</p>
       <p><b lang="sa">इन्द्र᳚म् ।</b> (RV 1.7.1) illustrates a second case. The अ of द्र is short. In the isolated pada, the extra duration is heard on the closing म्. In <b lang="sa">इन्द्र॒मिद्</b> the following accent prevents the svarita altogether.</p>
       <details><summary>Why does the source show one stroke?</summary>
         <p>The double stroke is a recitation aid in this course. Some editions use one sign for both lengths. Our reading aid distinguishes long vowels bearing svarita, even inside a phrase. Compare <span lang="sa">मा नो᳚ म॒हान्त॑मु॒त</span> (RV 1.114.7). The two strokes belong above नो. The verse ending ॥ is separate.</p>
@@ -206,32 +227,21 @@ export default function RigCourse() {
         <a href="https://sanskritdocuments.org/doc_veda/rudrasUktam.html">Accented Rudrasūkta · RV 1.114.1, 7 ↗</a> · <a href="https://www.saiveda.net/en/faq.html">Chanting conventions · §§6, 8 ↗</a>
       </details>
     </aside>
-    <FirstWord />
-    <RigTraining />
-    <KampaBridge />
-    <div className="rv-course" id="rp-lessons">
-      <h2>पाठाभ्यासः · Four guided topics</h2>
-      <div className="rv-map">{lessons.map((row,i) =>
-        <button key={row.id} aria-pressed={row.id === lesson.id}
-          onClick={() => {setLesson(row); setRef(row.refs[0])}}>
-          <small>Reading 0{i+1}</small><span lang="sa">{row.name}</span>{row.title}
-        </button>)}</div>
-      <div className="rv-card">
-        <h2>{lesson.title}</h2>
-        <p>{lesson.guide}</p>
-        {lesson.refs.length > 1 && <div className="rv-actions">{lesson.refs.map(id =>
-          <button key={id} aria-pressed={ref===id} onClick={() => setRef(id)}>RV {id}</button>)}</div>}
-        <GuidedReading key={ref} item={passage(ref)} />
-        <div className="rv-actions">{lessons.map((row,i) =>
-          Math.abs(i-lessons.indexOf(lesson)) === 1 &&
-          <button key={row.id} onClick={() => {setLesson(row); setRef(row.refs[0])}}>
-            {i < lessons.indexOf(lesson) ? '← ' : ''}{row.name}{i > lessons.indexOf(lesson) ? ' →' : ''}
-          </button>)}</div>
-      </div>
-      <h2 id="rp-passages">पदपाठः → संहितापाठः · 11 questions</h2>
-      <p>Use the pada reading to predict the accent. Each answer reveals the corresponding passage in continuous recitation.</p>
-      <Practice />
-      <p><a href="#rp-practice">↑ Practice centre</a></p>
-    </div>
-  </section>
+   {drills(6)}
+  </Chapter>
+  <Chapter n={7}><Classify /></Chapter>
+  <Chapter n={8}><Classify advanced /></Chapter>
+  <Chapter n={9}><KampaBridge /></Chapter>
+  <Chapter n={10}><GuidedTopic topic={3} /></Chapter>
+  <Chapter n={11}>
+   <div className="rv-course" id="rp-passages">
+    <p>Use the pada reading to predict the accent. Each answer reveals the corresponding passage in continuous recitation.</p>
+    <Practice />
+   </div>
+  </Chapter>
+  <RigTraining history={history} save={save} />
+  <p><a href="#rp-lessons">↑ Course map</a></p>
+  <Svarankusha />
+  <p><a href="#rp-lessons">↑ Course map</a></p>
+ </section>
 }

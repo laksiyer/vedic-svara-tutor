@@ -1,12 +1,21 @@
-// Editorial display only. Limit this to the current Śākala excerpts.
-// Each replacement preserves the UTF-16 offset used for highlighting.
-// Never apply to Taittirīya, sūtra texts or stored witnesses.
-const forms = ['नां॑','ना॑म्','मी॑','से॑','ने॑','नो॑','या॑','हे॑','गा॑','ता॑','ये॑','णा॑म्','ना॑']
-export function rigMarks(text: string) {
-  return forms.reduce((out, form) => out.replaceAll(form, form.replace('॑','᳚')),text)
-}
+import type {RigExample} from './rigPractice'
 
-// The nasal closes the isolated pada. Do not extend this to a joined म.
-export function rigPadaMarks(text: string) {
-  return rigMarks(text).replace(/(इन्द्र|म॒हान्त)॑म्(?=\s*।|$)/gu, '$1᳚म्')
+// One-based positions among upper signs in each reviewed excerpt.
+// Teaching cues only, never derive them from an arbitrary matching syllable.
+type Patha='pada'|'samhita'
+const cues:Record<string,Partial<Record<Patha,number[]>>>={
+ '2.23.1':{pada:[1],samhita:[1]},
+ '1.1.1':{samhita:[1]},
+ '1.114.1':{pada:[2,3],samhita:[2,3]},
+ '1.114.7':{pada:[1],samhita:[1]},
+ '1.2.1':{samhita:[1]},
+ '1.4.1':{pada:[1],samhita:[1]},
+ '1.5.1':{samhita:[1]},
+ '1.7.1':{pada:[1],samhita:[1]},
+}
+export function rigReading(item:RigExample,mode:Patha){
+ const positions=cues[item.ref]?.[mode]
+ if(!positions)return item[mode]
+ let i=0
+ return item[mode].replace(/॑/g,()=>positions.includes(++i)?'᳚':'॑')
 }

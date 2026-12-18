@@ -71,7 +71,7 @@ function accentShortLabel(accent: Accent) {
   return 'स्व'
 }
 
-export function AccentCards({descriptions}: {descriptions?: Record<Accent, string>}) {
+export function AccentCards({descriptions,symbols}: {descriptions?: Record<Accent, string>,symbols?:Record<Accent,string>}) {
   return (
     <div className="accent-grid">
       {accentInformation.map((accent) => (
@@ -80,7 +80,7 @@ export function AccentCards({descriptions}: {descriptions?: Record<Accent, strin
           key={accent.name}
         >
           <span className={`pitch-symbol ${accent.accent}-symbol`}>
-            {accent.symbol}
+            {symbols?.[accent.accent] ?? accent.symbol}
           </span>
           <div>
             <h2 lang="sa">{accent.name}</h2>
@@ -97,6 +97,8 @@ interface WorkedExample {
   reading: string
   steps: [string, string, string, string]
   reminder: string
+  condition: string
+  principles: [string,string,string]
 }
 
 export function AccentWalkthrough({example}: {example?: WorkedExample}) {
@@ -114,7 +116,7 @@ export function AccentWalkthrough({example}: {example?: WorkedExample}) {
         <div className="stage-header">
           <div>
             <p className="stage-count">Step {derivationStage + 1} of 4</p>
-            <h3>{stageInformation[derivationStage].title}</h3>
+            <h3>{example ? ['Start with the unmarked word','Identify the udātta on णा','Supply the low accents in this word','Check the next accent before assigning svarita'][derivationStage] : stageInformation[derivationStage].title}</h3>
             <p>{example?.steps[derivationStage] ?? stageInformation[derivationStage].explanation}</p>
           </div>
 
@@ -170,6 +172,7 @@ export function AccentWalkthrough({example}: {example?: WorkedExample}) {
 
         {derivationStage === 3 && (
           <div className="rule-reveal">
+            {example&&<p>{example.condition} <a href="#rp-3-9">ऋक्प्रातिशाख्यम् ३.९</a></p>}
             <div className="rule-formula">
               <span className="udatta-rule">उदात्तः</span>
               <span>+</span>
@@ -201,9 +204,9 @@ export function AccentWalkthrough({example}: {example?: WorkedExample}) {
           {example?.reminder ?? 'Locate the udātta first. The remaining accents are then determined by their position around it.'}
         </blockquote>
         <div className="principle-list">
-          <p><span>1</span>Find the udātta.</p>
-          <p><span>2</span>Treat the other syllables as anudātta.</p>
-          <p><span>3</span>Apply the udātta–svarita rule.</p>
+          <p><span>1</span>{example?.principles[0] ?? 'Find the udātta.'}</p>
+          <p><span>2</span>{example?.principles[1] ?? 'Treat the other syllables as anudātta.'}</p>
+          <p><span>3</span>{example?.principles[2] ?? 'Apply the udātta–svarita rule.'}</p>
         </div>
       </aside>
     </div>

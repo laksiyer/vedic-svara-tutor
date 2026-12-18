@@ -39,7 +39,7 @@ export const rigExamples: RigExample[] = [
     focus: 'द्रा', rule: 4,
     question: 'Where is the udātta in रुद्राय?',
     choices: ['द्रा','य','रु'], answer: 'द्रा',
-    explanation: 'In रु॒द्राय॑, रु is marked below and य above. The intervening द्रा is udātta. Look for the same pattern in त॒वसे॑.',
+    explanation: 'In रु॒द्राय॑, रु is marked below and य above. The intervening द्रा is udātta. Look for the same pattern in त॒वसे᳚.',
   },
   {
     ref: '1.114.7',
@@ -48,7 +48,7 @@ export const rigExamples: RigExample[] = [
     focus: 'नो॑', rule: 9,
     question: 'Which part of the joined opening carries the svarita after मा?',
     choices: ['म in महान्तम्','मा','नो'], answer: 'नो',
-    explanation: 'Start with the udātta मा. Trace the low नः॒ to नो॑ in this context. The next syllable म॒ is low, so it does not block the svarita. Compare म॒हान्त᳚म् in isolation with म॒हान्त॑मु॒त, where म् joins उ.',
+    explanation: 'Start with the udātta मा. Trace the low नः॒ to नो᳚ in this context. The next syllable म॒ is low, so it does not block the svarita. Compare म॒हान्त᳚म् in isolation with म॒हान्त॑मु॒त, where म् joins उ.',
   },
   {
     ref: '1.114.8',
@@ -66,7 +66,7 @@ export const rigExamples: RigExample[] = [
     focus: 'या॑', rule: 9,
     question: 'After आ, which syllable of याहि takes svarita?',
     choices: ['हि','या','Neither'], answer: 'या',
-    explanation: 'Both syllables of या॒हि॒ are low in the pada text. The preceding udātta आ, heard at the end of वाय॒वा, gives rise to the svarita on या॑.',
+    explanation: 'Both syllables of या॒हि॒ are low in the pada text. The preceding udātta आ, heard at the end of वाय॒वा, gives rise to the svarita on या᳚.',
   },
   {
     ref: '1.3.1', witness: '३',
@@ -91,9 +91,9 @@ export const rigExamples: RigExample[] = [
     pada: 'प्र । गा॒य॒त॒ ।',
     samhita: 'प्र गा॑यत',
     focus: 'यत', rule: 11,
-    question: 'What accounts for the two unmarked syllables after गा॑?',
+    question: 'What accounts for the two unmarked syllables after गा᳚?',
     choices: ['Two udāttas','Pracaya','Two svaritas'], answer: 'Pracaya',
-    explanation: 'The separate pada shows the low syllables. After the svarita on गा॑, the following य and त form a run of pracaya in this reading.',
+    explanation: 'The separate pada shows the low syllables. After the svarita on गा᳚, the following य and त form a run of pracaya in this reading.',
   },
   {
     ref: '1.6.1', witness: '६',

@@ -1,4 +1,5 @@
-import { rigMarks } from './rigMarks'
+import { RigRuleCheck } from './RigRuleCheck'
+import { rigReading } from './rigMarks'
 import { passage, witnessUrl } from './rigPractice'
 import { useEffect, useState } from 'react'
 import { rigveda } from './rigveda'
@@ -181,7 +182,8 @@ export default function SutraIndex({school}: {school: 'tp' | 'rp'}) {
   }
 
   return <section className="lesson-section sutras" id="sutras">
-    {isRig && <a className="rv-return" href="#rp-course">↑ स्वरशिक्षा · Lessons</a>}
+    {isRig && <><a className="rv-return" href="#rp-course">↑ स्वरशिक्षा · Lessons</a>
+      <p>III.10 names five svaritas arising at a junction. The sevenfold list in स्वराङ्कुशशिक्षा ११–१२ includes jātya and distinguishes pauses. For kampa, look for the four types in III.19 and check the following accent.</p></>}
     <p className="section-kicker">{isRig ? 'Ṛgveda Prātiśākhya · Paṭala III · 19 verses' : 'Taittirīya · 70 selected passages'}</p>
     <h2 lang="sa">प्रातिशाख्यसूत्रानुक्रमणिका</h2>
     <div className="sutra-links">{paths.filter(([id]) => id.startsWith(school)).map(([id,title]) =>
@@ -225,9 +227,11 @@ export default function SutraIndex({school}: {school: 'tp' | 'rp'}) {
           <figcaption>{selected.example.name} · {selected.example.source}</figcaption>
           <div lang="sa">{selected.example.before} → {selected.example.after}</div>
         </figure>}
+        {selected.id === 'rp-3-19' && <a href="#rp-sa-20">स्वराङ्कुशशिक्षा · २० ↑</a>}
+        {selected.id === 'rp-3-10' && <a href="#rp-sa-11">स्वराङ्कुशशिक्षा · ११ ↑</a>}
         {selected.id === 'rp-3-9' && <figure>
           <figcaption><a href={witnessUrl(agni)}>ऋग्वेदः १.१.१</a> · पदपाठः → संहितापाठः</figcaption>
-          <div lang="sa">{agni.pada} → {rigMarks(agni.samhita)}</div>
+          <div lang="sa">{agni.pada} → {rigReading(agni,'samhita')}</div>
           <details><summary>दीर्घस्वरितः · Source notation</summary>
             <span lang="sa">{agni.samhita}</span> · The teaching view doubles the stroke over long ई.
           </details>
@@ -258,6 +262,7 @@ export default function SutraIndex({school}: {school: 'tp' | 'rp'}) {
         {sameSchool.length > 0 && <><h4>सम्बद्धसूत्राणि</h4>
           <div className="sutra-links">{sameSchool.map(row =>
             <button key={row.id} onClick={() => choose(row,true)}>{row.label}</button>)}</div></>}
+        {isRig && selected.verse && <RigRuleCheck key={selected.id} id={selected.id} />}
         <Comparison key={selected.id} selected={selected} candidates={comparisons} related={related} />
         <div className="sutra-links sutra-source">
           {isRig && <a href="#rp-practice">अभ्यासः ↑</a>}

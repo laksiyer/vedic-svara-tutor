@@ -1,13 +1,41 @@
-# Vedic Svara Tutor · H08 · 2026-12-17
+# Vedic Svara Tutor · H11 · 2026-12-18
 
-Resume with SvaraTutor-H08-Full.zip or a newer owner-supplied source snapshot.
+Resume with SvaraTutor-H11-Full.zip or a newer owner-supplied source snapshot.
 The original course is Taittirīya. The separate Śākala reader contains all
 19 stanzas of Ṛgveda Prātiśākhya III. See SVR-004 for witness choices.
 The user requires strict separation except when a student requests comparison.
 The Study selector stores only the chosen school. Explicit passage links open
 the corresponding school. Comparison is local to the open passage.
 
+## H11 · Śākala svara audit
+
+All 19 stanzas have a reading check in the index. See SVR-012 for scope,
+variant readings and the remaining teacher review. No new varṇa lessons.
+Production build passed. Server rendering checked 54 Śākala links for
+school separation and the fresh default for Taittirīya. All 120 foundation
+answer records and 11 pairs of readings match H10. Earlier interactive
+test results below are historical.
+
 ## Current Śākala course
+
+H10 · The installed H09 tree matched the owner-supplied full archive.
+Use #rp-lessons for the 11-card course map and #rp-lesson-1 through
+#rp-lesson-11 for individual lessons. RigMap.tsx holds the chapter titles,
+navigation and two classification exercises. RigCourse.tsx arranges the
+lessons. RigTraining.tsx shares foundation history across the lesson and
+mixed practice views. Lessons 1, 2, 5 and 10 contain the old guided topics.
+The two readers follow practice as separate references. Lesson 11 covers
+excerpts. Advanced classification scores belong to the current session.
+Taittirīya remains the first-visit default. See SVR-011.
+
+
+H09 reader · #rp-svarankusha. #rp-sa-1 to #rp-sa-22
+select a study card. Use Svarankusha.tsx, Svarankusha.css and svarankushaData.ts.
+Read SVR-010 before editing. Original lines load on request from the linked site
+or a pasted transcription. Offline commentary, 13 RV pairs and all questions
+are included. Scores use svara.rp.svarankusha.1. The reader is separate from
+the Prātiśākhya index. No changes to Taittirīya lessons or the default school.
+
 
 H07 baseline · See #rp-dirgha and SVR-007/008. Review new excerpts before extending
 rigMarks.ts. Confirmed 15 double strokes across 22 teaching excerpts.
@@ -20,9 +48,9 @@ component. Both walkthroughs passed stage, badge, result and reset checks.
 Review the three cards on narrow screens and check the marks on ग॒णानां᳚.
 
 Open #rp-practice for 6 × 20 exercises in RigTraining.tsx and rigFoundations.ts.
-#rp-kampa adds two numeral drills. #rp-lessons contains four guided topics,
+#rp-kampa adds two numeral drills. #rp-lessons contains the course map,
 #rp-passages the 11 paired questions, #rp-index the scholarly reader.
-Only Śākala foundation results persist under svara.rp.foundations.1 when
+Śākala foundation results persist under svara.rp.foundations.1 when
 storage is available. Quiz rounds reset on reload. See SVR-009 for sources.
 App.tsx selects the school. RigCourse.tsx and RigCourse.css provide the
 student interface. rigPractice.ts holds both passage readings and targeted
@@ -31,7 +59,8 @@ See SVR-005 for source scope. Readings are excerpts, not whole hymns.
 
 ## Next priority
 
-H09 · Teach independent svaritas before full prakampa derivation. Check additional
+H11 · Collate verse 6 and the closing numbers, locate the exception in 15,
+and verify the interpretation of 16–17 with a teacher. Check additional
 Śākala passages for jātya, the sandhi names in RP 3.10 and prakampa in 3.19.
 Continue collation with print and Uvaṭa. Keep cross-Veda study opt-in.
 Defer varṇakrama (SVR-003).
@@ -64,11 +93,11 @@ A source snapshot does not back up Git history. Keep the working repository.
 - CHANGELOG.md records the changes since the supplied baseline.
 
 
-## Apply H08
+## Apply H11
 
-Merge the extracted H08-Update contents into the checkout at the root
-containing AGENTS.md, after checking for newer edits. The cumulative update
-works against 1928d8b or H01–H07. The full archive includes the update.
+Merge the extracted H11-Update contents into the checkout at the root
+containing AGENTS.md, after checking for newer edits. The incremental update
+works against H10. The full archive includes the update.
 No commit or deployment was made.
 
 Both outcomes of 120 foundation tasks, two numeral drills, mixed mode,
@@ -78,3 +107,15 @@ digital sources. Verify browser layout and the production build locally.
 Use RUN-VEDIC-SVARA.bat for preview and select ऋग्वेदः. Check opening accents,
 lesson selection, mixed practice, the lower mark on ये॒, #rp-3-9 and return.
 Run npm run build inside website with the existing Windows dependencies.
+
+
+H09 tests passed for source boundaries on retrieved text, paste, recall,
+22 direct routes and 22 questions including incorrect answers and retry.
+H08 programmatic tests passed. The live cross-origin request, font placement,
+mobile layout and Windows production build still require browser checks.
+
+H10 checks on Windows · TypeScript and Vite production build. Desktop
+browser at 1280 px verified all map targets, lessons 1 and 7, source
+navigation back to the map, shared practice progress and number wrapping.
+Vite warned about JS bundle size. Mobile and remote source loading untested.
+Historical build limitations above refer to earlier releases.

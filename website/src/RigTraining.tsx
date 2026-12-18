@@ -4,7 +4,7 @@ import './RigTraining.css'
 
 type History=Record<string,boolean>
 const key='svara.rp.foundations.1'
-function historyOf():History{
+export function historyOf():History{
  try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{return {}}
 }
 function shuffle<T>(rows:T[]){
@@ -49,11 +49,12 @@ export function Question({q,record,advance,last}:{q:Drill,record:(ok:boolean)=>v
  </>
 }
 
-export default function RigTraining(){
- const [history,save]=useState(historyOf)
- const [lesson,pick]=useState(0)
- const [rows,load]=useState(bank[0])
- const [title,name]=useState('Lesson 1')
+type TrainingProps={unit?:number,history:History,save:(h:History)=>void}
+export default function RigTraining({unit,history,save}:TrainingProps){
+ const centre=unit===undefined
+ const [lesson,pick]=useState(unit??0)
+ const [rows,load]=useState(bank[unit??0])
+ const [title,name]=useState('Lesson '+((unit??0)+1))
  const [pos,move]=useState(0)
  const [wrong,miss]=useState<Drill[]>([])
  const [round,bump]=useState(0)
@@ -69,8 +70,9 @@ export default function RigTraining(){
    save(h)
    try{localStorage.setItem(key,JSON.stringify(h))}catch{/* Session only */}
  }
- return <section className="rv-course rf" id="rp-practice">
-  <p className="section-kicker">Śākala · 6 lessons · 120 exercises</p>
+ return <section className="rv-course rf" id={centre?"rp-practice":"rp-drill-"+(lesson+1)}>
+  {centre&&<>
+  <p className="section-kicker">Śākala · 6 foundation lessons · 120 exercises</p>
   <h2>स्वराभ्यासः · Practice centre</h2>
   <p>Choose a lesson or mix all six. Each card counts the answers you last got right on this device. Choosing a new set restarts the round.</p>
   <div className="rf-map">{units.map(([sa,en],i)=>{
@@ -85,11 +87,12 @@ export default function RigTraining(){
    <button onClick={()=>start(shuffle(bank.flat()),'All lessons')}>Shuffle all · 120</button>
    <button disabled={!missed.length} onClick={()=>start(missed,'Review')}>Review mistakes · {missed.length}</button>
   </div>
+  </>}
   <div className="rv-card">
    {q?<><div className="rv-label"><span>{title} · {pos+1} / {rows.length}</span><a href={'#rp-3-'+units[active][3]}>{active===5?'Pitch background · ':''}ऋक्प्रातिशाख्यम् ३.{String(units[active][3]).replace(/\d/g,n=>'०१२३४५६७८९'[Number(n)])}</a></div>
     <p className="section-kicker">{units[active][0]} · {units[active][1]}</p>
     <p>{units[active][2]}</p>
-    <details key={active} className="rf-model"><summary>Worked example · उदाहरणम्</summary>
+    <details key={active} open={!centre} className="rf-model"><summary>Worked example · उदाहरणम्</summary>
      <div className="rf-answer" lang="sa">{models[active][0]}</div>{models[active][1]}
     </details>
     <Question key={round+'-'+q.id} q={q} record={record} last={pos+1===rows.length} advance={()=>move(pos+1)} />
@@ -97,10 +100,10 @@ export default function RigTraining(){
     <div className="rv-actions">
      {wrong.length>0&&<button onClick={()=>start(wrong,'Review')}>Retry missed · {wrong.length}</button>}
      <button onClick={()=>start(rows,title)}>Start again</button>
-     {title.startsWith('Lesson')&&lesson<5&&<button onClick={()=>start(bank[lesson+1],'Lesson '+(lesson+2),lesson+1)}>Next lesson →</button>}
+     {centre&&title.startsWith('Lesson')&&lesson<5&&<button onClick={()=>start(bank[lesson+1],'Lesson '+(lesson+2),lesson+1)}>Next lesson →</button>}
     </div></>}
   </div>
-  <a href="#rp-passages">Apply the rules to paired readings ↓</a>
+  {centre&&<a href="#rp-passages">↑ Lesson 11 · Paired readings</a>}
  </section>
 }
 
@@ -113,7 +116,7 @@ export function KampaBridge(){
  const [choice,answer]=useState('')
  const [ref,text,digit,why,url]=kampa[index]
  return <section className="rv-course rv-card rf" id="rp-kampa">
-  <p className="section-kicker">After Lesson 6 · A first look at independent svarita</p>
+  <p className="section-kicker">RV 1.23.19 and 1.38.3 · Practice</p>
   <h2>प्रकम्पः · Read the numeral</h2>
   <p>In the four cases (जात्य, अभिनिहित, क्षैप्र and प्रश्लिष्ट) named in <a href="#rp-3-19">ऋक्प्रातिशाख्यम् ३.१९</a>, listen for the next udātta or svarita. The voice dips before it rises again. The numeral belongs to the preceding independent svarita. Its vowel determines the choice of १ (short) or ३ (long).</p>
   <p>Two strokes on <span lang="sa">मी᳚</span> in our teaching view simply flag length. In this exercise the square hides a numeral and its signs. Which numeral fits?</p>

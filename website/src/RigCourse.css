@@ -60,3 +60,19 @@
 .rv-length summary, .rv-source summary { cursor: pointer; font-weight: 600; }
 .rv-source { margin-block: 1rem; }
 .rv-source span { display: block; }
+
+#rp-lessons.course-map { margin-top: 0; }
+#rp-lessons .course-map-heading { flex-wrap: wrap; }
+#rp-lessons .course-map-item { color:var(--ink); min-width:0; overflow-wrap:anywhere; }
+#rp-lessons .course-map-item:hover, #rp-lessons .course-map-item:focus-visible { border-color:var(--vermilion); background:var(--vermilion-soft); }
+.rp-chapter { margin-top:clamp(2rem,5vw,5rem); padding-top:2.5rem; border-top:1px solid var(--line); scroll-margin-top:4rem; }
+.rp-chapter .section-heading { margin-bottom:1.75rem; }
+.rp-links {justify-content:space-between; gap:1rem; flex-wrap:wrap}
+.rp-links .reading-option {text-decoration:none;overflow-wrap:anywhere}
+.rp-chapter .rv-opening {margin-bottom:1.5rem}
+.rp-chapter .accent-grid {margin-bottom:1.5rem}
+.rp-chapter .rf {padding-bottom:0}
+.rp-chapter .rv-card {margin-bottom:1rem}
+@media (min-width:761px) and (max-width:1080px){#rp-lessons .course-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.rp-links{align-items:stretch;flex-direction:column}#rp-lessons .course-map-item{min-height:auto}#rp-lessons .course-map-grid{grid-template-columns:1fr}}
+#rp-lessons .course-map-number {flex:0 0 auto; white-space:nowrap; overflow-wrap:normal}

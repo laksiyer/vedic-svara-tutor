@@ -1,5 +1,35 @@
 # Change log
 
+## H11 · 2026-12-18
+
+- AccentIntroduction.tsx and RigCourse.tsx give the Śākala walkthrough
+  its own labels, conditions and reference to III.9.
+- rigMarks.ts, rigPractice.ts and rigFoundations.ts scope teaching marks
+  to reviewed readings and annotate foundation answers explicitly.
+- SutraIndex.tsx and RigRuleCheck.tsx distinguish the two classifications
+  and add 19 verse-specific checks with feedback.
+- PROJECT_STATUS.md and SCHOLARLY_REVIEW.md record tests and limitations.
+
+## H10 · 2026-12-18
+
+- website/src/RigMap.tsx adds 11 course cards, chapter links and two
+  classification drills using existing RV excerpts.
+- website/src/RigCourse.tsx and RigCourse.css bring readings and exercises
+  into their numbered lessons. References and mixed practice follow the course.
+- website/src/RigTraining.tsx shares the 120-item practice history.
+  website/src/App.tsx supports direct links to lessons and drills.
+- Updated PROJECT_STATUS.md, CHANGELOG.md and SCHOLARLY_REVIEW.md.
+  Apply the Update ZIP to H09 only. Full includes all prior releases.
+
+## H09 · 2026-12-18
+
+- website/src/Svarankusha.tsx, Svarankusha.css and svarankushaData.ts add a
+  guide to 21 teaching passages and the attribution with 22 self-checks,
+  source links, optional transcription, recall mode and review.
+- website/src/RigCourse.tsx, App.tsx and SutraIndex.tsx connect the guide
+  to the Śākala course, including return links from RP 3.10 and 3.19.
+- Updated PROJECT_STATUS.md, SCHOLARLY_REVIEW.md and CHANGELOG.md.
+
 ## H08 · 2026-12-17
 
 - website/src/rigFoundations.ts, RigTraining.tsx and RigTraining.css introduce

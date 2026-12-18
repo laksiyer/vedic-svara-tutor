@@ -748,7 +748,7 @@ export default function App() {
       setSchool(activeSchool())
       requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView())
     }
-    if (['#rp-course','#rp-practice','#rp-index','#rp-derivation','#rp-lessons','#rp-dirgha','#rp-kampa','#rp-passages'].includes(location.hash)) onHashChange()
+    if (/^#rp-(lesson|drill)-[0-9]+$/.test(location.hash) || ['#rp-course','#rp-practice','#rp-index','#rp-derivation','#rp-lessons','#rp-dirgha','#rp-kampa','#rp-passages','#rp-svarankusha'].includes(location.hash)) onHashChange()
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])

@@ -1,0 +1,31 @@
+.sa-guide{scroll-margin-top:5rem;margin:3rem 0;overflow-wrap:anywhere}
+.sa-guide .sa-tools{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin:1rem 0}
+.sa-layout{display:grid;grid-template-columns:minmax(175px,24%) minmax(0,1fr);align-items:start;gap:1.25rem}
+.sa-list>div{padding:.5rem 0;border-top:1px solid var(--line);font:1.1rem/1.8 var(--vedic-font-sanskrit)}
+.sa-list button{margin:3px;padding:6px 9px;min-width:40px}
+.sa-guide button:disabled{opacity:.65}
+.sa-guide button[aria-pressed=true]{opacity:1}
+.sa-page{padding:clamp(.8rem,2.6vw,2rem);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;background:var(--paper);min-width:0}
+.sa-page>.sa-tools:first-child{margin-top:0}
+.sa-page h3,.sa-page .sa-summary,.sa-source p,.sa-steps,.sa-pair {font-family:var(--vedic-font-sanskrit)}
+.sa-page h3{color:var(--vermilion)}
+.sa-source{background:var(--gold-soft);border-radius:12px;padding:1rem;margin:.8rem 0}
+.sa-source p,.sa-pair{font-size:clamp(1.35rem,2vw,1.75rem);line-height:2;margin:.4rem 0}
+.sa-source button{margin-right:.7rem}
+.sa-source [role=status]:not(:empty){display:block;margin:.5rem 0}
+.sa-summary{font-size:1.35rem}
+.sa-steps{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0;font-size:1.18rem}
+.sa-steps span{flex:auto;text-align:center;border-radius:10px;padding:12px;background:var(--indigo-soft);border-bottom:3px solid var(--indigo)}
+.sa-steps span:nth-child(even){background:var(--vermilion-soft);border-color:var(--vermilion)}
+.sa-steps span:last-child{background:var(--gold-soft);border-color:var(--gold)}
+.sa-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:.6rem}
+.sa-pair div{background:var(--ivory);padding:.85rem;border-radius:10px}
+.sa-pair small{display:block;color:var(--indigo);font-size:1rem}
+.sa-guide summary{cursor:pointer;color:var(--indigo)}
+.sa-guide details{margin:1rem 0}
+.sa-quiz{border-top:1px solid var(--line)}
+.sa-note{border-left:3px solid var(--gold);padding-left:.8rem}
+@media(max-width:720px){.sa-layout{grid-template-columns:1fr;gap:.6rem}.sa-list{display:flex;overflow:auto;gap:.9rem}.sa-list>div{flex:none}.sa-list button{min-height:44px}.sa-list>div>div{font-size:1rem}}
+.sa-contour{margin:.6rem auto;text-align:center;color:var(--muted);font-size:.86rem}
+.sa-contour svg{width:min(100%,360px);display:block;margin:auto}
+.sa-source textarea{width:100%;box-sizing:border-box;display:block;font:1.1rem/1.8 var(--vedic-font-sanskrit);margin-bottom:.6rem}
