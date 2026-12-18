@@ -1,0 +1,114 @@
+.course-map-heading { flex-wrap: wrap; }
+.sutras { padding-block: 42px; overflow-wrap: anywhere; }
+.sutras h2 { font: 400 clamp(1.45rem,4vw,2.6rem)/1.6 var(--vedic-font-serif); margin: 6px 0; }
+.sutras a, .sutras summary { color: var(--vermilion); text-underline-offset: 4px; }
+.sutras button, .sutras input, .sutras select {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 9px 13px;
+  min-width: 0;
+}
+.sutras button, .sutras summary { cursor: pointer; }
+.sutras button:disabled { opacity: .45; cursor: default; }
+.sutras button:enabled:hover { background: var(--paper-deep); }
+.sutra-links, .sutra-nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.sutra-links a { padding-block: 5px; }
+.sutra-links button[lang] { font-size: 1.14rem; padding: 6px 12px; color: var(--vermilion); }
+.sutra-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin: 20px 0 12px; }
+.sutra-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 31%) minmax(0,1fr);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.sutra-list { position: relative; height: 535px; overflow-y: auto; background: #ede3d1; }
+.sutra-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 18px;
+}
+.sutra-list span { display: block; font-size: 1.18rem; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.sutra-list button[aria-current=true] { background: var(--paper); box-shadow: inset 4px 0 var(--vermilion); color: var(--vermilion); }
+#sutra-reader { padding: clamp(15px,3vw,34px); scroll-margin-top: 12px; }
+.sutra-nav { justify-content: space-between; margin-bottom: 26px; font-size: .9rem; }
+.sutras h3 { font: 400 clamp(1.5rem,3vw,2rem)/1.7 var(--vedic-font-serif); margin: 15px 0; }
+.sutras h4 { margin: 22px 0 9px; }
+.sutras figure { margin: 18px 0; background: var(--gold-soft); padding: 17px; border-radius: 9px; }
+.sutras figure div { font-size: 1.55rem; line-height: 1.9; }
+.sutras p { line-height: 1.6; }
+.sutra-note { border-left: 3px solid var(--gold); padding-left: 12px; }
+.sutra-pitch { display: flex; margin: 26px 0 6px; }
+.sutra-pitch span { flex: 1; text-align: center; border-top: 3px solid var(--indigo); font-size: 1.05rem; }
+.sutra-pitch span:nth-child(2) { transform: translateY(-15px); color: var(--vermilion); border-color: currentColor; }
+.sutra-source { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 12px; }
+@media(max-width: 740px) {
+  .sutra-layout { display: block; }
+  .sutra-controls { grid-template-columns: minmax(0,1fr) auto; }
+  .sutra-controls select { grid-column: 1 / -1; }
+  .sutra-list { height: 142px; }
+  .sutra-list button { display: flex; align-items: baseline; gap: 10px; }
+  .sutra-list small { flex-shrink: 0; }
+  .sutra-pitch span { font-size: .93rem; }
+  .navbar .brand { overflow-wrap: anywhere; }
+}
+
+.veda-choice {
+  display: flex;
+  justify-content: center;
+  background: var(--paper-deep);
+  border-bottom: 1px solid var(--line);
+  padding: 10px;
+  color: var(--ink);
+}
+.veda-choice label, .veda-comparison label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.veda-choice select, .veda-comparison select {
+  padding: 8px 12px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 8px;
+  font: 1.05rem var(--vedic-font-ui);
+  max-width: 100%;
+}
+.rig-course header {
+  text-align: center;
+  padding: 38px 16px 0;
+  color: var(--vermilion);
+}
+.rig-course header h1 {
+  margin: 8px 0;
+  font: 400 clamp(2rem,5vw,3.3rem)/1.5 var(--vedic-font-serif);
+}
+.rig-course header p[lang], .verse-question {
+  font: 400 1.32rem/1.55 var(--vedic-font-sanskrit);
+  color: var(--ink);
+  margin: 8px 0 18px;
+}
+.rig-course .sutra-controls { grid-template-columns: minmax(0,1fr) auto; }
+.veda-comparison { margin-top: 22px; }
+.veda-comparison label { margin: 16px 0; justify-content: flex-start; }
+.veda-comparison button { color: var(--vermilion); }
+.parallel-texts {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px),1fr));
+  margin-bottom: 12px;
+}
+.parallel-texts > div { background: var(--paper-deep); padding: 16px; border-radius: 10px; }
+.parallel-texts p[lang] { font-size: 1.28rem; margin-block: 10px; }

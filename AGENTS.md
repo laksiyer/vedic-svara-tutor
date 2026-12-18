@@ -61,3 +61,10 @@ Return a fresh, self-contained source ZIP with one vedic-svara-tutor/ root and
 a small update ZIP for existing installations. Check that applying the update
 to the named baseline reproduces the new source. Exclude Git internals, dependencies,
 build output, local archives, personal notes and private materials.
+
+# Veda selection
+
+Students normally study one Veda. Scope content, navigation, syllable processing,
+exercises, references and searches to their selected tradition. Display material
+from both traditions only after an explicit comparison request. Close comparison
+on passage change. Never infer a cross-tradition equivalence from a shared name.

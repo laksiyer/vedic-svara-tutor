@@ -46,7 +46,7 @@ export default function VarietiesLesson(){
  <p>The svaritas are known to be of seven kinds. The verse names all seven. Learn the verse as a mnemonic; the cards below follow the order of the Taittirīya Prātiśākhya.</p>
  <p style={{fontSize:'.9rem'}}>The word meanings and memory aids below are teaching glosses, not traditional etymological quotations.</p>
  </article>
- <div className="varieties-grid">{svaritaTypes.map(t=><article className="quiz-card reading-example" key={t.ref}><p className="section-kicker">TP {t.ref}</p><h3 lang="sa">{t.name}</h3><p>{t.roman}</p><p><strong lang="sa">{'derivation' in t ? 'लक्षणम्' : 'शब्दार्थः'}</strong> · {t.meaning}</p>
+ <div className="varieties-grid">{svaritaTypes.map(t=><article className="quiz-card reading-example" key={t.ref}><p className="section-kicker"><a href={'#tp-' + t.ref.replace('.', '-')}>TP {t.ref} ↗</a></p><h3 lang="sa">{t.name}</h3><p>{t.roman}</p><p><strong lang="sa">{'derivation' in t ? 'लक्षणम्' : 'शब्दार्थः'}</strong> · {t.meaning}</p>
  {'derivation' in t && (
    <details>
      <summary><span lang="sa">व्युत्पत्तिः</span> · Proposed analysis</summary>

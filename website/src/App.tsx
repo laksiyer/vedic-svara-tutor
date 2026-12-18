@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import SutraIndex from './SutraIndex'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import PracticeCenter from './PracticeCenter'
 import ReadingLesson from './ReadingLesson'
@@ -108,7 +109,7 @@ function accentShortLabel(accent: Accent) {
 
 
 
-function App() {
+function TaittiriyaCourse() {
   const [derivationStage, setDerivationStage] = useState<DerivationStage>(0)
   const [learningMode, setLearningMode] = useState(false)
   const [exerciseFilter, setExerciseFilter] =
@@ -203,9 +204,9 @@ function App() {
         <nav className="navbar">
           <div className="brand">
             <span className="brand-mark" lang="sa">ॐ</span>
-            <span>Vedic Svara Tutor · <a href="#references">References</a></span>
+            <span>Vedic Svara Tutor · <a href="#sutras">Sūtra index</a> · <a href="#references">References</a></span>
           </div>
-          <span className="lesson-label">Lessons 01–08</span>
+          <span className="lesson-label">Lessons 01–15</span>
         </nav>
 
         <div className="hero-content">
@@ -235,7 +236,8 @@ function App() {
                 <p className="section-kicker">Course map</p>
                 <h2>From finding the udātta to reading real Vedic text.</h2>
               </div>
-              <span className="course-progress">Lessons 1–8 available</span>
+              <span className="course-progress">Lessons 1–15 available</span>
+              <a className="reading-option" href="#sutras" lang="sa">प्रातिशाख्यसूत्रानुक्रमणिका</a>
               <a className="reading-option" href="#practice-center">अभ्यासः · Practice centre</a>
             </div>
 
@@ -521,7 +523,7 @@ function App() {
           <details className="later-preview">
             <summary>Technical note and source</summary>
             <p lang="sa">स्वरितात्संहितायामनुदात्तानां प्रचय उदात्तश्रुतिः । नोदात्तस्वरितपरः ।</p>
-            <p>Taittirīya Prātiśākhya 21.10–11. In continuous recitation, the immediately preceding anudātta before a new udātta or svarita is excluded from pracaya. TP 21.10 describes pracaya as having udātta pitch. Its origin differs from the lexical udātta, even where the pitch is similar. The green tile illustrates the ordinary isolated pattern, not an invariant accent across word boundaries. Lesson 5 examines context and initial low sequences.</p>
+            <p><a href="#tp-21-10">Taittirīya Prātiśākhya 21.10–11</a>. In continuous recitation, the immediately preceding anudātta before a new udātta or svarita is excluded from pracaya. TP 21.10 describes pracaya as having udātta pitch. Its origin differs from the lexical udātta, even where the pitch is similar. The green tile illustrates the ordinary isolated pattern, not an invariant accent across word boundaries. Lesson 5 examines context and initial low sequences.</p>
             <a href="https://titus.uni-frankfurt.de/texte/etcs/ind/aind/ved/yvs/tp/tp021.htm" target="_blank" rel="noreferrer">Read the source rules</a>
           </details>
         </div>
@@ -843,6 +845,7 @@ function App() {
       <NasalLesson />
       <SemivowelLesson />
       <DvitvaLessons />
+      <SutraIndex school="tp" />
 
       <section className="lesson-section tradition-section">
         <div className="tradition-card">
@@ -907,11 +910,67 @@ function App() {
 
       <References />
       <footer>
-        <span>Vedic Svara Tutor · <a href="#references">References</a></span>
-        <span>Lessons 01–12 · Svara and introductory varṇa śikṣā</span>
+        <span>Vedic Svara Tutor · <a href="#sutras">Sūtra index</a> · <a href="#references">References</a></span>
+        <span>Lessons 01–15 · Svara and introductory varṇa śikṣā</span>
       </footer>
     </main>
   )
 }
 
-export default App
+type School = 'tp' | 'rp'
+const preference = 'vedic-svara-tutor.school'
+
+function activeSchool(): School {
+  const hash = window.location.hash
+  if (hash === '#rigveda' || hash.startsWith('#rp-')) return 'rp'
+  if (hash && hash !== '#sutras') return 'tp'
+  try {
+    return localStorage.getItem(preference) === 'rp' ? 'rp' : 'tp'
+  } catch {
+    return 'tp'
+  }
+}
+
+export default function App() {
+  const [school, setSchool] = useState(activeSchool)
+  useEffect(() => {
+    function onHashChange() {
+      if (location.hash === '#sutras') return
+      setSchool(activeSchool())
+      requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView())
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  function switchSchool(next: School) {
+    try {
+      localStorage.setItem(preference, next)
+    } catch {
+      // The URL also identifies the course when storage is unavailable.
+    }
+    location.hash = next === 'rp' ? 'rigveda' : 'taittiriya'
+    setSchool(next)
+    window.scrollTo(0, 0)
+  }
+
+  return <>
+    <nav className="veda-choice" aria-label="Veda">
+      <label>Study
+        <select value={school} onChange={event => switchSchool(event.target.value as School)}>
+          <option value="tp">कृष्णयजुर्वेदः · Taittirīya</option>
+          <option value="rp">ऋग्वेदः · Śākala</option>
+        </select>
+      </label>
+    </nav>
+    {school === 'tp' ? <TaittiriyaCourse /> :
+      <main className="rig-course">
+        <header>
+          <p className="section-kicker">Vedic Svara Tutor · Ṛgveda · Śākala</p>
+          <h1 lang="sa">ऋग्वेदप्रातिशाख्यम्</h1>
+          <p lang="sa">तृतीयं पटलम् · स्वराः</p>
+        </header>
+        <SutraIndex school="rp" />
+      </main>}
+  </>
+}

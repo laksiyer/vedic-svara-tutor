@@ -1,9 +1,20 @@
-# Vedic Svara Tutor · H01 · 2026-12-16
+# Vedic Svara Tutor · H03 · 2026-12-17
 
-**Resume here.** Use SvaraTutor-H01-Full.zip for a fresh session. It contains
-the project source as of local main 1928d8b plus H01. This is an uncommitted
-source snapshot. The live deployment and remote branch were not checked.
+Resume with SvaraTutor-H03-Full.zip or a newer owner-supplied source snapshot.
+The original course is Taittirīya. The separate Śākala reader contains all
+19 stanzas of Ṛgveda Prātiśākhya III. See SVR-004 for witness choices.
+The user requires strict separation except when a student requests comparison.
+The Study selector stores only the chosen school. Explicit passage links open
+the corresponding school. Comparison is local to the open passage.
 
+## Next priority · Ṛgvedic svaras before varṇakrama
+
+Check the digital text against print and Uvaṭa. Build a Śākala-only practice
+sequence from checked pada and saṃhitā examples. Start at #rp-3-9, then 3.4,
+3.10–13 and 3.18–19. Distinguish jātya from the five sandhi names. Keep
+metrical reconstructions separate. Defer varṇakrama (SVR-003).
+App.tsx handles the school choice. SutraIndex.tsx and SutraIndex.css serve
+both readers. rigveda.ts holds RP and sutraReadings.ts holds TP.
 ## Next session
 
 Upload the newest Full ZIP and paste this request with the task appended:
@@ -31,22 +42,14 @@ A source snapshot does not back up Git history. Keep the working repository.
   need accented pada collation as flagged in the lesson.
 - CHANGELOG.md records the changes since the supplied baseline.
 
-## Apply and check H01
 
-For an existing checkout at 1928d8b, extract SvaraTutor-H01-Update.zip separately.
-Copy its contents, including .gitignore and website, into the folder containing
-AGENTS.md. Merge folders. Review any newer edits before replacing files.
-The full archive already includes the update. Keep both ZIPs outside the checkout.
+## Apply H03
 
-From website with the existing Windows dependencies, run npm run build and
-npm run dev. For a fresh checkout the workflow uses Node 24 and npm ci.
-Open Lesson 8, find प्रातिहतः and expand व्युत्पत्तिः. Check the long आ,
-the svarita on ते॑ in या ते॑ रुद्र and the accents at phone width. Check the
-quiz answer for या ते॑ and इ॒षे त्वा॑. Review the six H01 files in GitHub Desktop.
-A push to main triggers the Pages workflow.
+Merge H03-Update contents into the existing checkout at the root containing
+AGENTS.md. Check for local edits first. The update is cumulative from 1928d8b,
+H01 or H02. The full archive already includes the update. Nothing was pushed.
 
-**Validation here.** TypeScript passed. React static rendering checked the new
-note and representative accented examples. Seven categories and 15 answer
-references passed structural checks. Full Vite build blocked by the missing
-Linux Rolldown binding in the supplied Windows dependencies. Browser layout,
-recitation and traditional derivation remain open checks.
+TypeScript and 89 static reader cases passed. Check the selector, return visits,
+#tp-20-3, #rp-3-9, independent search and opt-in comparison at desktop and
+phone widths. Run npm run build and npm run dev from website using the existing
+Windows dependencies. Full Vite and visual browser checks remain pending here.
