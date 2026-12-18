@@ -1,5 +1,44 @@
 # Change log
 
+## H08 · 2026-12-17
+
+- website/src/rigFoundations.ts, RigTraining.tsx and RigTraining.css introduce
+  six ordered lessons, 120 tasks, independent progress and two prakampa drills.
+- App.tsx and RigCourse.tsx add links and preserve the 11 paired questions.
+  rigMarks.ts adds teaching marks for selected long vowels from RV 1.1.
+- Updated PROJECT_STATUS.md, SCHOLARLY_REVIEW.md and CHANGELOG.md.
+- Type checks and programmatic exercise tests passed. The local Windows
+  dependencies lack the Linux Rolldown binding. The browser launcher has
+  no Chromium binary. Check production build and visual layout on Windows.
+
+## H07 · 2026-12-17
+
+- website/src/rigMarks.ts and RigCourse.tsx distinguish isolated final म्
+  in RV 1.7.1 and 1.114.7. rigPractice.ts and SutraIndex.tsx explain duration.
+- Updated PROJECT_STATUS.md, SCHOLARLY_REVIEW.md and CHANGELOG.md.
+
+## H06 · 2026-12-17
+
+- website/src/rigMarks.ts adds the Śākala teaching convention.
+- website/src/RigCourse.tsx and RigCourse.css add the explanation and source
+  disclosures. rigPractice.ts updates two teaching prompts only.
+- website/src/SutraIndex.tsx updates RV 1.1.1 and opt-in comparison.
+- Updated PROJECT_STATUS.md, SCHOLARLY_REVIEW.md and CHANGELOG.md.
+
+## H05 · 2026-12-17
+
+- Shared the three accent cards and four-step exercise between schools.
+- Illustrated the Śākala opening with ग॒णानां॑ and distinguished the unmarked
+  णा from त्वा. Matched the accent colours across courses.
+
+## H04 · 2026-12-17
+
+- Added a separate Śākala learning view, four guided lessons, 11 source
+  excerpts and mixed practice with retry. Added reference links both ways.
+- The Agni example in the reader now shares the lesson data. Retained
+  independent school navigation and explicit comparison.
+
+
 ## H03 · 2026-12-17
 
 - Added remembered Veda choice and isolated reading, search and navigation.

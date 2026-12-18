@@ -1,8 +1,12 @@
+import { rigMarks } from './rigMarks'
+import { passage, witnessUrl } from './rigPractice'
 import { useEffect, useState } from 'react'
 import { rigveda } from './rigveda'
 import { readings } from './sutraReadings'
 import { svaritaTypes } from './VarietiesLesson'
 import './SutraIndex.css'
+
+const agni = passage('1.1.1')
 
 const topics: Record<string, string> = {
   'tp-1': 'स्वरस्वरूपम् · Pitch',
@@ -118,6 +122,10 @@ function Comparison({selected, candidates, related}: {selected: Entry, candidate
           <details><summary>English</summary>{row.note}</details>
         </div>)}
       </div>}
+      <details><summary>दीर्घस्वरितः · How the two courses mark length</summary>
+        <p>Śākala · In the teaching view, a long vowel bearing svarita gets two strokes even before a single consonant, as in <span lang="sa">अ॒ग्निमी᳚ळे</span> (RV 1.1.1). The source writes <span lang="sa">{agni.samhita}</span>. In isolated <span lang="sa">इन्द्र᳚म्</span> (RV 1.7.1), the extra duration falls on final म्.</p>
+        <p>Taittirīya · Lesson 6 follows the marked readings. Check the following consonant cluster, a pause or nasal closure. For example, <span lang="sa">व्राते᳚भ्यः</span> has a cluster after ते. Vowel length alone does not decide the sign.</p>
+      </details>
       <small>★ Related topic. Check each tradition’s conditions independently.</small>
     </>}
   </div>
@@ -173,7 +181,8 @@ export default function SutraIndex({school}: {school: 'tp' | 'rp'}) {
   }
 
   return <section className="lesson-section sutras" id="sutras">
-    <p className="section-kicker">{isRig ? 'Paṭala III · 19 verses' : 'Taittirīya · 70 selected passages'}</p>
+    {isRig && <a className="rv-return" href="#rp-course">↑ स्वरशिक्षा · Lessons</a>}
+    <p className="section-kicker">{isRig ? 'Ṛgveda Prātiśākhya · Paṭala III · 19 verses' : 'Taittirīya · 70 selected passages'}</p>
     <h2 lang="sa">प्रातिशाख्यसूत्रानुक्रमणिका</h2>
     <div className="sutra-links">{paths.filter(([id]) => id.startsWith(school)).map(([id,title]) =>
       <button key={id} lang="sa" onClick={() => choose(scoped.find(row => row.id === id)!,true)}>{title}</button>)}</div>
@@ -217,8 +226,11 @@ export default function SutraIndex({school}: {school: 'tp' | 'rp'}) {
           <div lang="sa">{selected.example.before} → {selected.example.after}</div>
         </figure>}
         {selected.id === 'rp-3-9' && <figure>
-          <figcaption><a href="https://rigveda.sanatana.in/describe/rikMandala/001.001.001">ऋग्वेदः १.१.१</a> · पदपाठः → संहितापाठः</figcaption>
-          <div lang="sa">अ॒ग्निम् । ई॒ळे॒ । → अ॒ग्निमी॑ळे</div>
+          <figcaption><a href={witnessUrl(agni)}>ऋग्वेदः १.१.१</a> · पदपाठः → संहितापाठः</figcaption>
+          <div lang="sa">{agni.pada} → {rigMarks(agni.samhita)}</div>
+          <details><summary>दीर्घस्वरितः · Source notation</summary>
+            <span lang="sa">{agni.samhita}</span> · The teaching view doubles the stroke over long ई.
+          </details>
         </figure>}
         {selected.id === 'tp-24-6' && <figure>
           <figcaption>वर्णक्रमः · द्वित्वम्, आगमः</figcaption>
@@ -248,6 +260,7 @@ export default function SutraIndex({school}: {school: 'tp' | 'rp'}) {
             <button key={row.id} onClick={() => choose(row,true)}>{row.label}</button>)}</div></>}
         <Comparison key={selected.id} selected={selected} candidates={comparisons} related={related} />
         <div className="sutra-links sutra-source">
+          {isRig && <a href="#rp-practice">अभ्यासः ↑</a>}
           {lesson && <a href={'#'+lesson[0]}>Lesson {lesson[1]}</a>}
           <a href={source} target="_blank" rel="noreferrer">मूलपाठः ↗</a>
           {selected.school === 'rp' ? <a href="https://vedaweb.uni-koeln.de/rigveda/view/index/-1">VedaWeb ↗</a> :

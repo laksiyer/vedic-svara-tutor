@@ -1,3 +1,5 @@
+import { AccentCards, AccentWalkthrough } from './AccentIntroduction'
+import RigCourse from './RigCourse'
 import SutraIndex from './SutraIndex'
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
@@ -20,7 +22,6 @@ import {
   type AccentPosition,
 } from './lesson1Exercises'
 
-type Accent = 'anudatta' | 'udatta' | 'svarita'
 type DerivedChoice = 'anudatta-marked' | 'anudatta-unmarked' | 'svarita'
 
 // Keep visarga and nasal signs attached; place marks before a terminal dead consonant.
@@ -28,70 +29,6 @@ function markedChoice(syllable: string, choice?: DerivedChoice) {
   const mark = choice === 'anudatta-marked' ? '॒' : choice === 'svarita' ? '॑' : ''
   return syllable.replace(/([क-ह]्)*$/u, (coda) => mark + coda)
 }
-
-type DerivationStage = 0 | 1 | 2 | 3
-
-interface Syllable {
-  text: string
-  accent: Accent
-}
-
-const accentInformation = [
-  {
-    name: 'उदात्तः',
-    accent: 'udatta' as const,
-    symbol: 'मध्य',
-    description:
-      'The primary accent from which the surrounding pattern is derived. In the usual Devanāgarī notation, it is left unmarked.',
-  },
-  {
-    name: 'अनुदात्तः',
-    accent: 'anudatta' as const,
-    symbol: 'नीच',
-    description:
-      'The lower accent. In traditional notation, the relevant vowel-bearing syllable is marked below.',
-  },
-  {
-    name: 'स्वरितः',
-    accent: 'svarita' as const,
-    symbol: 'उच्च',
-    description:
-      'The raised accent that normally follows an udātta when another udātta does not intervene.',
-  },
-]
-
-const derivationSyllables: Syllable[] = [
-  { text: 'दे', accent: 'anudatta' },
-  { text: 'व', accent: 'udatta' },
-  { text: 'ता', accent: 'svarita' },
-]
-
-const stageInformation = [
-  {
-    label: 'Begin',
-    title: 'Start with the unanalysed word',
-    explanation:
-      'First read the word normally. No colors or accent labels are shown.',
-  },
-  {
-    label: 'Find the udātta',
-    title: 'Identify the primary accent',
-    explanation:
-      'The udātta is the grammatically primary accent. During learning mode, it is shown in vermilion.',
-  },
-  {
-    label: 'Assign the others',
-    title: 'Treat the remaining syllables as anudātta',
-    explanation:
-      'After locating the udātta, begin by assigning anudātta to the remaining syllables.',
-  },
-  {
-    label: 'Apply the rule',
-    title: 'Change the following anudātta to svarita',
-    explanation:
-      'When an anudātta immediately follows an udātta, it normally becomes svarita, unless another udātta intervenes.',
-  },
-]
 
 const filterOptions: { value: 'all' | AccentPosition; label: string }[] = [
   { value: 'all', label: 'All examples' },
@@ -101,16 +38,7 @@ const filterOptions: { value: 'all' | AccentPosition; label: string }[] = [
   { value: 'all-anudatta', label: 'सर्वानुदात्तम्' },
 ]
 
-function accentShortLabel(accent: Accent) {
-  if (accent === 'udatta') return 'उ'
-  if (accent === 'anudatta') return 'अ'
-  return 'स्व'
-}
-
-
-
 function TaittiriyaCourse() {
-  const [derivationStage, setDerivationStage] = useState<DerivationStage>(0)
   const [learningMode, setLearningMode] = useState(false)
   const [exerciseFilter, setExerciseFilter] =
     useState<'all' | AccentPosition>('all')
@@ -133,12 +61,6 @@ function TaittiriyaCourse() {
     (item) => item.position !== 'all-anudatta' && item.lessonOneSafe,
   )
   const quizItem = quizItems[quizIndex % quizItems.length]
-
-  const nextStage = () => {
-    setDerivationStage((currentStage) =>
-      currentStage === 3 ? 0 : ((currentStage + 1) as DerivationStage),
-    )
-  }
 
   const nextQuiz = () => {
     setQuizIndex((current) => (current + 1) % quizItems.length)
@@ -342,22 +264,7 @@ function TaittiriyaCourse() {
           </div>
         </div>
 
-        <div className="accent-grid">
-          {accentInformation.map((accent) => (
-            <article
-              className={`accent-card ${accent.accent}-card`}
-              key={accent.name}
-            >
-              <span className={`pitch-symbol ${accent.accent}-symbol`}>
-                {accent.symbol}
-              </span>
-              <div>
-                <h2 lang="sa">{accent.name}</h2>
-                <p>{accent.description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
+        <AccentCards />
       </section>
 
       <section className="lesson-section" id="derivation">
@@ -374,105 +281,7 @@ function TaittiriyaCourse() {
           </div>
         </div>
 
-        <div className="derivation-workspace">
-          <div className="derivation-main">
-            <div className="stage-header">
-              <div>
-                <p className="stage-count">Step {derivationStage + 1} of 4</p>
-                <h3>{stageInformation[derivationStage].title}</h3>
-                <p>{stageInformation[derivationStage].explanation}</p>
-              </div>
-
-              <div className="step-indicators" aria-label="Lesson progress">
-                {stageInformation.map((stage, index) => (
-                  <button
-                    key={stage.label}
-                    type="button"
-                    className={index === derivationStage ? 'active-step' : ''}
-                    aria-label={`Go to step ${index + 1}: ${stage.label}`}
-                    onClick={() => setDerivationStage(index as DerivationStage)}
-                  >
-                    {index + 1}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className={`derivation-word stage-${derivationStage}`}>
-              {derivationSyllables.map((syllable, index) => {
-                const showUdatta =
-                  derivationStage >= 1 && syllable.accent === 'udatta'
-                const showInitialAnudatta =
-                  derivationStage === 2 && syllable.accent !== 'udatta'
-                const showFinalAccents = derivationStage === 3
-
-                let visibleAccent: Accent | null = null
-                if (showUdatta) visibleAccent = 'udatta'
-                if (showInitialAnudatta) visibleAccent = 'anudatta'
-                if (showFinalAccents) visibleAccent = syllable.accent
-
-                return (
-                  <div
-                    className={`derivation-syllable ${
-                      visibleAccent ? `${visibleAccent}-syllable` : ''
-                    }`}
-                    key={`${syllable.text}-${index}`}
-                  >
-                    <span className="syllable-text" lang="sa">
-                      {syllable.text}
-                    </span>
-                    <span
-                      className={`accent-badge ${
-                        visibleAccent ? 'visible-badge' : ''
-                      }`}
-                    >
-                      {visibleAccent ? accentShortLabel(visibleAccent) : ' '}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-
-            {derivationStage === 3 && (
-              <div className="rule-reveal">
-                <div className="rule-formula">
-                  <span className="udatta-rule">उदात्तः</span>
-                  <span>+</span>
-                  <span className="anudatta-rule">अनुदात्तः</span>
-                  <span>→</span>
-                  <span className="udatta-rule">उदात्तः</span>
-                  <span>+</span>
-                  <span className="svarita-rule">स्वरितः</span>
-                </div>
-                <p>
-                  Therefore the complete pattern is
-                  <strong> अनुदात्तः–उदात्तः–स्वरितः</strong>.
-                </p>
-                <p className="traditional-result" lang="sa">दे॒वता॑</p>
-              </div>
-            )}
-
-            <button className="next-stage-button" type="button" onClick={nextStage}>
-              {derivationStage === 3
-                ? 'Start again'
-                : stageInformation[derivationStage + 1].label}
-              <span aria-hidden="true">{derivationStage === 3 ? '↺' : '→'}</span>
-            </button>
-          </div>
-
-          <aside className="principle-card">
-            <p className="section-kicker">Remember</p>
-            <blockquote>
-              Locate the udātta first. The remaining accents are then
-              determined by their position around it.
-            </blockquote>
-            <div className="principle-list">
-              <p><span>1</span>Find the udātta.</p>
-              <p><span>2</span>Treat the other syllables as anudātta.</p>
-              <p><span>3</span>Apply the udātta–svarita rule.</p>
-            </div>
-          </aside>
-        </div>
+        <AccentWalkthrough />
       </section>
 
       <section className="lesson-section">
@@ -939,6 +748,7 @@ export default function App() {
       setSchool(activeSchool())
       requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView())
     }
+    if (['#rp-course','#rp-practice','#rp-index','#rp-derivation','#rp-lessons','#rp-dirgha','#rp-kampa','#rp-passages'].includes(location.hash)) onHashChange()
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
@@ -967,10 +777,13 @@ export default function App() {
       <main className="rig-course">
         <header>
           <p className="section-kicker">Vedic Svara Tutor · Ṛgveda · Śākala</p>
-          <h1 lang="sa">ऋग्वेदप्रातिशाख्यम्</h1>
-          <p lang="sa">तृतीयं पटलम् · स्वराः</p>
+          <h1 lang="sa">ऋग्वेदस्वरशिक्षा</h1>
+          <p lang="sa">शाकलशाखा</p>
         </header>
-        <SutraIndex school="rp" />
+        <RigCourse />
+        <div id="rp-index">
+          <SutraIndex school="rp" />
+        </div>
       </main>}
   </>
 }
