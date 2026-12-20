@@ -191,6 +191,29 @@ teacher-review flags, or the Taittirīya course. No Śākala phonetics tier
 has yet been implemented.
 
 
+## SVR-014 · H13 · Taittirīya varṇakrama
+
+The supplied Vyasa Siksha.pdf has 150 PDF pages. PDF page 5 lists the
+doubling sections at printed pp. 130–140. The scan ends at printed p. 64.
+Use the digital numbering cited in SVR-013 for the later chapters.
+The Sanskrit introduction on PDF pp. 30–31 (printed 19–20) gives the ten
+sounds of प्रजापतिः. Its vowel sequence is low, udātta, svarita, pracaya.
+The example button adds an abbreviated physical description, affiliation
+and timing. These are editorial teaching labels, not a transcription of
+the extended formula. The same spelling pasted alone has no inferred pitch.
+
+Read TP 14 with Vyāsa 337–370. For accent flow compare TP 14.29–33
+and 21.10–11 with Vyāsa 308–310. For affiliation and nasal transitions
+compare TP 21.1–16 with Vyāsa 355–356 and 371–388. The supplied TP
+has legacy glyph encoding. Check pp. 7–8 and 10 visually. Timing is
+nominal only. No automatic pluta or kampa via a numeral, no recitation
+totals. Resolve yamas, nasal changes, svarabhakti and other flagged
+clusters with a teacher before expanding the automatic output.
+
+Darśikā reference https://varnakrama-web.web.app/ and developer overview
+https://sarvaveda.info/tech/ describe five modes. Exact output parity
+has not been checked. Compare examples with K. N. Ramesh next.
+
 ## SVR-013 · H12 · Taittirīya varṇakrama study draft
 
 The supplied Taittirīya PDF pp. 7–8 contains chapter 14 in a legacy

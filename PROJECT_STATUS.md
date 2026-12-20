@@ -1,4 +1,15 @@
-# Vedic Svara Tutor · H12 working draft · 2026-12-19
+# Vedic Svara Tutor · H13 · 2026-12-20
+
+Use SvaraTutor-H13-Full.zip or apply H13-Update to H12 (20ab2f3).
+The page remains website/public/varnakrama.html. The five study views
+share a single analysis. Try the प्रजापतिः button for the editor's
+example, then paste the unmarked spelling to check the distinction.
+TS 1.1.1 provides the second worked example. Other unmarked vowels
+stay unresolved. Run node tests/varnakrama.cjs and npm run build from website.
+See SVR-014 for coverage, source limits and the next teacher checks.
+The owner handles commits and publishing.
+
+## Previous checkpoint · H12
 
 The local tree adds website/public/varnakrama.html and a Taittirīya-only
 link in website/src/App.tsx. Keep both when resuming. H11 is the previous

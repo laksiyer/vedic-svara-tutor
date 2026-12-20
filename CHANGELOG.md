@@ -1,5 +1,13 @@
 # Change log
 
+## H13 · 2026-12-20
+
+- website/public/varnakrama.html adds five study views, separate sound
+  and source views, sign entry, two guided readings, three exercises,
+  a continuous reading and 28 source topics for Taittirīya.
+- website/tests/varnakrama.cjs checks the standalone script in Node.
+- PROJECT_STATUS.md and SCHOLARLY_REVIEW.md document the handover.
+
 ## H12 working draft · 2026-12-19
 
 - website/src/App.tsx links from Taittirīya to website/public/varnakrama.html.
