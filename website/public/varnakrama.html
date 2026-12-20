@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>वर्णक्रमः · Taittirīya | Vedic Svara Tutor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fcf8ef;color:#202945;font:16px/1.6 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:24px clamp(15px,4vw,48px) 80px}
+header,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding-bottom:18px;border-bottom:1px solid #dcd0b9}
+a{color:#8a3522;text-underline-offset:4px}
+small,header span{color:#883e29;font-size:.78rem;letter-spacing:.09em;font-weight:bold;text-transform:uppercase}
+h1,h2,[lang=sa],textarea{font-family:'Noto Serif Devanagari','Nirmala UI',Georgia,serif}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:500;margin:27px 0 0;line-height:1.4}
+h2{font-weight:500;margin:0;font-size:1.6rem}
+p{margin:7px 0 14px}
+section,details{border:1px solid #dfd2be;border-radius:18px;background:#fffcf6;padding:clamp(14px,3vw,25px);margin:18px 0}
+textarea{width:100%;border:1px solid #beaa8c;border-radius:10px;background:white;padding:14px;font-size:1.42rem;line-height:2;display:block;margin:12px 0;color:#192440}
+button{font:inherit;color:#733524;background:#f9ede4;border:1px solid #ddbcab;border-radius:24px;padding:7px 16px;cursor:pointer}
+button:hover,button[aria-pressed=true],button.primary{color:white;background:#82361f}
+button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #326f7d;outline-offset:3px}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:16px}
+#result{font-size:1.42rem;line-height:2.2;overflow-wrap:anywhere;padding:14px 0}
+#result span{white-space:nowrap}
+mark{background:#f7dfbd;color:#733110;border-bottom:2px solid #ae4b24;padding:3px}
+#message{color:#80361e}
+ol{padding-left:22px}
+li{margin:8px 0}
+#source{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.34rem;line-height:2}
+#views{display:flex;flex-wrap:wrap;gap:6px}
+#views button{font-size:.92rem}
+@media print{header,#input,button,#views{display:none}section{border:none}}
+</style>
+</head>
+<body><main>
+<header><a href="./#taittiriya">← Vedic Svara Tutor</a><span>कृष्णयजुर्वेदः · Taittirīya</span></header>
+<h1 lang="sa">वर्णक्रमः</h1>
+<p>Paste a passage and follow its sounds, one varṇa at a time.</p>
+<section id="input">
+<div class="bar"><label for="verse"><strong>संहितापाठः · Devanāgarī</strong></label><small>Study draft</small></div>
+<textarea id="verse" rows="2" spellcheck="false" placeholder="इ॒षे त्वो॒र्जे त्वा॑ ।"></textarea>
+<div class="bar"><div class="bar"><button id="prajapati" lang="sa">प्रजापतिः</button><button id="example">TS 1.1.1 opening</button><button id="clear">Clear</button></div><button class="primary" id="run">वर्णक्रमः · Analyse →</button></div>
+<p>Use the continuous reading with its existing marks. Spaces stay visible. The analysis runs on your device.</p>
+</section>
+<div role="status" id="message"></div>
+<section id="display" hidden>
+<div class="bar"><h2>वर्णक्रमः</h2><button id="copy">Copy this view</button></div>
+<p lang="sa" id="source"></p>
+<div id="views"><button data-view="names">शुद्धवर्णक्रमः · Names</button><button data-view="sounds">वर्णाः · Sounds</button><button data-view="plain">मूलम् · Before rules</button></div>
+<div lang="sa" id="result"></div>
+<div id="legend"></div>
+<details id="decisions"><summary id="count"></summary><ol id="notes"></ol></details>
+</section>
+<details><summary>How to read the result · पाठविधिः</summary>
+<p>Compare the source sounds with the proposed sequence, then read the names. The names view omits accents. In both sound views, a raised or lowered sign stays with its vowel. An unmarked vowel is left unclassified. Names are given separately for study, without joining them by sandhi.</p>
+<p>For example, <span lang="sa">ऊर्जे</span> gives <span lang="sa">ऊ · र् · ज् · ए</span>. The रेफ stays single. The following ज् is doubled, giving <span lang="sa">ऊ · र् · <mark>ज्</mark> · ज् · ए</span>. In <span lang="sa">अर्थ</span> the extra sound before थ् is त्, not a second थ्.</p>
+<p>This first pass handles selected stop clusters, stops following vowel + र्, and common prohibitions. It does not reconstruct padapāṭha, resolve all nasal or sibilant changes, infer accents, or settle different recitation traditions. A passage with no flags may still need review. Check the result with your teacher before reciting.</p>
+</details>
+<details><summary>व्यासशिक्षा · What must be pronounced?</summary>
+<p>The <a href="https://www.ebharatisampat.in/pdfs/ebharati-pdf-1618036326Vyasa-Siksha-Pattabhirama-Sastri.pdf" target="_blank" rel="noreferrer">editor’s introduction</a> distinguishes शुद्धवर्णक्रमः, स्वरवर्णक्रमः, मात्रावर्णक्रमः, अङ्गवर्णक्रमः and वर्णसारक्रमः. Start with the first. Try प्रजापतिः and count ten sounds, including the final विसर्जनीयः. The other four require further analysis.</p>
+<p><strong>द्वित्वम् · 337–342</strong> First locate potential doubling. Look beyond the written conjunct. After a vowel and र्, examine the next consonant even if a vowel follows it.</p>
+<p><strong>पूर्वागमः · 343–358</strong> When doubling applies to the second or fourth stop of a series, the preceding member supplies the extra sound. Check special contexts separately, including ऊष्मन् followed by a stop and the यम sounds.</p>
+<p><strong>द्वित्वनिषेधः · 359–366</strong> Check whether a prohibition cancels the proposed change. The rules for रेफ and for a following sound of the same class matter here.</p>
+<p><strong>वर्णक्रमोक्तिः · 367–370</strong> Use the sound's name when enumerating the varṇas. Include the sounds supplied by doubling and insertion. A list of the written letters alone misses these changes.</p>
+<a href="https://vedicreserve.miu.edu/shiksha/vyasa_shiksha.html" target="_blank" rel="noreferrer">व्यासशिक्षा · §§19–21 ↗</a> · Numbers follow this digital edition.</details>
+<details><summary>तैत्तिरीयप्रातिशाख्यम् · Where do the rules come from?</summary>
+<p>Read chapter 14 in sequence. Sūtras 1–4 identify opportunities for doubling. Sūtras 5–13 distinguish substitution and insertion. Sūtras 14–24 impose restrictions. Sūtras 25–28 record additional views. The reader flags uncertain cases and keeps accent analysis separate.</p>
+<a href="https://sanskritweb.net/yajurveda/tp-comb.pdf" target="_blank" rel="noreferrer">Taittirīya Prātiśākhya · Whitney ↗</a> · <a href="./#tp-14-1">Open the tutor index →</a></details>
+</main><script>
+const vowels='अआइईउऊऋॠऌॡएऐओऔ'
+const signs='ािीुूृॄॢॣेैोौ'
+const rows=['कखगघङ','चछजझञ','टठडढण','तथदधन','पफबभम']
+const consonants=rows.join('')+'यरलवशषसहळ'
+const row=c=>rows.find(s=>s.includes(c))
+const marks='॒॑᳚'
+const extras={'ं':'अनुस्वारः','ः':'विसर्जनीयः','ँ':'अनुनासिकत्वम्','ᳵ':'जिह्वामूलीयः','ᳶ':'उपध्मानीयः'}
+function splitSounds(raw){
+ const out=[]
+ const add=(s,k)=>out.push({s,k,mark:''})
+ let last
+ const input=Array.from(raw.replace(/[\u200c\u200d]/gu,''))
+ for(let i=0;i<input.length;i++){
+  const c=input[i], n=input[i+1]
+  if(consonants.includes(c)){
+   add(c,'c')
+   if(n==='्'){i++;continue}
+   if(n&&signs.includes(n)){add(vowels[1+signs.indexOf(n)],'v');i++}
+   else add('अ','v')
+  }else if(vowels.includes(c))add(c,'v')
+  else if(marks.includes(c)&&last){last.mark+=c;continue}
+  else if(extras[c]){add(c,'extra');continue}
+  else if(/\s/.test(c)){if(out.at(-1)?.k!=='space')add(' ','space')}
+  else if('।॥,;!?|'.includes(c))add(c,'pause')
+  else add(c,'unknown')
+  last=out.at(-1)?.k==='v'?out.at(-1):null
+ }
+ return out
+}
+function soundName(t){
+ if(t.k==='v'||t.k==='c')return (t.s==='र'?'रेफः':t.s+'कारः')+(t.mark?' ('+Array.from(t.mark,m=>({'॒':'अनुदात्तः','॑':'स्वरितः','᳚':'दीर्घस्वरितः'})[m]).join(' ')+')':'')
+ return extras[t.s]||t.s
+}
+function literal(t){return t.s+(t.k==='c'?'्':'')+t.mark}
+
+function analyse(raw){
+ const source=splitSounds(raw)
+ const sounds=[],notes=[]
+ const review=(t,why)=>notes.push({at:sounds.length+1,what:literal(t),why,review:true})
+ const log=(t,why)=>notes.push({at:sounds.length+1,what:literal(t),why})
+ const insert=(s,why)=>{const t={s,k:'c',mark:'',added:true};log(t,why);sounds.push(t)}
+ for(const [i,t] of source.entries()){
+  const p=source[i-1],n=source[i+1],a=source[i-2],b=source[i+2]
+  const x=t.s,y=n?.s
+  if(t.k==='unknown'||t.mark.length>1)review(t,'Check this sign in the source. It has been retained.')
+  if(t.k==='extra'&&!(t.s==='ः'&&(!n||n.k==='pause')))review(t,'Keep the source sign. Its recited form depends on context.')
+  if(t.k==='c'){
+   const group=row(x),j=group?.indexOf(x)
+   if(n?.k==='space'&&b?.k==='c')review(t,'Check the pada boundary before joining these consonants (TP 14.28).')
+   else if(n?.k==='space'&&b?.k==='v'&&'ङन'.includes(x))review(t,'Check vowel length and the pada ending (Vyāsa 340).')
+   else if(n?.k==='c'&&'शषस'.includes(x)&&row(y))review(t,'Check abhinidhāna and the different accounts of insertion (TP 14.9–11, Vyāsa 351–352).')
+   else if(n?.k==='c'&&j===0&&'शषसह'.includes(y))review(t,'Check aspiration before ūṣman (TP 14.12–13, Vyāsa 357).')
+   else if(n?.k==='c'&&p?.k==='v'&&x==='र')log(t,'रेफः stays single (TP 14.15, Vyāsa 360). Inspect the consonant after it separately.')
+   else if(n?.k==='c'&&(x===y||group?.includes(y)&&!(j!==4&&group.indexOf(y)===4)))log(t,'Same sound or stop series. Keep the written pair (TP 14.23–24).')
+   else if(n?.k==='c'&&((group===rows[2]&&row(y)===rows[3])||((x==='ल'||group===rows[3])&&'यव'.includes(y))))log(t,'This combination blocks doubling (TP 14.20–21).')
+   else if(n?.k==='c'&&group&&row(y)?.indexOf(y)===4&&j!==4)review(t,'A nasal follows a non-nasal stop. Check yama before reciting (TP 14.24, Vyāsa 355–356).')
+   else if(p?.s==='र'&&a?.k==='v'&&group&&n?.k==='v'){
+    if(j===1||j===3)insert(group[j-1],'पूर्वागमः · Before the aspirate after र्, supply the preceding stop in its series (TP 14.5–6, Vyāsa 343–344).')
+    else insert(x,'द्वित्वम् · Repeat the stop after vowel + र् (TP 14.4, Vyāsa 339).')
+   }else if(n?.k==='c'&&p?.k==='v'&&group&&'यरलव'.includes(y)&&b?.k==='v'){
+    if(j===1||j===3)insert(group[j-1],'पूर्वागमः · Supply the corresponding unaspirated stop (TP 14.5, Vyāsa 343–344).')
+    else insert(x,'द्वित्वम् · A vowel precedes this stop and a semivowel follows (TP 14.1, Vyāsa 337).')
+   }else if(n?.k==='c'&&p?.k!=='c'&&!(group&&'यरलव'.includes(y)&&(!p||p.k==='space'||p.k==='pause'))||p?.k==='c'&&'लव'.includes(p.s)&&group||p?.s==='र'&&a?.k==='v'&&!group)review(t,'Check this cluster against the exceptions and teachers’ accounts (TP 14.1–28, Vyāsa 337–366).')
+  }
+  sounds.push(t)
+ }
+ return {source,sounds,notes}
+}
+const el=id=>document.getElementById(id)
+if(location.protocol==='file:'){
+ for(const link of document.querySelectorAll('a[href^="./#"]')){
+  link.href='https://laksiyer.github.io/vedic-svara-tutor/'+link.hash
+ }
+}
+const input=el('verse')
+let view='names',data
+function draw(){
+ for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view))
+ const box=el('result')
+ box.replaceChildren()
+ let prior=false
+ for(const t of (view==='plain'?data.source:data.sounds)){
+  if(t.k==='space'||t.k==='pause'){
+   box.append(t.k==='space'?'   /   ':' '+t.s+' ')
+   prior=false
+   continue
+  }
+  if(prior)box.append(' · ')
+  const item=document.createElement(t.added?'mark':'span')
+  item.textContent=view==='names'?soundName({...t,mark:''}):literal(t)
+  if(t.added)item.title='Added by rule'
+  box.append(item)
+  prior=true
+ }
+ el('legend').textContent=(view==='plain'?'Written sounds before applying rules. ':'Gold underline = supplied sound. ')+'A slash shows a space in your text.'
+}
+function reset(){
+ el('display').hidden=true
+ el('message').textContent=''
+ el('copy').textContent='Copy this view'
+ data=null
+}
+function run(){
+ reset()
+ const raw=input.value.trim()
+ if(!/[अ-हळ]/.test(raw)){el('message').textContent='Paste a passage in Devanāgarī to begin.';return}
+ data=analyse(raw)
+ el('source').textContent=raw
+ const count=data.notes.filter(x=>x.review).length
+ el('message').textContent='Study draft · '+data.sounds.filter(t=>['c','v','extra'].includes(t.k)).length+' varṇas · '+data.sounds.filter(x=>x.added).length+' added · '+count+' to review'
+ el('notes').replaceChildren()
+ for(const note of data.notes){
+  const line=document.createElement('li')
+  line.textContent=(note.review?'Review · ':'')+note.what+' · '+note.why
+  el('notes').append(line)
+ }
+ el('decisions').hidden=!data.notes.length
+ el('count').textContent='Rules and review notes ('+data.notes.length+')'
+ el('decisions').open=false
+ el('display').hidden=false
+ draw()
+}
+el('run').onclick=run
+input.oninput=reset
+el('prajapati').onclick=()=>{input.value='प्रजापतिः';view='names';run()}
+el('example').onclick=()=>{input.value='इ॒षे त्वो॒र्जे त्वा॑ ।';run()}
+el('clear').onclick=()=>{input.value='';reset();input.focus()}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;el('copy').textContent='Copy this view';draw()}
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText('वर्णक्रमः · Study draft\n'+el('source').textContent+'\n'+el('result').textContent+'\n'+el('message').textContent);el('copy').textContent='Copied'}
+ catch{window.getSelection().selectAllChildren(el('result'));el('copy').textContent='Selected · Press Ctrl/Cmd+C'}
+}
+</script></body></html>

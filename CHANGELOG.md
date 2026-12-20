@@ -1,5 +1,12 @@
 # Change log
 
+## H12 working draft · 2026-12-19
+
+- website/src/App.tsx links from Taittirīya to website/public/varnakrama.html.
+- Added a standalone, local Devanāgarī analysis with separate source,
+  proposed sounds and recitation names. No change to Śākala.
+- PROJECT_STATUS.md and SCHOLARLY_REVIEW.md record scope and sources.
+
 ## H11 · 2026-12-18
 
 - AccentIntroduction.tsx and RigCourse.tsx give the Śākala walkthrough

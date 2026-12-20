@@ -191,6 +191,23 @@ teacher-review flags, or the Taittirīya course. No Śākala phonetics tier
 has yet been implemented.
 
 
+## SVR-013 · H12 · Taittirīya varṇakrama study draft
+
+The supplied Taittirīya PDF pp. 7–8 contains chapter 14 in a legacy
+font. Read with Whitney https://sanskritweb.net/yajurveda/tp-comb.pdf .
+Vyāsaśikṣā numbering follows https://vedicreserve.miu.edu/shiksha/vyasa_shiksha.html
+337–342, 343–358, 359–370. The five modes and ten sounds in प्रजापतिः
+come from the introduction, not the verses themselves, in
+https://www.ebharatisampat.in/pdfs/ebharati-pdf-1618036326Vyasa-Siksha-Pattabhirama-Sastri.pdf .
+The owner's scanned PDF needs independent page verification.
+
+The program isolates written sounds, marks additional stops in selected
+environments and displays separate names. It assumes already joined text,
+keeps spaces, does not infer lexical boundaries or unmarked accents and
+cannot settle alternate practices. Do not treat absence of a warning as
+certification. Check special clusters, final nasals, svarabhakti and yama
+before extending automation. Preserve the two source PDFs outside Git.
+
 ## SVR-012 · H11 · Scope of Śākala svara coverage
 
 The index has the full III sequence and one comprehension question per

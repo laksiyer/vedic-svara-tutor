@@ -1,4 +1,15 @@
-# Vedic Svara Tutor · H11 · 2026-12-18
+# Vedic Svara Tutor · H12 working draft · 2026-12-19
+
+The local tree adds website/public/varnakrama.html and a Taittirīya-only
+link in website/src/App.tsx. Keep both when resuming. H11 is the previous
+checkpoint. Its ZIP does not contain the new page. See SVR-013.
+Test the page via the Taittirīya link after a production build. Check
+प्रजापतिः (10 names), त्वोर्जे (extra ज्) and अर्थ (extra त्).
+The initial renderer is limited to selected rules. Next verify cases
+with the teacher, including yama, anusvāra and boundaries, and check the
+scan against the edition before expanding the rules.
+
+## Previous checkpoint
 
 Resume with SvaraTutor-H11-Full.zip or a newer owner-supplied source snapshot.
 The original course is Taittirīya. The separate Śākala reader contains all

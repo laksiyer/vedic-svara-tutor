@@ -773,7 +773,12 @@ export default function App() {
         </select>
       </label>
     </nav>
-    {school === 'tp' ? <TaittiriyaCourse /> :
+    {school === 'tp' ? <>
+      <nav aria-label="Taittirīya tools" style={{textAlign:'center',padding:'0.65rem 1rem'}}>
+        <a className="reading-option" href="./varnakrama.html">वर्णक्रमः · Analyse a Taittirīya passage →</a>
+      </nav>
+      <TaittiriyaCourse />
+    </> :
       <main className="rig-course">
         <header>
           <p className="section-kicker">Vedic Svara Tutor · Ṛgveda · Śākala</p>
