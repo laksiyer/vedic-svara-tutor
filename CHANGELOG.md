@@ -1,5 +1,13 @@
 # Change log
 
+## H14 · 2026-12-20
+
+- website/public/varnakrama.html adds शिवा॑य, a five-reading comparison,
+  Sanskrit study lines, a pause explanation and grouped profiles.
+- website/tests/varnakrama.cjs checks the isolated form, citations,
+  pause sequence and exclusions for different text.
+- PROJECT_STATUS.md and SCHOLARLY_REVIEW.md record the checkpoint.
+
 ## H13 · 2026-12-20
 
 - website/public/varnakrama.html adds five study views, separate sound

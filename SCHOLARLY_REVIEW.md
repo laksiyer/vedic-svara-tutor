@@ -191,6 +191,24 @@ teacher-review flags, or the Taittirīya course. No Śākala phonetics tier
 has yet been implemented.
 
 
+## SVR-015 · H14 · शिवा॑य
+
+Six supplied Darśikā screenshots show an isolated form. Treat the final
+pracaya and pauses as properties of this worked example. They do not
+carry over to a longer saṃhitā passage, a different mark or bare शिवाय.
+The first four modes retain the progression of the supplied readings.
+The fifth shows full cards for श् and इ and only part of व्. Separate
+the accent attributes of udātta from the vowel attributes of इ.
+Articulation notes for the remaining sounds are introductory summaries.
+Review these and the traditional classifications with a teacher before
+extending the model. No screenshots are bundled.
+
+Read TP 20.7, 20.12 with Vyāsa 308–311, 314–315. The example describes
+lighter effort with अल्पतरप्रयत्न. TP uses लघुतरः. The timing convention
+of the example is separate from the general measures in TP 1.31–37.
+Compare Vyāsa 445–446 and 456–457 for pauses, 371–380 for affiliation,
+389–407 and 490–498, 511–512 for the profile categories.
+
 ## SVR-014 · H13 · Taittirīya varṇakrama
 
 The supplied Vyasa Siksha.pdf has 150 PDF pages. PDF page 5 lists the

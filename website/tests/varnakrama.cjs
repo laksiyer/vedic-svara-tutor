@@ -39,8 +39,25 @@ for(let i=0;i<3;i++){
 input.setRangeText=(sign,i,j)=>{input.value=input.value.slice(0,i)+sign+input.value.slice(j);input.selectionEnd=i+sign.length}
 input.value='इ';input.selectionEnd=1
 for(const s of signButtons){s.onclick();check(input.value==='इ'+s.dataset.sign,'accent input')}
-check(Object.keys(rules).length===28,'source catalog')
+check(Object.keys(rules).length===30,'source catalog')
+el('shiva').onclick()
+check(data.shiva&&data.sounds.length===6,'six sounds')
+check(data.vowelsOnly.map(v=>v.accent).join('/')==='उदात्तः/स्वरितः/प्रचयः','accent chain')
+check(shivaRows('names').map(r=>r.line).join(' ')==='शकार- इकार, वकार- आकार, यकार- अकाराः','recitation')
+check(shivaRows('accent')[1].line==='वकार- अल्पतरप्रयत्न तैरोव्यञ्जन स्वरित आकार,','svarita')
+check(shivaRows('length').map(r=>r.line).join(' ').match(/अणुमात्रिक विराम/g).length===2,'internal pauses')
+check(shivaRows('limb').every(r=>r.line.includes('पराङ्गभूत')&&r.c.limb===r.v),'affiliation')
+check(shivaRows('limb')[2].line.endsWith('द्विमात्रिक विरामः'),'final pause')
+for(const b of buttons){
+ b.onclick()
+ if(b.dataset.view==='profile')check(copyText.includes('वायुदेवताकः')&&copyText.includes('जिह्वामध्यकरणम्'),'profile')
+ if(b.dataset.view==='accent')check(proof.textContent.includes('20.7'),'tairovyanjana')
+}
+for(const s of ['शिवाय','शिवा॑य च','शि॒वाय','शिवा᳚य']){
+ input.value=s;run();check(!data.shiva&&data.vowelsOnly.at(-1).accent==='अनिर्णीतः','scope '+s)
+}
+input.value='शिवा॑य ।';run();check(data.shiva,'single danda')
 check(Object.values(rules).every(r=>r[1]&&r[2]&&r[4]),'references')
-console.log('Passed 18 readings, 19 contexts, 7 views, guided and pasted accents, 28 topics, 6 quiz states and sign editing.')
+console.log('Passed 18 readings, 19 contexts, 7 views, guided and pasted accents, 30 topics, 6 quiz states, sign editing and the isolated Shivaaya example.')
 `
 vm.runInNewContext(harness+'\n'+app+'\n'+checks,{console})

@@ -1,4 +1,12 @@
-# Vedic Svara Tutor · H13 · 2026-12-20
+# Vedic Svara Tutor · H14 · 2026-12-20
+
+Use SvaraTutor-H14-Full.zip or apply H14-Update over H13 (baa751b).
+Select शिवा॑य on the Taittirīya varṇakrama page, then पञ्चक्रमाः.
+See SVR-015 for the scope of the six reference screenshots. No changes
+to Śākala. The owner handles Git commits and deployment.
+Run node tests/varnakrama.cjs and npm run build from website.
+
+## H13 · 2026-12-20
 
 Use SvaraTutor-H13-Full.zip or apply H13-Update to H12 (20ab2f3).
 The page remains website/public/varnakrama.html. The five study views
