@@ -1,3 +1,11 @@
+# Vedic Svara Tutor · H15 · 2026-12-20
+
+Use SvaraTutor-H15-Full.zip or overlay H15-Update on H14.
+Open varnakrama.html and choose शिवा॑य, then सर्वम् or an individual view.
+Copy पाठवाक्यम् takes the selected recitation alone. See SVR-016.
+Run node tests/varnakrama.cjs and npm run build from website.
+The owner handles Git commits and publication.
+
 # Vedic Svara Tutor · H14 · 2026-12-20
 
 Use SvaraTutor-H14-Full.zip or apply H14-Update over H13 (baa751b).

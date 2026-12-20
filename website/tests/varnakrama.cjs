@@ -5,7 +5,7 @@ const vm=require('node:vm')
 const page=fs.readFileSync(path.join(__dirname,'../public/varnakrama.html'),'utf8')
 const app=page.split('<script>')[1].split('</script>')[0]
 const harness=String.raw`const signButtons=['॒','॑','᳚',''].map(sign=>({dataset:{sign}}))
-const els={},buttons=['names','accent','plain','sounds','limb','profile','length'].map(view=>({dataset:{view},setAttribute(){}})),location={protocol:'https:',hostname:'test'}
+const els={},buttons=['names','accent','plain','sounds','limb','profile','length','all'].map(view=>({dataset:{view},setAttribute(){}})),location={protocol:'https:',hostname:'test'}
 function element(tag){return {tag,children:[],classList:{add(){},remove(){}},textContent:'',append(...xs){this.children.push(...xs);this.textContent+=xs.map(x=>typeof x==='string'?x:x.textContent).join('')},replaceChildren(...xs){this.textContent='';this.children=[];this.append(...xs)},setAttribute(){},scrollIntoView(){},focus(){}}}
 const document={createElement:element,querySelectorAll:s=>s==='[data-view]'?buttons:signButtons,getElementById:id=>els[id]??=element()}
 `
@@ -41,6 +41,18 @@ input.value='इ';input.selectionEnd=1
 for(const s of signButtons){s.onclick();check(input.value==='इ'+s.dataset.sign,'accent input')}
 check(Object.keys(rules).length===30,'source catalog')
 el('shiva').onclick()
+check(view==='all'&&box.hidden,'all readings by default')
+const spoken=el('recite').children.filter(x=>x.className==='vakya')
+check(spoken.length===5,'five recitation blocks')
+check(spoken[1].children[1].textContent==='शकार- उदात्त इकार, वकार- अल्पतरप्रयत्न तैरोव्यञ्जन स्वरित आकार, यकार- प्रचय अकाराः','spoken accent')
+check(spoken[3].children[1].textContent.split('\n').length===3,'three timed lines')
+const extended=spoken[4].children[1].textContent
+check(extended.includes('धैवतस्वर हेतुभूत')&&extended.endsWith('द्विमात्रिक विरामः ।'),'extended reading')
+for(const [tone,name] of [['उदात्तस्वर','इकार'],['तैरोव्यञ्जन स्वरित','आकार'],['प्रचयस्वर','अकार']]){
+ const line=extended.split('\n').find(s=>s.endsWith('‘'+name+'’'))
+ check(line&&line.includes(tone)&&line.indexOf(tone)<line.lastIndexOf('देवताक'),name+' accent before vowel attributes')
+}
+check(copyText.split('स्वरधर्माः').length===4&&copyText.includes('सूर्यदेवताकः'),'three pitch rows')
 check(data.shiva&&data.sounds.length===6,'six sounds')
 check(data.vowelsOnly.map(v=>v.accent).join('/')==='उदात्तः/स्वरितः/प्रचयः','accent chain')
 check(shivaRows('names').map(r=>r.line).join(' ')==='शकार- इकार, वकार- आकार, यकार- अकाराः','recitation')
@@ -54,10 +66,10 @@ for(const b of buttons){
  if(b.dataset.view==='accent')check(proof.textContent.includes('20.7'),'tairovyanjana')
 }
 for(const s of ['शिवाय','शिवा॑य च','शि॒वाय','शिवा᳚य']){
- input.value=s;run();check(!data.shiva&&data.vowelsOnly.at(-1).accent==='अनिर्णीतः','scope '+s)
+ input.value=s;run();check(!box.hidden&&!copyText.includes('देवताकः'),'no profile leakage');check(!data.shiva&&data.vowelsOnly.at(-1).accent==='अनिर्णीतः','scope '+s)
 }
 input.value='शिवा॑य ।';run();check(data.shiva,'single danda')
 check(Object.values(rules).every(r=>r[1]&&r[2]&&r[4]),'references')
-console.log('Passed 18 readings, 19 contexts, 7 views, guided and pasted accents, 30 topics, 6 quiz states, sign editing and the isolated Shivaaya example.')
+console.log('Passed 18 readings, 19 contexts, 8 views, guided and pasted accents, 30 topics, 6 quiz states, sign editing and the isolated Shivaaya example.')
 `
 vm.runInNewContext(harness+'\n'+app+'\n'+checks,{console})

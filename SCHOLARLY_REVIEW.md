@@ -191,6 +191,18 @@ teacher-review flags, or the Taittirīya course. No Śākala phonetics tier
 has yet been implemented.
 
 
+## SVR-016 · H15 · शिवा॑य
+
+The complete example now shows all six sounds. This supersedes the partial
+coverage in SVR-015. The first four readings follow the displayed sequence
+with normalized spacing. The fifth follows the displayed phrases in order,
+including the accent before the vowel’s own associations and name.
+Check the provisional reading रूक्षीकृत in the उदात्त passage against clear text.
+Check individual traditional attributes against primary sources separately.
+Do not infer a final two-mātrā pause within continuous शिवा॑य च.
+Other pasted passages retain unresolved readings. For generalization compare
+aligned pada and saṃhitā passages against independently reviewed examples.
+
 ## SVR-015 · H14 · शिवा॑य
 
 Six supplied Darśikā screenshots show an isolated form. Treat the final

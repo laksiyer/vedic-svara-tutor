@@ -1,5 +1,12 @@
 # Change log
 
+## H15 · 2026-12-20
+
+- website/public/varnakrama.html adds सर्वम्, copyable पाठवाक्यम् and six
+  sound profiles for शिवा॑य with separate highlighted accent descriptions.
+- website/tests/varnakrama.cjs checks the combined view, spoken lines and isolation.
+- PROJECT_STATUS.md, SCHOLARLY_REVIEW.md and this log record the handover.
+
 ## H14 · 2026-12-20
 
 - website/public/varnakrama.html adds शिवा॑य, a five-reading comparison,
