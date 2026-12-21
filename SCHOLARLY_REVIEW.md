@@ -1,5 +1,51 @@
 # Scholarly review
 
+## SVR-020 · H19 · TS 4.5 review of the 32 H18 flags
+
+Status is proposed for teaching. No oral approval is implied. The 27 continuous sections give 2,898 aligned vowels. H19 assigns all eight previously undecided positions and accounts for the 24 alignment flags. The separate checks on consonants, duration, pauses and other recitation details remain in force.
+
+- Five previously undecided vowels immediately precede ꣳ॑. Vyāsa 316–317 distinguishes the udātta-like first portion from the svarita on the nasal. Keep the sign where written. This also affects the already classified जिघाꣳ॑ and भूयाꣳ॑. The timing of the portions needs oral confirmation.
+- In मारो॒ the high मा contributes to the combined आ. In यच्छं the vowel of शम् survives a consonantal change. In य ए॒ताव॑न्तः the underlying ये supplies the high vowel. For the last two, the proposed accent follows the unmarked monosyllabic pada and continuous witness. The segmental rule alone cannot establish pitch.
+- Nineteen prefix citations reconstruct by adding इति to a candidate and checking the resulting form against the pada and the continuous alignment. Eighteen are direct. अव + एषाम् also coalesces. Correct SVR-019 by treating परेति as परा + इति, with original long आ. See [Prādi list under 1.4.58](https://sanskritdocuments.org/~sanskrit/learning_tools/sarvanisutrani/1.4.58.htm) alongside TP 1.15. The fusion alone cannot distinguish अ and आ.
+- Five genuine final length differences remain. Read TP 3.8–9 under 3.1 in the direction of separation. The [commentary at TP 3.9, Whitney p. 93](https://upload.wikimedia.org/wikipedia/commons/2/23/The_Taittiriya_Pratisakhya_%28IA_in.ernet.dli.2015.61160%29.pdf#page=96) explicitly cites अधा च नः and explains the fourth kāṇḍa scope.
+
+The second column counts vowels from one within the full section. The fourth gives the primary pada number and display reading. Consult the corresponding Baraha on the card. The result column gives the relevant pitch, recovered prefix or continuous length. [TP](https://sanskritweb.net/yajurveda/tp-comb.pdf) and [VS](https://vedicreserve.miu.edu/shiksha/vyasa_shiksha.html) supply rules. [VedaVMS krama](https://vedavms.in/docs/TSK4-Kramam/TS%204.5%20Kramam%20Sanskrit.pdf) supplies a reading cross-check.
+
+| TS | Vowel | Continuous context | Pada | Proposal | Evidence | Krama PDF page |
+| --- | ---: | --- | --- | --- | --- | ---: |
+| 4.5.1.1 | 95 | शंत॑मया॒ गिरि॑शन्ता॒भि चा॑कशीहि | 45 · अ॒भीति॑ | अभि | TP 10.2–4, VS 240–242 | 5 |
+| 4.5.1.2 | 15 | मा हिꣳ॑सीः॒ पुरु॑षं॒ जग॑त् | 8 · हि॒(ग्म्)॒सी॒ः | उदात्तवत् + स्वरितः | TP 21.6, VS 316–317 | 5 |
+| 4.5.1.2 | 32 | त्वा॒ गिरि॒शाच्छा॑ वदामसि | 15 · अच्छ॑ | अच्छा | TP 3.8, VS 121 | 5 |
+| 4.5.1.3 | 7 | श्रि॒ताः स॑हस्र॒शोऽवै॑षा॒ꣳ॒ हेड॑ ईमहे | 3 · अवेति॑ | अव | TP 10.2–4, VS 240–242 + TP 10.6 | 6 |
+| 4.5.1.3 | 92 | प्र मु॑ञ्च॒ धन्व॑न॒स्त्वमु॒भयो॒रार्त्नि॑यो॒र्ज्याम् | 39 · प्रेति॑ | प्र | TP 10.2–4, VS 240–242 | 7 |
+| 4.5.1.4 | 2 | परा॒ ता भ॑गवो | 1 · परेति॑ | परा | TP 10.2–4, VS 240–242 + Prādi list | 7 |
+| 4.5.1.4 | 99 | वि॒श्वत॒स्त्वम॑य॒क्ष्मया॒ परि॑ ब्भुज | 42 · परीति॑ | परि | TP 10.2–4, VS 240–242 | 8 |
+| 4.5.1.4 | 134 | परि॑ ते॒ धन्व॑नो | 57 · परीति॑ | परि | TP 10.2–4, VS 240–242 | 8 |
+| 4.5.1.4 | 160 | इ॑षु॒धिस्तवा॒रे अ॒स्मन्नि धे॑हि॒ तम् | 70 · नीति॑ | नि | TP 10.2–4, VS 240–242 | 8 |
+| 4.5.10.1 | 29 | मा भेर्मारो॒ मो ए॑षां॒ | 12 · मा | उदात्तः | TP 10.2, 10.10, VS 241, 295 | 25 |
+| 4.5.10.1 | 88 | क्ष॒यद्वी॑राय॒ प्र भ॑रामहे म॒तिम् | 38 · प्रेति॑ | प्र | TP 10.2–4, VS 240–242 | 25 |
+| 4.5.10.2 | 6 | मृ॒डा नो॑ रुद्रो॒त | 2 · मृ॒ड | मृडा | TP 3.8, VS 126 | 26 |
+| 4.5.10.2 | 29 | यच्छं च॒ योश्च॒ | 14 · शम् | उदात्तः | TP 5.22, 5.34, 14.29–31, VS 161, 308–309 | 26 |
+| 4.5.10.3 | 71 | रक्षा॑ च नो॒ | 37 · रक्ष॑ | रक्षा | TP 3.8, VS 123 | 27 |
+| 4.5.10.3 | 75 | नो॒ अधि॑ च देव | 40 · अधीति॑ | अधि | TP 10.2–4, VS 240–242 | 27 |
+| 4.5.10.3 | 81 | देव ब्रू॒ह्यधा॑ च नः॒ | 44 · अध॑ | अधा | TP 3.9, VS 120 | 27 |
+| 4.5.10.4 | 22 | मृ॒डा ज॑रि॒त्रे रु॑द्र॒ | 9 · मृ॒ड | मृडा | TP 3.8, VS 126 | 27 |
+| 4.5.10.4 | 36 | ते॑ अ॒स्मन्नि व॑पन्तु॒ सेनाः᳚ | 16 · नीति॑ | नि | TP 10.2–4, VS 240–242 | 27 |
+| 4.5.10.4 | 43 | परि॑णो रु॒द्रस्य॑ हे॒तिर्वृ॑णक्तु॒ | 19 · परीति॑ | परि | TP 10.2–4, VS 240–242 | 27 |
+| 4.5.10.4 | 54 | हे॒तिर्वृ॑णक्तु॒ परि॑ त्वे॒षस्य॑ दुर्म॒तिर॑घा॒योः | 24 · परीति॑ | परि | TP 10.2–4, VS 240–242 | 28 |
+| 4.5.10.4 | 65 | अव॑ स्थि॒रा म॒घव॑द्भ्यस्तनुष्व॒ | 28 · अवेति॑ | अव | TP 10.2–4, VS 240–242 | 28 |
+| 4.5.10.4 | 119 | वसा॑न॒ आ च॑र॒ पिना॑कं॒ | 48 · एति॑ | आ | TP 10.2–4, VS 240–242 | 28 |
+| 4.5.10.5 | 3 | बिभ्र॒दा ग॑हि | 2 · एति॑ | आ | TP 10.2–4, VS 240–242 | 28 |
+| 4.5.10.5 | 26 | यास्ते॑ स॒हस्रꣳ॑ हे॒तयो॒ऽन्यम॒स्मन्नि व॑पन्तु॒ | 12 · स॒हस्र᳚म् | उदात्तवत् + स्वरितः | TP 21.6, VS 316–317 | 28 |
+| 4.5.10.5 | 33 | स॒हस्रꣳ॑ हे॒तयो॒ऽन्यम॒स्मन्नि व॑पन्तु॒ ताः | 16 · नीति॑ | नि | TP 10.2–4, VS 240–242 | 28 |
+| 4.5.11.1 | 13 | रु॒द्रा अधि॒ भूम्या᳚म् | 5 · अधीति॑ | अधि | TP 10.2–4, VS 240–242 | 29 |
+| 4.5.11.1 | 17 | तेषाꣳ॑ सहस्रयोज॒नेऽव॒ धन्वा॑नि | 7 · तेषा᳚म् | उदात्तवत् + स्वरितः | TP 21.6, VS 316–317 | 29 |
+| 4.5.11.1 | 24 | तेषाꣳ॑ सहस्रयोज॒नेऽव॒ धन्वा॑नि तन्मसि | 9 · अवेति॑ | अव | TP 10.2–4, VS 240–242 | 29 |
+| 4.5.11.1 | 70 | शिति॒कण्ठा॒ दिवꣳ॑ रु॒द्रा उप॑श्रिताः | 25 · दिव᳚म् | उदात्तवत् + स्वरितः | TP 21.6, VS 316–317 | 30 |
+| 4.5.11.2 | 13 | य ए॒ताव॑न्तश्च॒ भूयाꣳ॑सश्च॒ | 4 · ये | उदात्तः | TP 9.11, 10.19, VS 231, 234 | 30 |
+| 4.5.11.2 | 32 | तेषाꣳ॑ सहस्रयोज॒नेऽव॒ धन्वा॑नि | 12 · तेषा᳚म् | उदात्तवत् + स्वरितः | TP 21.6, VS 316–317 | 31 |
+| 4.5.11.2 | 39 | तेषाꣳ॑ सहस्रयोज॒नेऽव॒ धन्वा॑नि तन्मसि | 14 · अवेति॑ | अव | TP 10.2–4, VS 240–242 | 31 |
+
 ## SVR-019 · H18 · Audit of TS 4.5
 
 The 351 gaps in SVR-018 now have the following proposed primary explanations.

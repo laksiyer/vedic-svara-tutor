@@ -40,7 +40,7 @@ for(let i=0;i<3;i++){
 input.setRangeText=(sign,i,j)=>{input.value=input.value.slice(0,i)+sign+input.value.slice(j);input.selectionEnd=i+sign.length}
 input.value='इ';input.selectionEnd=1
 for(const s of signButtons){s.onclick();check(input.value==='इ'+s.dataset.sign,'accent input')}
-check(Object.keys(rules).length===30,'source catalog')
+check(Object.keys(rules).length===33,'source catalog')
 el('shiva').onclick()
 check(view==='all'&&box.hidden,'all readings by default')
 const spoken=el('recite').children.filter(x=>x.className==='vakya')
@@ -93,16 +93,32 @@ check(allLinks.filter(x=>x[3]==='visO').length===205,'visarga correspondence')
 check(allLinks.every(x=>!['equal','gunI','gunU','vrE','vrO'].includes(x[3])||x[4]>x[1]&&x[2]===null),'both contributors and no inherited accent')
 check(el('shelf').children.flatMap(row=>row.children.filter(x=>x.tag==='a')).length===44,'all source links')
 check(analyse('नमो भवाय च रुद्राय च').vowelsOnly[1].link.kind==='visO','visarga evidence')
+check(allLinks.every(x=>!x[5]),'no pending alignment reviews')
+const reviewed=auditSamples.map(x=>reviewReading(x)?.t)
+check(reviewed.length===32&&reviewed.every(t=>t?.link&&t.accent!=='अनिर्णीतः'),'32 H18 examples')
+check(reviewed.filter(t=>t.link.prefix).length===19&&reviewed.filter(t=>t.link.lengthRule).length===5,'iti and length')
+check(reviewed.filter(t=>t.link.prefix==='परा').every(t=>!t.link.lengthRule)&&reviewed.some(t=>t.link.prefix==='परा'),'original long prefix')
+check(reviewed.filter(t=>t.nasalRise&&t.accent==='उदात्तवत्').length===5,'nasal pitch')
+check(reviewed.filter(t=>['mergedHigh','preservedHigh'].includes(t.rule)&&t.accent==='उदात्तः').length===3,'high pitch')
+for(const s of auditSamples.filter((s,i)=>reviewed[i].nasalRise)){
+ const sound=analyse(s[3],'',reviewReading(s).hit.key).sounds.find(t=>t.s==='ꣳ'&&t.mark==='॑')
+ check(sound?.accent==='स्वरितः'&&sound.limb?.accent==='उदात्तवत्','nasal and preceding part')
+}
 if(witness)for(const block of rudramIndex){
  const raw=witness[block.ref]
  input.value=raw;view='all';run()
  check(el('recite').children.filter(c=>c.className==='vakya').length===5,'five forms for '+block.ref)
  check(data.vowelsOnly.every(t=>t.link?.p!=null&&bridgeCard(t).tag==='details'),'source cards '+block.ref)
+ check(data.vowelsOnly.every(t=>t.accent!=='अनिर्णीतः'),'pitch coverage '+block.ref)
+ for(const [i,s] of auditSamples.entries())if(s[0]===block.ref){
+  const full=data.vowelsOnly[s[1]-1]
+  check(full.link.p===reviewed[i].link.p&&full.accent===reviewed[i].accent,'excerpt agreement '+block.ref+' '+s[1])
+ }
  const result=analyse(raw.replace(/[॒॑᳚]/g,''))
  check(result.match.hit?.refs[0]===block.ref&&analyse(raw).match.hit?.refs[0]===block.ref,'both inputs '+block.ref)
  check(result.reading===raw.replace(/ः([॒॑᳚])/g,'$1ः'),'accent offsets '+block.ref)
 }
 check(!analyse('अप्रमाणितम्').match.hit,'unknown')
-console.log('H18 passed · 27 sections, five readings, pitch, held-out examples, isolation, source links, lessons and sound changes.')
+console.log('H19 passed · 27 sections, five readings, pitch, held-out examples, isolation, source links, lessons and sound changes.')
 `
 vm.runInNewContext(harness+'\n'+app+'\n'+checks,{console,padaSource,witness:process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2],'utf8')):null})

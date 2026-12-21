@@ -1,3 +1,11 @@
+# Vedic Svara Tutor · H19 · 2026-12-20
+
+Open website/public/varnakrama.html beside rudram-index.js. Expand रुद्रम् · 8 svaras and 24 forms reviewed. Choose an occurrence and open all five forms. See SVR-020 in SCHOLARLY_REVIEW.md for the 32 locations and sources.
+
+Use SvaraTutor-H19-Update.zip over H18 (8b574cc) or SvaraTutor-H19-Full.zip alone. No build is required for the standalone page. From website run node tests/varnakrama.cjs and npm run build. The optional test argument is a local JSON mapping of TS references to the continuous readings.
+
+Remain within TS 4.5. Have a teacher check the nasal contour and oral wording before treating the proposals as approved. Retain separate checks on transformations, durations and pauses. The owner manages commits and publication.
+
 # Vedic Svara Tutor · H18 · 2026-12-20
 
 Open website/public/varnakrama.html with its adjacent rudram-index.js.

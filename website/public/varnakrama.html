@@ -117,6 +117,9 @@ li{margin:8px 0}
 <p>Paste a continuous Rudram passage, with or without accents. Choose सर्वम् for all five readings. Open the three lessons to practise with your own text.</p>
 <details><summary>तैत्तिरीयसंहिता · पदपाठः · 7 kāṇḍas</summary>
 <p>Open a VedaVMS PDF with the continuous and separate readings. All 44 praśnas are linked. Offline matching covers Rudram (4.5).</p><div id="shelf"></div></details>
+<details id="review"><summary>रुद्रम् · 8 svaras and 24 forms reviewed</summary>
+<p>Open an example to compare the two readings. The number after TS identifies the vowel within the full section. The study button opens a short excerpt with its own numbering. These are proposed explanations for study.</p>
+<div id="audit"></div></details>
 <details id="course">
 <summary>वर्णक्रमशिक्षा · Lessons 01–03</summary>
 <p>Follow one syllable from the written text to the names you say aloud. Try each question before opening its answer.</p>
@@ -143,7 +146,7 @@ li{margin:8px 0}
 <p>Now try your own text. Choose a sound below the input and see whether you can name it.</p>
 </details>
 <section id="input">
-<div class="bar"><label for="verse"><strong>संहितापाठः · Devanāgarī</strong></label><small>H18 · Study draft</small></div>
+<div class="bar"><label for="verse"><strong>संहितापाठः · Devanāgarī</strong></label><small>H19 · Study draft</small></div>
 <textarea id="verse" rows="2" spellcheck="false" placeholder="इ॒षे त्वो॒र्जे त्वा॑ ।"></textarea>
 <div id="marks" class="bar" aria-label="Accent signs">
  <span>स्वरचिह्नानि</span>
@@ -228,6 +231,10 @@ function literal(t){return t.s+(t.k==='c'?'्':'')+t.mark}
 // References are independent. A blank reference indicates an unverified parallel.
 // Sanskrit snippets are selected readings. English text is an editorial summary.
 const rules={
+ nasalPitch:['अनुस्वारस्वरितः','21.6, 1.41–46','Anusvāra belongs with the preceding vowel. Keep the placement of the accent distinct from its realization.','316–317','The earlier part sounds like udātta. The following nasal carries the svarita. This does not make the vowel a separate lexical udātta.','','नादानुस्वारयोः पूर्वस्स्वारभागुच्चवत्स्थितः'],
+ mergedHigh:['एकादेशे स्वरः','10.1–2, 10.10','Like vowels coalesce. Where a constituent is udātta the result is udātta.','240–241, 295','Compare the two underlying vowels before interpreting the resulting pitch.','','उच्चसन्धिर्भवेदुच्चः'],
+ preservedHigh:['उदात्तः','1.38, 14.29–31','A change to adjacent consonants does not by itself supply a dependent svarita. Establish the accent from the pada.','288, 308–309','The ordinary dependent change requires an underlying low vowel. Compare the continuous reading.'],
+
  tairo:['तैरोव्यञ्जनः','20.7, 20.12','Identify the preceding udātta. The text associates this svarita and pādavṛtta with lighter effort.','308–311, 314–315','The udātta and dependent svarita occur in one pada here. Vyāsa treats effort separately.','उदात्तपूर्वस्तैरोव्यञ्जनः । तैरोव्यञ्जनपादवृत्तयोर्लघुतरः ।','यस्समानपदे स्वारस्तैरोव्यञ्जन उच्यते'],
  rests:['विरामः','1.31–37','These rules establish sound duration. The pauses shown here follow the isolated example.','445–446, 456–457','Distinguish a fine separation between sounds from the longer ending of a separately recited pada.'],
  duration:['कालः','1.31–37','A long vowel has twice the duration of a short one. The general consonant measure is half a short vowel.','444–448, 453–464, 473–474','Short, long and protracted vowels measure one, two and three mātrās. Check the special consonant and nasal contexts before timing a full passage.','द्विस्तावान्दीर्घः । त्रिः प्लुतः । ह्रस्वार्धकालं व्यञ्जनम् ।'],
@@ -287,7 +294,7 @@ function matchSource(raw,choice){
    for(const [pos,mark] of word[3])positions.push([pos+offset,mark])
    offset+=size
    labels.add(section.ref)
-   for(const [mark,p,pm,kind,other,review,pair,restored] of links)tones.push({mark,p,pm,kind,other,review,pair,restored,section})
+   for(const [mark,p,pm,kind,other,review,pair,restored,prefix,lengthRule] of links)tones.push({mark,p,pm,kind,other,review,pair,restored,prefix,lengthRule,section})
    if(offset===plain.length&&tones.length===typed.length){
     if(typed.some((t,k)=>t.mark&&t.mark!==tones[k].mark)||(/[॒॑᳚]/.test(raw)&&markedText(raw,{positions}).replace(/[\s।॥]/g,'')!==markedText(raw.replace(/[॒॑᳚]/g,''),{positions}).replace(/[\s।॥]/g,''))){conflict=true;break}
     const previous=blocks[i-1]?.word,next=blocks[j+1]?.word
@@ -305,6 +312,12 @@ function markedText(raw,hit){
  const offsets=new Map(hit.positions)
  let i=0
  return display(Array.from(raw,c=>/[\s\u200c\u200d]/.test(c)?c:c+(offsets.get(++i)||'')).join(''))
+}
+// Limit inference to a single, unmarked, independently accented pada.
+function oneHigh(l){
+ if(l?.p==null||/[q#$]/.test(l.section.p[l.p]))return false
+ const record=l.section.d[l.p]
+ return !/[॒॑᳚]/.test(record)&&splitSounds(record).filter(x=>x.k==='v').length===1
 }
 function assignPitch(source,match,guided){
  let previous=null,ordinal=0
@@ -336,6 +349,15 @@ function assignPitch(source,match,guided){
    const dependent=prev==='उदात्तः'&&t.mark==='॑'&&(same||!link||link.pm==='॒')
    t.rule=dependent?(same||(!link&&previous.word===t.word)?'tairo':'follow'):'independent'
    t.why=dependent?'The previous udātta supports a dependent svarita.'+(t.rule==='tairo'?' Both vowels are in one word.':' Check the word boundary.'):'The sign gives the pitch. Its origin still needs review.'
+  }else if(!t.mark&&t.nasalRise){
+   t.accent='उदात्तवत्';t.rule='nasalPitch'
+   t.why='Hear the first part as udātta-like and the svarita on ꣳ. These are two parts of one contour.'
+  }else if(!t.mark&&link?.kind==='equal'&&oneHigh(link)&&link.other!==link.p){
+   t.accent='उदात्तः';t.rule='mergedHigh'
+   t.why='The first pada has one udātta vowel. It contributes that pitch to the long vowel formed with the next pada.'
+  }else if(!t.mark&&['palatal','eLoss'].includes(link?.kind)&&oneHigh(link)){
+   t.accent='उदात्तः';t.rule='preservedHigh'
+   t.why=link.kind==='palatal'?'The single vowel in the second pada is udātta. The preceding consonants change, but this vowel was never low.':'The one-vowel pada is udātta. Its ए gives अय् before a vowel. य् drops here and the remaining अ retains the pitch.'
   }else if(!t.mark&&(following==='॑'||following==='᳚')&&(link?.pm!=='॒'||!link)){
    t.accent='उदात्तः';t.rule='follow'
    t.why='The following raised sign suggests an underlying udātta here. Check the pada for an independent svarita.'
@@ -353,6 +375,7 @@ function assignPitch(source,match,guided){
 }
 // Rules describe witnessed correspondences. They never replace source marks.
 const bridges={
+ prefix:['उपसर्गः + इति','Test the base against the prefix list and the next sound. The final इति belongs to the pada explanation. It is not recited in the continuous text.','1.15, 10.2–4',2,'240–242'],
  direct:['समानस्वरवर्णः','The vowel matches a pada vowel with a neighbouring sound in common. This is a text match, not a phonetic change.'],
  visO:['अः → ओ','Before अ or a voiced consonant, final अः can give ओ. Follow the next pada even across a section boundary. Check retention of the next अ separately.','9.7–8, 11.1–16',32,'206, 248–257'],
  equal:['सवर्णदीर्घः','Two like simple vowels yield one long vowel. Both source padas contribute.','10.1–2',34,'240–241'],
@@ -377,9 +400,24 @@ function bridgeCard(t){
  d.append(make('summary',t.ordinal+' · '+literal(t)+' · '+title+(l.review?' · Review':'')),
   make('p','TS '+l.section.ref+' · '+ids.map(i=>i+1).join(' + ')),
   make('p',names.join(' + '),'line'),make('p',ids.map(i=>l.section.p[i]).join(' | '),'baraha'),make('p',why))
+ if(l.prefix){
+  const fused=l.section.d[l.p].replace(/[॒॑᳚]/g,'')
+  const endsI=l.prefix.endsWith('ि')
+  d.append(make('p',l.prefix+' + इति → '+fused,'line'),
+   make('p',endsI?'इ + इ gives ई in the citation. Read short इ in the underlying prefix.':'अ or आ followed by इ gives ए. The lexical form and the continuous witness distinguish the original length.'),
+   citeLink('TP 10.2–4',tpBook+34),' · ',citeLink('Vyāsa 240–242',vyBook))
+  if(l.prefix==='परा')d.append(make('p','परा is already long. It is in the Prādi list, outside the shorter inventory in TP 1.15.'),citeLink('प्रादयः · 1.4.58','https://sanskritdocuments.org/~sanskrit/learning_tools/sarvanisutrani/1.4.58.htm'))
+ }
+ if(l.lengthRule){
+  const base=l.section.d[l.p].replace(/[॒॑᳚]/g,'')
+  const vs={'अच्छ':121,'मृड':126,'रक्ष':123,'अध':120}[base]
+  d.append(make('p',base+' → '+base+'ा','line'),make('p','The separated form has short अ. The continuous witness shows आ before a consonant. TP describes the reverse direction in separation.'),
+   citeLink('TP '+l.lengthRule,tpBook+13),' · ',citeLink('Vyāsa '+vs,vyBook))
+  if(l.lengthRule==='3.9')d.append(make('p','The commentary includes the fourth kāṇḍa under agni and cites this Rudram passage explicitly.'),citeLink('Tribhāṣyaratna · Whitney p. 93','https://upload.wikimedia.org/wikipedia/commons/2/23/The_Taittiriya_Pratisakhya_%28IA_in.ernet.dli.2015.61160%29.pdf#page=96'))
+ }
  if(l.restored)d.append(make('p','The alignment also uses the form behind iti. Check the separate member above.'))
  if(l.review)d.append(make('p','Provisional reconstruction. Confirm the vowel, length and context in the original reading.','note'))
- if(tp)d.append(citeLink('TP '+tp,tpBook+page),' · ',citeLink('Vyāsa '+vs,vyBook))
+ if(tp&&!l.lengthRule&&l.prefix!=='परा')d.append(citeLink('TP '+tp,tpBook+page),' · ',citeLink('Vyāsa '+vs,vyBook))
  else d.append(citeLink('Pada record · TS '+l.section.ref,padaURL('4.5')))
  if(t.nasalRise)d.append(make('p','The nasal bears the sign. Its pitch supplies context for the following run. Keep the vowel and nasal distinct.'),citeLink('TP 21.6',tpBook+54),' · ',citeLink('Vyāsa 316–317',vyBook))
  if(ids.length===2)d.append(make('p','For pitch after coalescence see TP 10.10–12. The displayed accent follows the witness.'),citeLink('TP 10.10–12',tpBook+35))
@@ -422,7 +460,7 @@ function sourcePanel(host){
  }
  d.append(make('p',pads.join(' । '),'line'),make('p',raw.join(' | '),'baraha'),make('p',data.reading,'line'))
  const gaps=hit.tones.filter(t=>t.p==null).length
- d.append(make('p','Machine alignment · '+(hit.tones.length-gaps)+' of '+hit.tones.length+' vowels linked · '+hit.tones.filter(l=>l.review).length+' length or iti checks. Check sandhi and iti expansions. Blank marks are interpreted, not supplied by the edition.','note'))
+ d.append(make('p','Machine alignment · '+(hit.tones.length-gaps)+' of '+hit.tones.length+' vowels linked · '+hit.tones.filter(l=>l.review).length+' pending length or iti checks. Unmarked pitches are interpretations.','note'))
  for(const ref of hit.refs)d.append(citeLink('Saṃhitā · '+ref,'https://vedshala.org/taittiriya-samhita/'+ref.replaceAll('.','/')),' ')
  d.append(citeLink('Padam with Vākyam','https://vedavms.in/docs/TS4-Padam/TS%204.5%20Sanskrit%20Pada%20Paatam%20with%20Vaakyam.pdf'))
  host.append(d)
@@ -540,7 +578,10 @@ function analyse(raw,lesson='',choice=''){
    if(p?.k==='v'&&n?.k==='c'&&b?.k==='v'&&!t.events?.some(e=>e.review)){
     t.limb='यरलव'.includes(n.s)&&n.s!==t.s?b:p
    }
-  }else if(t.k==='extra'&&p?.k==='v'&&'ंः'.includes(t.s))t.limb=p
+  }else if(t.k==='extra'&&p?.k==='v'&&'ंःꣳ'.includes(t.s)){
+   t.limb=p
+   if(t.s==='ꣳ'&&t.mark==='॑'){t.accent='स्वरितः';t.rule='nasalPitch'}
+  }
  }
  for(const [i,t] of sounds.entries()){
   if(t.k==='c'&&sounds[i+1]?.k==='c'&&sounds[i+2]?.k==='v'&&'यरलव'.includes(sounds[i+1].s)&&t.s!==sounds[i+1].s)t.limb=sounds[i+2]
@@ -569,7 +610,7 @@ function compare(parent,key){
  const [title,tp,a,vs,b,quote,verse]=rules[key]
  const cols=make('div','','pair')
  const left=make('article'),right=make('article')
- const page={tairo:53,rests:4,duration:4,type:1,tones:5,spiral:43,change:43,pause:43,same:44,dental:44,glide:44,hv:44,join:45,finalN:33,follow:45,block:45,flow:54,yama:54,hnasal:55,bhakti:55}
+ const page={nasalPitch:54,mergedHigh:35,preservedHigh:5,tairo:53,rests:4,duration:4,type:1,tones:5,spiral:43,change:43,pause:43,same:44,dental:44,glide:44,hv:44,join:45,finalN:33,follow:45,block:45,flow:54,yama:54,hnasal:55,bhakti:55}
  const lt=make('a','तैत्तिरीयप्रातिशाख्यम् · '+tp+' ↗')
  lt.href='https://sanskritweb.net/yajurveda/tp-comb.pdf#page='+(page[key]||{'1':2,'9':31,'14':42,'15':45,'20':52,'21':53}[tp.split('.')[0]]||1)
  const rt=make(vs?'a':'strong','व्यासशिक्षा'+(vs?' · '+vs+' ↗':' · तुलना'))
@@ -652,6 +693,7 @@ function studyLine(mode,spoken=false){
   if((mode==='limb'||mode==='profile')&&t.k!=='v'){
    fields.push(t.limb?(t.limb.sourceIndex>t.sourceIndex?'पराङ्गभूत':'पूर्वाङ्गभूत'):'[अङ्गम्?]')
   }
+  if(mode!=='names'&&t.s==='ꣳ'&&t.mark==='॑')fields.push('स्वरित')
   if(mode!=='names'&&t.k==='v')fields.push(t.accent==='अनिर्णीतः'?'[स्वरः?]':t.rule==='tairo'?'अल्पतरप्रयत्न तैरोव्यञ्जन स्वरित':t.accent.replace(/ः$/,''))
   let name=recitalName(t)
   if(t===last&&t.k==='v'&&units.length>2&&['names','accent'].includes(mode))name+='ाः'
@@ -884,4 +926,66 @@ function ask(i){
  host.append(msg)
 }
 ask(0)
+// H18 source locations only. All readings come from the same analysis as pasted text.
+const auditSamples=[
+ ["4.5.1.1",95,"form","शंत॑मया॒ गिरि॑शन्ता॒भि चा॑कशीहि",9,5],
+ ["4.5.1.2",15,"pitch","मा हिꣳ॑सीः॒ पुरु॑षं॒ जग॑त्",2,5],
+ ["4.5.1.2",32,"form","त्वा॒ गिरि॒शाच्छा॑ वदामसि",5,5],
+ ["4.5.1.3",7,"form","श्रि॒ताः स॑हस्र॒शोऽवै॑षा॒ꣳ॒ हेड॑ ईमहे",7,6],
+ ["4.5.1.3",92,"form","प्र मु॑ञ्च॒ धन्व॑न॒स्त्वमु॒भयो॒रार्त्नि॑यो॒र्ज्याम्",1,7],
+ ["4.5.1.4",2,"form","परा॒ ता भ॑गवो",2,7],
+ ["4.5.1.4",99,"form","वि॒श्वत॒स्त्वम॑य॒क्ष्मया॒ परि॑ ब्भुज",10,8],
+ ["4.5.1.4",134,"form","परि॑ ते॒ धन्व॑नो",2,8],
+ ["4.5.1.4",160,"form","इ॑षु॒धिस्तवा॒रे अ॒स्मन्नि धे॑हि॒ तम्",9,8],
+ ["4.5.10.1",29,"pitch","मा भेर्मारो॒ मो ए॑षां॒",3,25],
+ ["4.5.10.1",88,"form","क्ष॒यद्वी॑राय॒ प्र भ॑रामहे म॒तिम्",6,25],
+ ["4.5.10.2",6,"form","मृ॒डा नो॑ रुद्रो॒त",2,26],
+ ["4.5.10.2",29,"pitch","यच्छं च॒ योश्च॒",2,26],
+ ["4.5.10.3",71,"form","रक्षा॑ च नो॒",2,27],
+ ["4.5.10.3",75,"form","नो॒ अधि॑ च देव",3,27],
+ ["4.5.10.3",81,"form","देव ब्रू॒ह्यधा॑ च नः॒",5,27],
+ ["4.5.10.4",22,"form","मृ॒डा ज॑रि॒त्रे रु॑द्र॒",2,27],
+ ["4.5.10.4",36,"form","ते॑ अ॒स्मन्नि व॑पन्तु॒ सेनाः᳚",4,27],
+ ["4.5.10.4",43,"form","परि॑णो रु॒द्रस्य॑ हे॒तिर्वृ॑णक्तु॒",2,27],
+ ["4.5.10.4",54,"form","हे॒तिर्वृ॑णक्तु॒ परि॑ त्वे॒षस्य॑ दुर्म॒तिर॑घा॒योः",7,28],
+ ["4.5.10.4",65,"form","अव॑ स्थि॒रा म॒घव॑द्भ्यस्तनुष्व॒",2,28],
+ ["4.5.10.4",119,"form","वसा॑न॒ आ च॑र॒ पिना॑कं॒",4,28],
+ ["4.5.10.5",3,"form","बिभ्र॒दा ग॑हि",3,28],
+ ["4.5.10.5",26,"pitch","यास्ते॑ स॒हस्रꣳ॑ हे॒तयो॒ऽन्यम॒स्मन्नि व॑पन्तु॒",5,28],
+ ["4.5.10.5",33,"form","स॒हस्रꣳ॑ हे॒तयो॒ऽन्यम॒स्मन्नि व॑पन्तु॒ ताः",10,28],
+ ["4.5.11.1",13,"form","रु॒द्रा अधि॒ भूम्या᳚म्",4,29],
+ ["4.5.11.1",17,"pitch","तेषाꣳ॑ सहस्रयोज॒नेऽव॒ धन्वा॑नि",2,29],
+ ["4.5.11.1",24,"form","तेषाꣳ॑ सहस्रयोज॒नेऽव॒ धन्वा॑नि तन्मसि",9,29],
+ ["4.5.11.1",70,"pitch","शिति॒कण्ठा॒ दिवꣳ॑ रु॒द्रा उप॑श्रिताः",6,30],
+ ["4.5.11.2",13,"pitch","य ए॒ताव॑न्तश्च॒ भूयाꣳ॑सश्च॒",1,30],
+ ["4.5.11.2",32,"pitch","तेषाꣳ॑ सहस्रयोज॒नेऽव॒ धन्वा॑नि",2,31],
+ ["4.5.11.2",39,"form","तेषाꣳ॑ सहस्रयोज॒नेऽव॒ धन्वा॑नि तन्मसि",9,31]
+]
+function reviewReading([ref,n,group,raw,k]){
+ const hit=matchSource(raw).hits.find(a=>a.refs[0]===ref)
+ if(hit)return {hit,t:analyse(raw,'',hit.key).vowelsOnly[k-1]}
+}
+function renderAudit(){
+ const host=el('audit')
+ for(const group of ['pitch','form']){
+  host.append(make('h3',group==='pitch'?'स्वरः · Pitch':'पदपाठः · Citation forms and length'))
+  for(const sample of auditSamples.filter(x=>x[2]===group)){
+   const [ref,n,,raw,k,page]=sample
+   const {hit,t}=reviewReading(sample)||{}
+   const title='TS '+ref+' · '+n+' · '+raw
+   if(t?.link?.p==null){host.append(make('p',title+' · Check alignment.'));continue}
+   const l=t.link,d=make('details')
+   const label=group==='pitch'?t.accent+(t.nasalRise?' + स्वरितः': ''):l.prefix||(l.lengthRule?l.section.d[l.p].replace(/[॒॑᳚]/g,'')+'ा':'Check form')
+   d.append(make('summary',title+' · '+label),make('p','Excerpt vowel '+k+' · '+literal(t)+' · '+t.accent))
+   const card=bridgeCard(t)
+   card.open=true
+   d.append(card)
+   if(group==='pitch'){d.append(make('p',t.why));compare(d,t.rule)}
+   d.append(citeLink('क्रमपाठः · VedaVMS p. '+page,'https://vedavms.in/docs/TSK4-Kramam/TS%204.5%20Kramam%20Sanskrit.pdf#page='+page),' ',
+    btn('Study all five forms',()=>{input.value=raw;view='all';run('',hit.key);el('display').scrollIntoView({block:'start'})}))
+   host.append(d)
+  }
+ }
+}
+if(typeof rudramIndex!=='undefined')renderAudit()
 </script></body></html>

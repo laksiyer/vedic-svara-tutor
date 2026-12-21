@@ -14,7 +14,15 @@ function keyOf(word){
 }
 // A link describes segmental correspondence only. Never transfer pitch
 // through a change of vowel. Keep both contributors for a coalescence.
-function align(p,d,tokens,atoms,lookahead){
+// Forward-test the traditional prefix inventory against a fused iti entry.
+// TP 1.15, plus parā (Prādi list, Aṣṭādhyāyī 1.4.58).
+const prefixes=['आ','प्र','अव','उप','अभि','अधि','प्रति','परि','वि','नि','परा']
+function withIti(base){
+ if(base==='आ')return 'एति'
+ if(base.endsWith('ि'))return base.slice(0,-1)+'ीति'
+ return base.replace(/ा$/,'')+'ेति'
+}
+function align(p,d,tokens,atoms,lookahead,ref){
  const left=d.flatMap((entry,j)=>{
   const codes=(p[j].match(/[q#$]/g)||[]).join('')
   const verified=codes===entry.replace(/[^॒॑᳚]/g,'').replace(/[॒॑᳚]/g,m=>({'॒':'q','॑':'#','᳚':'$'})[m])
@@ -49,10 +57,15 @@ function align(p,d,tokens,atoms,lookahead){
    const cut=seq.findIndex((x,n)=>x.s==='र'&&seq[n-1]?.s===tail.at(-2)?.s&&seq[n+1]?.s==='इ'&&seq[n+2]?.s==='त')
    if(cut>0)seq.splice(cut,seq.length-cut,tail.at(-1))
   }
-  if(!tail.length&&/^एति$/.test(bare)&&form.endsWith('॑'))seq.splice(0,seq.length,{k:'v',s:'आ',uncertain:true,restored:true})
-  if(!tail.length&&/[ेी]ति$/.test(bare)&&/ति॑$/.test(form)){
-   // Removing the appended iti leaves ambiguity about length.
-   seq.splice(-3,3,{k:'v',s:bare.endsWith('ेति')?'अ':'इ',mark:'',restored:true,uncertain:true})
+  if(!tail.length&&form.endsWith('ति॑')){
+   const base=prefixes.find(x=>withIti(x)===bare)
+   if(base){
+    const original=atoms(base)
+    // Preserve explicit signs before the junction only.
+    original.forEach((x,n)=>{if(n<original.length-1)x.mark=seq[n].mark})
+    Object.assign(original.at(-1),{prefix:base,restored:true})
+    seq.splice(0,seq.length,...original)
+   }
   }
   // A separated suffix can restore a pre-iti visarga.
   if(tail.at(-1)?.s==='ः'&&seq.at(-1)?.k==='v'&&beforeIti)seq.push(tail.at(-1))
@@ -92,18 +105,22 @@ function align(p,d,tokens,atoms,lookahead){
   if(op===3){j--;continue}
   if(op===4){
    const first=left[i-2],rule=joins[i-2][1]
-   if(first.verified&&l.verified)r.link=[first.j,null,rule,l.j,!!(l.uncertain||first.uncertain),first.s+l.s,(first.restored||l.restored)||false]
+   if(first.verified&&l.verified)r.link=[first.j,null,rule,l.j,false,first.s+l.s,(first.restored||l.restored)||false,first.prefix||l.prefix||null]
    i-=2;j--;continue
   }
   if(r.k==='v'&&l.verified&&l.s!==r.s&&left[i-2]?.s===right[j-2]?.s&&left[i]?.j!==l.j){
    if(l.s==='ए'&&r.s==='अ'&&left[i]?.k==='v')r.link=[l.j,null,'eLoss']
-   if(l.s==='अ'&&r.s==='आ'&&left[i]?.k==='c')r.link=[l.j,null,'length',null,true]
+   if(l.s==='अ'&&r.s==='आ'&&left[i]?.k==='c'){
+    const stem=d[l.j].replace(/[॒॑᳚]/g,'')
+    const rule=['अच्छ','मृड','रक्ष'].includes(stem)?'3.8':stem==='अध'&&ref.startsWith('4.')?'3.9':null
+    r.link=[l.j,null,'length',null,!rule,null,false,null,rule]
+   }
   }
   if(r.k==='v'&&l.s===r.s&&l.verified){
    const anchor=left[i-2]?.s===right[j-2]?.s||left[i]?.s===right[j]?.s
    if(!anchor&&left[i-2]?.s==='श'&&right[j-2]?.s==='छ'&&right[j-3]?.s==='च'&&left[i-3]?.s==='त')r.link=[l.j,null,'palatal']
    if(!anchor&&left[i-2]?.s==='ः'&&['कख','गघ','चछ','जझ','टठ','डढ','तथ','दध','पफ','बभ'].includes(left[i]?.s+left[i+1]?.s)&&left[i+1]?.s===right[j]?.s&&right[j+1]?.k==='c')r.link=[l.j,null,'cluster']
-   if(anchor)r.link=[l.j,l.restored?null:l.mark,l.uncertain?'itiGuess':l.restored?'iti':'direct',null,!!l.uncertain]
+   if(anchor)r.link=[l.j,l.restored?null:l.mark,l.prefix?'prefix':l.restored?'iti':'direct',null,false,null,false,l.prefix||null]
   }
   i--;j--
  }
@@ -122,7 +139,7 @@ function compile(source,bar,dev,split){
   const tokens=source[ref].trim().replace(/[।॥]/g,' $& ').split(/\s+/).filter(Boolean)
   const next=sections[i+1]?.match(/^[\d.]+/)?.[0]
   const lookahead=next?.split('.').slice(0,-1).join('.')===ref.split('.').slice(0,-1).join('.')?atoms(parallel[i+1].trim().split(/\s/)[0])[0]:null
-  const right=align(p,d,tokens,atoms,lookahead)
+  const right=align(p,d,tokens,atoms,lookahead,ref)
   let n=0
   const tone=right.filter(t=>t.k==='v')
   const words=tokens.map(w=>{

@@ -1,5 +1,12 @@
 # Change log
 
+## H19 · 2026-12-20
+
+- Added 32 source-linked Rudram examples in website/public/varnakrama.html. Shared analysis handles both pasted text and the review panel.
+- Updated website/tools/rudram-index.cjs and regenerated website/public/rudram-index.js for prefix restoration and final vowel length. No changes to original readings.
+- Expanded website/tests/varnakrama.cjs for the 32 locations, sign placement and optional full witness checks.
+- Updated PROJECT_STATUS.md, CHANGELOG.md and SCHOLARLY_REVIEW.md. No change to Śākala or coverage beyond TS 4.5.
+
 ## H18 · 2026-12-20
 
 - website/tools/rudram-index.cjs and website/public/rudram-index.js handle
