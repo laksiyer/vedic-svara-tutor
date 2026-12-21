@@ -3,6 +3,7 @@ const fs=require('node:fs')
 const path=require('node:path')
 const vm=require('node:vm')
 const page=fs.readFileSync(path.join(__dirname,'../public/varnakrama.html'),'utf8')
+const padaSource=fs.readFileSync(path.join(__dirname,"../src/data/rudram-padapatha-baraha.txt"),"utf8")
 const app=page.split('<script>')[1].split('</script>')[0]
 const harness=String.raw`const signButtons=['॒','॑','᳚',''].map(sign=>({dataset:{sign}}))
 const els={},buttons=['names','accent','plain','sounds','limb','profile','length','all'].map(view=>({dataset:{view},setAttribute(){}})),location={protocol:'https:',hostname:'test'}
@@ -66,10 +67,44 @@ for(const b of buttons){
  if(b.dataset.view==='accent')check(proof.textContent.includes('20.7'),'tairovyanjana')
 }
 for(const s of ['शिवाय','शिवा॑य च','शि॒वाय','शिवा᳚य']){
- input.value=s;run();check(!box.hidden&&!copyText.includes('देवताकः'),'no profile leakage');check(!data.shiva&&data.vowelsOnly.at(-1).accent==='अनिर्णीतः','scope '+s)
+ input.value=s;run();check(!copyText.includes('देवताकः'),'no profile leakage');check(!data.shiva&&data.vowelsOnly.at(-1).accent==='अनिर्णीतः','scope '+s)
 }
 input.value='शिवा॑य ।';run();check(data.shiva,'single danda')
 check(Object.values(rules).every(r=>r[1]&&r[2]&&r[4]),'references')
-console.log('Passed 18 readings, 19 contexts, 8 views, guided and pasted accents, 30 topics, 6 quiz states, sign editing and the isolated Shivaaya example.')
+for(const example of ['example','prajapati','artha','agni']){
+ el(example).onclick()
+ for(const mode of ['names','accent','length','limb','profile','all']){
+  buttons.find(b=>b.dataset.view===mode).onclick()
+  const readings=el('recite').children.filter(x=>x.className==='vakya')
+  check(readings.length===(mode==='all'?5:1)&&readings.every(x=>x.children[1].textContent.trim()),example+' '+mode)
+  if(mode==='profile'){
+   const cards=el('recite').children.at(-1).children.flatMap(c=>c.children)
+   check(cards.length===data.sounds.filter(x=>!['space','pause'].includes(x.k)).length,'profile cards')
+   for(const c of cards)c.onclick()
+   if(example==='example')check(copyText.includes('इकार')&&copyText.includes('[जकार]')&&copyText.includes('आकार'),'opening spoken profile')
+  }
+ }
+}
+check(padaSource.includes(rudPada+' | 17 (50)'),'Baraha source')
+el('rudram').onclick()
+check(view==='all'&&data.rudram&&!data.shiva,'Rudram entry')
+const rows16=rudRows()
+check(rows16.length===12&&rows16.filter(x=>x.end).length===1,'12 groups')
+check(rows16.every(r=>r.c.limb===r.v&&(!r.end||r.end.limb===r.v)),'25 affiliations')
+check(rows16.map(r=>r.v.accent).join(' ')==='उदात्तः स्वरितः अनुदात्तः उदात्तः स्वरितः प्रचयः अनुदात्तः उदात्तः स्वरितः प्रचयः प्रचयः अनुदात्तः','continuous chain')
+check(el('recite').children.filter(x=>x.className==='vakya').length===5,'all five Rudram readings')
+check(rudLine('names',rows16).includes('रेफ- आकार')&&rudLine('names',rows16).endsWith('चकार- अकाराः'),'name exceptions')
+check(rudLine('limb',rows16).includes('पूर्वाङ्गभूत विसर्जनीय')&&!rudLine('length',rows16).includes('द्विमात्रिक विराम'),'visarga and no fabricated stop')
+for(const b of buttons){
+ b.onclick()
+ if(modeName[view])check(copyText.includes(rudLine(view,rows16))&&box.hidden,'individual '+view)
+}
+for(const raw of [rudText.replace('म॑ः','मः॑'),rudWords.join(' ')+' ।']){
+ input.value=raw;run();check(data.rudram&&input.value===raw,'matched paste')
+}
+for(const raw of ['नमः शिवा॑य च शिवतराय च',rudText+' नमः','नमः शिवाय']){
+ input.value=raw;run();check(!data.rudram&&!copyText.includes('तैरोव्यञ्जन'),'scope '+raw)
+}
+console.log('Passed TS 4.5.8.1 and 18 readings, 19 contexts, 8 views, guided and pasted accents, 30 topics, 6 quiz states, sign editing and the isolated Shivaaya example.')
 `
-vm.runInNewContext(harness+'\n'+app+'\n'+checks,{console})
+vm.runInNewContext(harness+'\n'+app+'\n'+checks,{console,padaSource})

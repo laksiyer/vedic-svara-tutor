@@ -1,3 +1,12 @@
+# Vedic Svara Tutor · H16 · 2026-12-20
+
+Use SvaraTutor-H16-Full.zip or overlay H16-Update on H15 (dd122b6).
+Open website/public/varnakrama.html, select रुद्रम् and compare the two च.
+Also try the TS opening under वर्णसार. Every reading has a copyable
+पाठवाक्यम्. See SVR-017 before treating these drafts as oral models.
+Run node tests/varnakrama.cjs and npm run build from website.
+The owner handles Git commits and publication.
+
 # Vedic Svara Tutor · H15 · 2026-12-20
 
 Use SvaraTutor-H15-Full.zip or overlay H15-Update on H14.

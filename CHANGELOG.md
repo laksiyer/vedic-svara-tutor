@@ -1,5 +1,14 @@
 # Change log
 
+## H16 · 2026-12-20
+
+- website/public/varnakrama.html adds a worked TS 4.5.8.1 excerpt, five
+  readings, source comparisons, twelve syllable cards and a naming note.
+  Generic profiles now have a spoken draft before the study cards.
+- website/tests/varnakrama.cjs checks the Baraha excerpt, both च readings,
+  all five modes, input isolation and the इषे त्वोर्जे त्वा profile.
+- PROJECT_STATUS.md, SCHOLARLY_REVIEW.md and this log record the handover.
+
 ## H15 · 2026-12-20
 
 - website/public/varnakrama.html adds सर्वम्, copyable पाठवाक्यम् and six

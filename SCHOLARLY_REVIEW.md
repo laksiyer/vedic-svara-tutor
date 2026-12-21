@@ -1,5 +1,24 @@
 # Scholarly review
 
+## SVR-017 · H16 · TS 4.5.8.1 · Study draft
+
+Compare the end of count 17 in website/src/data/rudram-padapatha-baraha.txt
+with VedaVMS TS 4.5 Padam with Vaakyam pp. 23–24 and Vedshala TS 4.5.8.1.
+The page stores a checked excerpt and an editorial accent analysis, scoped
+to this exact passage. Preserve SiqvAya# and both caq tokens. Distinguish
+the saṃhitā forms च and च॒ using the following नमः of 4.5.8.2.
+The mark in nama#H is displayed before visarga. The segmentation after
+iti belongs to the pada apparatus. Do not transfer isolated शिवा॑य.
+
+TP 1.16–19 and Vyāsa 17–18, 367–370 cover naming. They do not establish
+that the entire spoken list must be a dvandva. List stems and the final
+plural follow the sample as a display convention. Individual cards use
+separate nominatives. Check oral sandhi, list endings, the विराम labels
+(Vyāsa 445–457), and retention versus assimilation before श् (TP 9.2–6,
+Vyāsa 216) with a reciter. Short phonetic profiles omit unverified
+traditional associations. Generic pasted passages can retain unresolved
+accents, timings and links. No extension to Śākala.
+
 ## SVR-001 · Lesson 8 · प्रातिहतः · 2026-12-16
 
 **Card corrected. Derivation provisional.** The earlier gloss प्रति + हत
