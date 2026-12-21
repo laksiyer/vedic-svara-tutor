@@ -12,7 +12,7 @@ export const readings: [string, string, string][] = [
   ["tp-1-46","आदिरस्योदात्तसमः शेषो ऽनुदात्तसम इत्याचार्याः","The teachers place the onset at the level of udātta and the rest at anudātta."],
   ["tp-1-47","सर्वः प्रवण इत्येके","Some describe the whole as a glide. Compare the preceding accounts."],
   ["tp-10-10","उदात्तमुदात्तवति","When an udātta participates in vowel fusion, trace it into the result."],
-  ["tp-10-11","अनुनासिके ऽनुनासिकम्","A neighbouring rule on nasality in fusion. Keep nasality distinct from pitch."],
+  ["tp-10-11","अनुनासिके ऽनुनासिकम्","A neighboring rule on nasality in fusion. Keep nasality distinct from pitch."],
   ["tp-10-12","स्वरितानुदात्तसंनिपाते स्वरितम्","When svarita and anudātta coalesce, the result is svarita."],
   ["tp-10-13","न धामापासिपरीबुध्नियाज्यापूषामिनन्तार्षे","Check the listed exceptions before applying the general rules."],
   ["tp-10-14","एष्टरेतनेमन्नोद्मन्नोष्ठेवःपरो लुप्यते","An elision rule for specified following forms. Read with the preceding vowel rules."],

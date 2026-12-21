@@ -41,7 +41,7 @@ const devata: Syllable[] = [
 const stageInformation = [
   {
     label: 'Begin',
-    title: 'Start with the unanalysed word',
+    title: 'Start with the unanalyzed word',
     explanation:
       'First read the word normally. No colors or accent labels are shown.',
   },

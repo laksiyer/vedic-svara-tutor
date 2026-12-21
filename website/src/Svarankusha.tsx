@@ -98,7 +98,7 @@ export default function Svarankusha(){
      <a href={edition+'#:~:text='+encodeURIComponent(anchor(n))} target="_blank" rel="noreferrer">Vāsuki · Source ↗</a>
     </div>
     {n===6&&<p className="sa-note">पाठसमीक्षा · The first line seems incomplete. No words have been supplied.</p>}
-    {n>=21&&<p className="sa-note">* The long-kampa passage has no printed number here. We use २१ for navigation. The closing stanza counts 21 and is labelled २२.</p>}
+    {n>=21&&<p className="sa-note">* The long-kampa passage has no printed number here. We use २१ for navigation. The closing stanza counts 21 and is labeled २२.</p>}
     {(n===16||n===17||n===15)&&<p className="sa-note">For comparison only · The precise application of this passage awaits teacher review.</p>}
     {recall&&<button onClick={()=>show(!open)}>{open?'Hide guide':'Reveal guide'}</button>}
     {revealed&&<>

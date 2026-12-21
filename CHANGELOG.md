@@ -1,5 +1,27 @@
 # Change log
 
+## H19a · 2026-12-21
+
+Standardized American English in navigation, lessons, practice questions and Varṇakrama. Kept the plural noun “analyses” and existing internal identifiers. No change to Sanskrit, source readings or teaching rules.
+
+Files changed in H19a
+
+- CHANGELOG.md
+- PROJECT_STATUS.md
+- website/public/varnakrama.html
+- website/src/AccentIntroduction.tsx
+- website/src/App.tsx
+- website/src/NasalLesson.tsx
+- website/src/PracticeCenter.tsx
+- website/src/RecoveryLesson.tsx
+- website/src/RigCourse.tsx
+- website/src/RigMap.tsx
+- website/src/RigRuleCheck.tsx
+- website/src/RigTraining.tsx
+- website/src/Svarankusha.tsx
+- website/src/sutraReadings.ts
+- website/src/svarankushaData.ts
+
 ## H19 · 2026-12-20
 
 - Added 32 source-linked Rudram examples in website/public/varnakrama.html. Shared analysis handles both pasted text and the review panel.

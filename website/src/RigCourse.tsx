@@ -47,7 +47,7 @@ function FirstWord() {
         'Begin with ग, णा and नां. The marks are hidden for this exercise.',
         'The pada reading gives us the primary accent on णा. Its position must be learned with the word.',
         'For this intermediate step, treat ग and नां as anudātta. Only णा carries the primary accent.',
-        'ग stays low before णा. The next syllable नां takes svarita. Compare the result with the coloured first word above.',
+        'ग stays low before णा. The next syllable नां takes svarita. Compare the result with the colored first word above.',
       ],
       reminder: 'Both णा and त्वा are unmarked in the opening. Only णा is udātta here. The unmarked त्वा follows the svarita in pracaya.',
     }} />
@@ -69,7 +69,7 @@ function Opening() {
     <div className="rv-label">
       <span>First reading · RV {first.ref}</span>
       <button aria-pressed={learning} onClick={() => setLearning(!learning)}>
-        {learning ? 'Hide colours' : 'Reveal learning view'}
+        {learning ? 'Hide colors' : 'Reveal learning view'}
       </button>
     </div>
     <p lang="sa">{learning ? <>

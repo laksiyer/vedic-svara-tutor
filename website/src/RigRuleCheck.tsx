@@ -6,7 +6,7 @@ type Check=[string,string,string,string,number,number?]
 const checks:Check[]=[
  ['What carries the three accents?','A whole hymn','A syllable','The three accents are अक्षराश्रयाः.',1,1],
  ['What combines in a single syllable to form svarita?','Udātta and anudātta','Two udāttas','The verse also gives alternative measures for the first portion.',0,1],
- ['What can change how the remainder of a svarita is heard?','The following accent','The metre alone','Check for udātta or svarita immediately after it.',0],
+ ['What can change how the remainder of a svarita is heard?','The following accent','The meter alone','Check for udātta or svarita immediately after it.',0],
  ['Which class does the stanza distinguish from svarita preceded by udātta within a pada?','Pracaya','Jātya','Identify the environment within the pada before classifying it.',1,7],
  ['Does the passage allow more than one following low syllable?','Yes','No','The qualification applies even when several follow. Compare 3.11–12.',0,5],
  ['What happens to the vowels in ekībhāva?','They remain in hiatus','They coalesce','Check the input accents and the special cases in 3.7–8.',1,7],

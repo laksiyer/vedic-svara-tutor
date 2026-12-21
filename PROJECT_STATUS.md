@@ -1,3 +1,10 @@
+# Vedic Svara Tutor · H19a · 2026-12-21
+
+Use American English for student-facing text. Preserve original titles and quotations.
+Apply SvaraTutor-H19a-Update.zip over H19 (4a0e8c0) or use SvaraTutor-H19a-Full.zip alone.
+The standalone page opens directly. The main tutor uses the normal website build.
+H19 scholarly review and publication instructions still apply.
+
 # Vedic Svara Tutor · H19 · 2026-12-20
 
 Open website/public/varnakrama.html beside rudram-index.js. Expand रुद्रम् · 8 svaras and 24 forms reviewed. Choose an occurrence and open all five forms. See SVR-020 in SCHOLARLY_REVIEW.md for the 32 locations and sources.

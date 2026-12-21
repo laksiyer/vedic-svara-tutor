@@ -26,7 +26,7 @@ export function RigMap(){
   <div className="rv-actions rp-links">
    <a className="reading-option" href="#rp-index">प्रातिशाख्यसूत्रानुक्रमणिका</a>
    <a className="reading-option" href="#rp-svarankusha">स्वराङ्कुशशिक्षा</a>
-   <a className="reading-option" href="#rp-practice">अभ्यासः · Practice centre</a>
+   <a className="reading-option" href="#rp-practice">अभ्यासः · Practice center</a>
   </div>
   {['Part I · स्वरशिक्षा · Foundations','Part II · स्वरशिक्षा · Advanced'].map((part,i)=>
     <div key={part}>

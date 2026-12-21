@@ -160,7 +160,7 @@ function TaittiriyaCourse() {
               </div>
               <span className="course-progress">Lessons 1–15 available</span>
               <a className="reading-option" href="#sutras" lang="sa">प्रातिशाख्यसूत्रानुक्रमणिका</a>
-              <a className="reading-option" href="#practice-center">अभ्यासः · Practice centre</a>
+              <a className="reading-option" href="#practice-center">अभ्यासः · Practice center</a>
             </div>
 
             <h3 className="course-tier">Part I · स्वरशिक्षा · Foundations</h3><p className="course-tier-note">Lessons 1–6: interpret and derive ordinary Taittirīya accent patterns.</p><div className="course-map-grid">
@@ -681,7 +681,7 @@ function TaittiriyaCourse() {
             </p>
 
             <div className="acknowledgment-note">
-              <details><summary>गुरुभ्यो नमः · Acknowledgements</summary>
+              <details><summary>गुरुभ्यो नमः · Acknowledgments</summary>
               <p lang="sa">आचार्यात् पादमादत्ते पादं शिष्यः स्वमेधया ।<br />पादं सब्रह्मचारिभ्यः पादं कालक्रमेण च ॥</p>
               <p>With profound gratitude, I acknowledge my Vedic teachers, <strong>Shri AravindArya</strong> and <strong>Brahmashri Pranav Swaminathan GhanapAthigal</strong>, whose teaching and guidance have shaped my understanding of Vedic recitation and inspired this educational resource.</p>
               <p>
@@ -775,7 +775,7 @@ export default function App() {
     </nav>
     {school === 'tp' ? <>
       <nav aria-label="Taittirīya tools" style={{textAlign:'center',padding:'0.65rem 1rem'}}>
-        <a className="reading-option" href="./varnakrama.html">वर्णक्रमः · Analyse a Taittirīya passage →</a>
+        <a className="reading-option" href="./varnakrama.html">वर्णक्रमः · Analyze a Taittirīya passage →</a>
       </nav>
       <TaittiriyaCourse />
     </> :

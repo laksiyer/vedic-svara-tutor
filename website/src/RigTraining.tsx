@@ -73,7 +73,7 @@ export default function RigTraining({unit,history,save}:TrainingProps){
  return <section className="rv-course rf" id={centre?"rp-practice":"rp-drill-"+(lesson+1)}>
   {centre&&<>
   <p className="section-kicker">Śākala · 6 foundation lessons · 120 exercises</p>
-  <h2>स्वराभ्यासः · Practice centre</h2>
+  <h2>स्वराभ्यासः · Practice center</h2>
   <p>Choose a lesson or mix all six. Each card counts the answers you last got right on this device. Choosing a new set restarts the round.</p>
   <div className="rf-map">{units.map(([sa,en],i)=>{
    const count=bank[i].filter(r=>history[r.id]).length

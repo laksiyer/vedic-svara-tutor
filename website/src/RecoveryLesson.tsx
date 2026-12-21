@@ -37,7 +37,7 @@ export default function RecoveryLesson() {
     <div className="section-heading">
       <p className="section-number">06</p>
       <div><p className="section-kicker">Lesson 04 · Recover the hidden udātta</p>
-        <h2>Work backwards from the written marks.</h2>
+        <h2>Work backward from the written marks.</h2>
         <p>In Lesson 2, the udātta was given to you. Now use the written accent pattern to recover it yourself.</p></div>
     </div>
     <div className="quiz-card reading-example">
