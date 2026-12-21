@@ -1,5 +1,16 @@
 # Change log
 
+## H17 · 2026-12-20
+
+- website/public/varnakrama.html uses a common analysis for all five
+  readings. Added source selection, three illustrated introductory lessons
+  and a naming drill that follows the student's input.
+- website/public/rudram-index.js and website/tools/rudram-index.cjs
+  provide the offline TS 4.5 index and its generator.
+- website/tests/varnakrama.cjs checks data integrity, examples outside
+  the original exercise, conflicts, ambiguity and the interactive drill.
+- PROJECT_STATUS.md, SCHOLARLY_REVIEW.md and this log record the handover.
+
 ## H16 · 2026-12-20
 
 - website/public/varnakrama.html adds a worked TS 4.5.8.1 excerpt, five

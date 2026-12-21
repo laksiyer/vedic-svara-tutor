@@ -1,3 +1,15 @@
+# Vedic Svara Tutor · H17 · 2026-12-20
+
+Open website/public/varnakrama.html with rudram-index.js alongside it.
+Use SvaraTutor-H17-Full.zip or overlay H17-Update on H16 (39b58f1).
+Try नमो भवाय च रुद्राय च in सर्वम्. Try रुद्राय च alone and select a source.
+Open वर्णक्रमशिक्षा for lessons 01–03 and अभ्यासः to practise on the input.
+
+The offline index covers TS 4.5 only. Keep the index with the HTML. No
+download or regeneration is needed to use it. See SVR-018 for limits.
+Run node tests/varnakrama.cjs and npm run build from website.
+The owner handles commits, pushing and publication.
+
 # Vedic Svara Tutor · H16 · 2026-12-20
 
 Use SvaraTutor-H16-Full.zip or overlay H16-Update on H15 (dd122b6).

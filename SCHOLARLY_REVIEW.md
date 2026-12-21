@@ -1,5 +1,36 @@
 # Scholarly review
 
+## SVR-018 · H17 · TS 4.5 · Machine alignment for review
+
+The 27 TS 4.5 sections use the local Baraha pada records with rudram.txt
+as their display cross-check. The separate continuous witness is the
+accented Devanāgarī at https://vedshala.org/taittiriya-samhita/4/5/8/1
+and the corresponding numbered pages for the other 26 sections.
+Store match keys and accent offsets. Do not substitute a different edition
+without recording the differences. A mark after visarga is displayed
+before it. Signs on ꣳ and र् need their own review.
+
+The generator compares the Baraha and Devanāgarī mark sequences before
+aligning sound strings by minimum edits. A nearby matching sound is only
+support for a proposed correspondence. Check iti expansions, vowel fusion,
+repeated syllables, inserted sounds and junctions manually. Of 2,898 vowel
+positions, 2,547 have proposed links and 351 remain unlinked. Coverage
+measures the algorithm, not the correctness of those links.
+
+The accent engine uses written evidence and local context. Test dependent
+versus independent svarita, exceptional duration and phrase endings with
+a reciter. TP 14.29–33, 20.7–12, 21.1–11 and Vyāsa 308–315, 371–380
+are the main comparisons. The isolated Darśikā transcription is reference
+material. The generated profile is deliberately shorter. No cross-Veda
+mapping or whole-TS alignment is claimed.
+
+For a future index refresh supply a local UTF-8 JSON object keyed by
+section (e.g. 4.5.8.1) with the accented continuous readings as values.
+From website run node tools/rudram-index.cjs witness.json and then
+node tests/varnakrama.cjs witness.json. The optional witness check tests
+accent restoration for all sections. Keep external witness files out of
+the public tree. The packaged index is sufficient for ordinary tests.
+
 ## SVR-017 · H16 · TS 4.5.8.1 · Study draft
 
 Compare the end of count 17 in website/src/data/rudram-padapatha-baraha.txt
