@@ -1,3 +1,11 @@
+# Vedic Svara Tutor · H20 · 2026-12-21
+
+Apply SvaraTutor-H20-Update.zip to H19a (c274c60) or use SvaraTutor-H20-Full.zip alone. Open website/public/varnakrama.html alongside rudram-index.js. No build is needed for the standalone tool. The owner manages publication.
+
+Start with विरामः · Nine divisions for review. Open a passage, classify an internal divider, and compare the two readings with the check box. Read the कालः panel and select individual sounds. Choices are local to this reading. Keep the discussion within TS 4.5 until the oral review in SVR-021.
+
+From website run node tests/varnakrama.cjs and npm run build. The optional JSON argument to the tests maps each of 27 TS section references to its complete continuous text. Preserve lines without accent marks. Verify the accented stream stripped of marks against the independent plain display before regenerating with node tools/rudram-index.cjs <path-to-json>. Section boundaries are editorial and can cut across words.
+
 # Vedic Svara Tutor · H19a · 2026-12-21
 
 Use American English for student-facing text. Preserve original titles and quotations.

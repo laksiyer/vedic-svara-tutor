@@ -40,7 +40,7 @@ for(let i=0;i<3;i++){
 input.setRangeText=(sign,i,j)=>{input.value=input.value.slice(0,i)+sign+input.value.slice(j);input.selectionEnd=i+sign.length}
 input.value='इ';input.selectionEnd=1
 for(const s of signButtons){s.onclick();check(input.value==='इ'+s.dataset.sign,'accent input')}
-check(Object.keys(rules).length===33,'source catalog')
+check(Object.keys(rules).length===41,'source catalog')
 el('shiva').onclick()
 check(view==='all'&&box.hidden,'all readings by default')
 const spoken=el('recite').children.filter(x=>x.className==='vakya')
@@ -88,7 +88,7 @@ check(trainer.children.at(-1).textContent.includes('सम्यक्'),'lesson
 trainer.children.at(-1).children[0].onclick()
 check(trainer.children[0].textContent.startsWith('2 /'),'next practice sound')
 const allLinks=rudramIndex.flatMap(s=>s.words.flatMap(w=>Array.isArray(w)?w[2]:[]))
-check(allLinks.length===2898&&allLinks.every(x=>x[1]!=null&&bridges[x[3]]),'all vowel records accounted for')
+check(allLinks.length===2903&&allLinks.every(x=>x[1]!=null&&bridges[x[3]]),'all vowel records accounted for')
 check(allLinks.filter(x=>x[3]==='visO').length===205,'visarga correspondence')
 check(allLinks.every(x=>!['equal','gunI','gunU','vrE','vrO'].includes(x[3])||x[4]>x[1]&&x[2]===null),'both contributors and no inherited accent')
 check(el('shelf').children.flatMap(row=>row.children.filter(x=>x.tag==='a')).length===44,'all source links')
@@ -119,6 +119,39 @@ if(witness)for(const block of rudramIndex){
  check(result.reading===raw.replace(/ः([॒॑᳚])/g,'$1ः'),'accent offsets '+block.ref)
 }
 check(!analyse('अप्रमाणितम्').match.hit,'unknown')
-console.log('H19 passed · 27 sections, five readings, pitch, held-out examples, isolation, source links, lessons and sound changes.')
+const expandedReading=s=>analyse(s,'','',true)
+check(expandedReading('अस्ति').sounds.map(literal).join('')==='अस्त्त्इ','insert after spirant')
+check(expandedReading('अक्ष').sounds.map(literal).join('')==='अख्ष्अ','substitute without extra stop')
+check(expandedReading('कल्प').sounds.map(literal).join('')==='क्अल्प्प्अ','after l')
+check(expandedReading('तत्त्व').sounds.filter(t=>t.added).length===0,'no repeated doubling')
+check(analyse('अर्थ').sounds.find(t=>t.added)?.duration==='अणु','medial time')
+check(analyse('फल् ।').sounds.find(t=>t.s==='ल').duration==='¾','final l')
+check(analyse('नमः शिवाय च शिवतराय च').sounds.find(t=>t.s==='ः').rest==='breath','retained visarga')
+check(!analyse('शिवाय च').final&& !analyse('अ आ ॥').final,'no automatic pada pause')
+check(analyse('अ आ','','',false,'vakya').final==='vakya','explicit ending')
+check(analyse('रुद्र रीरिषः ॥').final==='verse','unmarked beginning preserved')
+check(pauseSamples.length===9,'review list')
+for(const [ref,s] of pauseSamples){
+ const d=analyse(s)
+ check(d.match.hit?.refs[0]===ref&&d.sounds.some(t=>t.divider&&t.rest==='check'),'unclassified internal boundary '+ref)
+}
+el('review-breaks').children[0].onclick()
+const picker=el('breaks').children[0].children[2].children.at(-1)
+picker.value='verse';picker.onchange()
+check(data.sounds.find(t=>t.divider).rest==='verse','choice applied')
+el('expanded').checked=true;el('expanded').onchange()
+check(data.sounds.find(t=>t.divider).rest==='verse'&&data.expanded,'choice persists across readings')
+el('expanded').checked=false
+if(witness){
+ const sums={verse:0,anu:0,check:0}
+ for(const b of rudramIndex){
+  const d=expandedReading(witness[b.ref])
+  check(d.sounds.filter(isUnit).every(t=>t.duration&&t.duration!=='समीक्षा'&&rules[t.timeRule]),'duration references '+b.ref)
+  for(const t of d.sounds)if(t.rest in sums)sums[t.rest]++
+  check(d.notes.every(n=>!n.rule?n.review:rules[n.rule]),'evidence '+b.ref)
+ }
+ check(sums.verse===56&&sums.anu===11&&sums.check===9,'all 76 dividers')
+}
+console.log('H20 passed · 27 sections, five readings, pitch, held-out examples, isolation, source links, lessons and sound changes.')
 `
 vm.runInNewContext(harness+'\n'+app+'\n'+checks,{console,padaSource,witness:process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2],'utf8')):null})

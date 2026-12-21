@@ -1,5 +1,12 @@
 # Change log
 
+## H20 · 2026-12-21
+
+- website/public/varnakrama.html adds proposed duration, cluster comparisons, pause selection, nine review excerpts and rule cards.
+- website/public/rudram-index.js restores the first five vowel records and divider in TS 4.5.10.3. The three H19 review locations in that section move forward by five vowels.
+- website/tests/varnakrama.cjs checks the 2,903 links, the recovered line, substitutions, insertions, pauses, both readings and the nine review passages.
+- PROJECT_STATUS.md, CHANGELOG.md and SCHOLARLY_REVIEW.md document the update, source correction and limits.
+
 ## H19a · 2026-12-21
 
 Standardized American English in navigation, lessons, practice questions and Varṇakrama. Kept the plural noun “analyses” and existing internal identifiers. No change to Sanskrit, source readings or teaching rules.

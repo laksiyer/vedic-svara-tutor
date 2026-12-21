@@ -1,5 +1,43 @@
 # Scholarly review
 
+## SVR-021 · H20 · TS 4.5 · Timing and alternatives
+
+**Correction to SVR-019 and SVR-020.** The earlier extraction dropped the completely unmarked first line रुद्र रीरिषः ॥ in [TS 4.5.10.3](https://vedshala.org/taittiriya-samhita/4/5/10/3). It is present in both the continuous and pada sources. Comparing the full accented and plain streams in each of the 27 sections identified this one omission. The unchanged alignment generator now yields 2,903 vowels. The first five in this section continue the preceding accent flow. Historical vowel locations 71, 75 and 81 here become 76, 80 and 86. The source files and H19 records remain intact.
+
+### Evidence and editorial choices
+
+[TP · Taittirīya Prātiśākhya](https://sanskritweb.net/yajurveda/tp-comb.pdf) and [VS · Vyāsaśikṣā](https://vedicreserve.miu.edu/shiksha/vyasa_shiksha.html) are independent evidence. Interpretations below are provisional. A source reference establishes a rule, while the alignment, identification of a boundary or choice among teachers requires separate review.
+
+| Decision | Evidence | Application |
+| --- | --- | --- |
+| Basic duration | TP 1.31–37, VS 443–448, 473–474 | Short 1, long 2, ordinary consonant ½. Check ३ before treating it as pluta. Final ल् ¾. The interior consonant in a group is provisionally aṇu under 445. No numeric conversion or total. |
+| Nasal before stop or glide | TP 5.27–30, VS 164–167 | Check the pada ending. A stop takes its corresponding nasal. Compare the nasalized glide with the alternative for य् and व्. Tests for ज्ञ and घ्न precede the general rule. |
+| Nasal duration | TP 1.34, 9.20–21, 15.1–3, 16.13, VS 234–239, 341–342, 453, 459–460 | Distinguish the nasal before a vowel in बाणवाꣳ उत, before र् or a spirant, and before a cluster. Keep the oral interpretation of the nasal sign open. |
+| Final न् | TP 14.21, 14.28, VS 364–366, 463 | In अस्मान् before व् check the long vowel and final न्. Retain one न् with one mātrā. |
+| Doubling and prior insertion | TP 14.1–8, VS 337–348 | Distinguish a repeated stop from its unaspirated predecessor. Compare the broader reading after ल्, व् and र्. |
+| Spirant junctions | TP 14.9–13, VS 351–352, 357 | Compare a first stop inserted after a voiceless spirant with a first stop replaced by an aspirate. Do not count a replacement as an extra sound. |
+| Exclusions | TP 14.14–28, VS 359–366 | Check the place, series, neighboring glide, final status and competing traditions. The broader option is a comparison of selected rules, not a single certified oral lineage. |
+| Fine pauses | VS 445–450, TP 9.1–6, VS 216–218 | Aṇu is a fine separation. Give retained visarga its own time before considering a half pause. Check any proposed change of visarga first. Complex junctions in 449–452 remain for oral review. |
+| Endings | TP 22.13, VS 456–457, 468, 471 | External hiatus 1, internal hiatus ½, vākya 1½, isolated pada 2, half verse or verse 3, anuvāka 5. At the end of an anuvāka use the larger boundary once. No automatic pada pause on a space. |
+
+### Review results
+
+Both settings were tested on each complete section. All 80 written nasal signs receive proposed measures. Of these 54 use the stop rule, seven involve glides, 16 precede र् or a spirant, two retain a general short reading, and one precedes a vowel. Recheck the seven glides, शंभवे, जंभयन्, बाणवाꣳ उत and the next-section onset after पिनाकं. Compare the full passage across sections before accepting a pause.
+
+Among 76 dividers, 11 conclude anuvākas. 56 are proposed verse or half-verse boundaries from the matched stanza structure. The nine below have multiple internal divisions. Compare the meter notes for [1](https://kamakoti.org/kamakoti/stotra/Sri%20Rudram%20Anuvakam1.html), [10](https://kamakoti.org/kamakoti/stotra/Sri%20Rudram%20Anuvakam10.html) and [11](https://kamakoti.org/kamakoti/stotra/Sri%20Rudram%20Anuvakam11.html). Check the understood refrain in 11 and the six-part meter in 1. An inferred half verse needs confirmation even if there is only one divider.
+
+- 4.5.1.3 · यो॑ऽव॒सर्प॑ति॒ नील॑ग्रीवो॒ विलो॑हितः । उ॒तैनं॑ गो॒पा अ॑दृश॒न्नदृ॑शन्नुदहा॒र्यः॑
+- 4.5.1.3 · उ॒तैनं॑ गो॒पा अ॑दृश॒न्नदृ॑शन्नुदहा॒र्यः॑ । उ॒तैनं॒ विश्वा॑ भू॒तानि॒
+- 4.5.11.1 · दिवꣳ॑ रु॒द्रा उप॑श्रिताः । ये वृ॒क्षेषु॑ स॒स्पिञ्ज॑रा॒
+- 4.5.11.1 · स॒स्पिञ्ज॑रा॒ नील॑ग्रीवा॒ विलो॑हिताः । ये भू॒ताना॒मधि॑पतयो विशि॒खासः॑
+- 4.5.11.1 · भू॒ताना॒मधि॑पतयो विशि॒खासः॑ कप॒र्दिनः॑ । ये अन्ने॑षु वि॒विध्य॑न्ति॒
+- 4.5.11.1 · पात्रे॑षु॒ पिब॑तो॒ जनान्॑ । ये प॒थां प॑थि॒रक्ष॑य
+- 4.5.11.1 · प॑थि॒रक्ष॑य ऐलबृ॒दा य॒व्युधः॑ । ये ती॒र्थानि॑
+- 4.5.11.2 · प्र॒चर॑न्ति सृ॒काव॑न्तो निष॒ङ्गिणः॑ । य ए॒ताव॑न्तश्च॒ भूयाꣳ॑सश्च॒
+- 4.5.11.2 · दिशो॑ रु॒द्रा वि॑तस्थि॒रे । तेषाꣳ॑ सहस्रयोज॒नेऽव॒ धन्वा॑नि
+
+The default has 365 review events. The broader comparison has 168, consisting of 72 visarga choices, 38 spirant choices, 28 stop groups, eight svarabhakti, six yama, five marks on consonants and 11 nasal decisions. These counts exclude separate boundary checks and provisional aṇu timing. A smaller count reflects selected alternatives. It is not a score for accuracy. The source remains visible. No output has been certified for recitation.
+
 ## SVR-020 · H19 · TS 4.5 review of the 32 H18 flags
 
 Status is proposed for teaching. No oral approval is implied. The 27 continuous sections give 2,898 aligned vowels. H19 assigns all eight previously undecided positions and accounts for the 24 alignment flags. The separate checks on consonants, duration, pauses and other recitation details remain in force.
