@@ -110,20 +110,132 @@ li{margin:8px 0}
 #shelf .bar{justify-content:flex-start;gap:12px;margin:6px 0}
 #shelf a{display:inline-block;padding:8px;background:#f6ecdd;border-radius:8px}
 select{max-width:100%;font:inherit;color:inherit;background:#fffdf6;border:1px solid #b9ac90;border-radius:.5rem;padding:.4rem} #expanded{width:auto;accent-color:#974825} #breaks label{display:inline-block;margin:.4rem 0}
+.definition{font-size:1.13rem;max-width:72ch}
+.firstSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 16px}
+.firstSteps article{display:flex;flex-direction:column;padding:clamp(16px,2.5vw,24px);border:1px solid #dfd2be;border-radius:18px;background:#fffcf6}
+.firstSteps h2{font-size:2.25rem;line-height:1.65;margin-top:6px}
+.firstSteps button{margin-top:auto;align-self:start}
+.splitWord,.doubleWord{display:grid;align-items:center;background:#e6efea;color:#174949;padding:12px 6px;border-radius:12px;margin:0 0 14px;min-height:104px}
+.splitWord{grid-template-columns:repeat(3,1fr);text-align:center;font-size:1.25rem}
+.splitWord b{display:block;font-size:1.65rem}
+.splitWord div+div{border-left:1px solid #b8cec3}
+.doubleWord div{display:flex;align-items:center;justify-content:space-evenly;gap:6px;flex-wrap:wrap}
+.doubleWord span{min-width:60px;font-size:.87rem}
+.doubleWord b{font-size:clamp(1.02rem,3vw,1.28rem);min-width:55%;line-height:1.9}
+.sayIt{font-size:1.21rem;line-height:1.85;color:#78341c}
+.firstCheck{background:#f7ecda}
+.firstCheck h2{margin:6px 0 12px;font-size:1.35rem}
+.firstCheck button{min-width:64px}
+.firstCheck details{background:transparent;border:0;border-top:1px solid #d7c6a8;border-radius:0;padding:12px 0 0;margin:10px 0 0}
+.progression b{display:inline-block;min-width:80px;color:#83391e}
+@media(max-width:720px){.firstSteps{grid-template-columns:1fr}}
+.mouth{margin-top:20px}
+.mouth h2{margin:12px 0}
+.mouth h3{margin-bottom:0}
+.mouthKeys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mouthKeys div{background:#f6ead9;border-radius:12px;padding:12px;font-size:.94rem}
+.mouthKeys b{display:block;color:#843c22;font-size:1.35rem}
+.mouthKeys strong{display:block}
+.mouth details{margin:12px 0 0;padding:12px}
+#stopChart table{width:100%;table-layout:fixed;border-spacing:4px}
+#stopChart th{font-size:.85rem;line-height:1.3;overflow-wrap:anywhere}
+#stopChart th:first-child{width:21%;text-align:left}
+#stopChart td{padding:0}
+#stopChart button{width:100%;border-radius:9px;font-size:1.35rem;line-height:1.9;padding:0;color:#173e46;background:#edf3ed;border:1px solid #c2d7ca}
+#stopChart button[aria-pressed=true]{background:#174949;color:white;border-color:#174949}
+#stopChart button:hover{outline:2px solid #af6330}
+#soundTip{background:#edf3ed;border-left:4px solid #174949;margin:10px 0 16px;padding:12px 16px}
+#soundTip h3{margin:0;color:#174949}
+#soundTip p{margin-bottom:0}
+@media(max-width:560px){.mouthKeys{grid-template-columns:1fr}.mouthKeys strong,.mouthKeys b{display:inline;margin-right:6px}.mouth{padding:10px}#stopChart table{border-spacing:2px}#stopChart th{font-size:.72rem}#stopChart button{font-size:1.14rem;min-height:42px}}
 </style>
 </head>
 <body><main>
 <header><a href="./#taittiriya">← Vedic Svara Tutor</a><span>कृष्णयजुर्वेदः · Taittirīya</span></header>
-<h1 lang="sa">वर्णक्रमः</h1>
-<p>Paste a continuous Rudram passage, with or without accents. Choose सर्वम् for all five readings. Open the three lessons to practice with your own text.</p>
-<details><summary>तैत्तिरीयसंहिता · पदपाठः · 7 kāṇḍas</summary>
-<p>Open a VedaVMS PDF with the continuous and separate readings. All 44 praśnas are linked. Offline matching covers Rudram (4.5).</p><div id="shelf"></div></details>
-<details id="timing-review"><summary>विरामः · Nine divisions for review</summary>
-<p>These stanzas have several internal divisions. Open a passage, then use “Classify internal divider(s)” to try a reading. Your choices stay in this reading only. Compare the meter and the understood refrain in Anuvāka 11.</p>
-<div id="review-breaks"></div></details>
-<details id="review"><summary>रुद्रम् · 8 svaras and 24 forms reviewed</summary>
-<p>Open an example to compare the two readings. The number after TS identifies the vowel within the full section. The study button opens a short excerpt with its own numbering. These are proposed explanations for study.</p>
-<div id="audit"></div></details>
+<div class="bar"><h1 lang="sa">वर्णक्रमः</h1><a href="#input">Go to the analyzer ↓</a></div>
+<p class="definition"><strong>Varṇakrama</strong> is a way to study Vedic recitation by naming each sound in the order you pronounce it. A <i>varṇa</i> is one sound. <i>Krama</i> is the order.</p>
+<p>Say a word slowly. Can you hear how long each vowel lasts and whether a consonant occurs twice? Naming the sounds gives you and your teacher a way to pinpoint a mistake. Then say the whole word again, keeping the correction.</p>
+<section class="mouth" id="articulation">
+<div class="bar"><small>उच्चारणम् · Before you begin</small><a href="#firstTitle">Skip to the examples ↓</a></div>
+<h2>What changes when you say क, ख, ग, घ?</h2>
+<p>Say them slowly with the same short अ each time. Feel the back of your tongue rise to the same spot. Now notice the difference in breath and voice.</p>
+<div class="mouthKeys">
+<div><b lang="sa">स्थानम्</b><strong>Where?</strong> The place the tongue or lip touches. For त्, it is the base of the upper teeth.</div>
+<div><b lang="sa">करणम्</b><strong>With what?</strong> The part that moves. For त्, it is the tip of the tongue.</div>
+<div><b lang="sa">प्रयत्नः</b><strong>How?</strong> The effort used to shape the sound. For त्, the tongue closes the passage, then releases it.</div>
+</div>
+<h3>स्पर्शाः · The five rows of stops</h3>
+<p>Read across to keep the place fixed. Read down to change the place. Select any sound to see how to form it.</p>
+<div id="stopChart"></div>
+<div id="soundTip" aria-live="polite"></div>
+<details open><summary>प्रयत्नः · Two things to notice</summary>
+<p><b>आभ्यन्तरप्रयत्नः · Contact inside the mouth</b></p>
+<p>Say त, य, श, आ slowly. Feel the tongue make firm contact for त् (<b>स्पृष्ट</b>), approach the palate lightly for य्, and leave a narrow channel for air in श्. In आ the passage is open (<b>विवृत</b>).</p>
+<p><b>बाह्यप्रयत्नः · Voice and breath</b></p>
+<p>Hold your palm in front of your mouth. Alternate <b>क and ख</b>. The stronger puff in ख is <b>महाप्राण</b>. The smaller puff in क is <b>अल्पप्राण</b>.</p>
+<p>Rest two fingers lightly on your throat. Alternate <b>क and ग</b>. Listen for the vibration of ग् (<b>घोष</b>) at the start. क् is <b>अघोष</b>. The vowel अ that follows is voiced in both.</p>
+</details>
+<details><summary>What about श्, व् and य् in शिवा॑य?</summary>
+<p><b>श् · ऊष्मा</b> The middle of the tongue approaches the palate. Leave room for air to hiss. Compare the closure in च्.</p>
+<p><b>व् · अन्तस्था</b> Bring the lower lip toward the upper teeth. Compare प्, where both lips close.</p>
+<p><b>य् · अन्तस्था</b> Raise the middle of the tongue toward the palate and glide into the vowel.</p>
+<p><b>इ, आ, अ · स्वराः</b> These are the three vowels you will name in the first example.</p>
+</details>
+<details><summary>प्रमाणम् · Read the rules behind the chart</summary>
+<p>The two questions about mouth contact and outgoing sound are teaching aids. The Taittirīya texts describe the details separately.</p>
+<p><a href="https://sanskritweb.net/yajurveda/tp-comb.pdf#page=11" target="_blank" rel="noreferrer">तैत्तिरीयप्रातिशाख्यम् 2.33–45</a> describes place, organ, stops, glides and spirants. See 2.8–11 on voice and breath, and 2.30 on nasals.</p>
+<p><a href="https://vedicreserve.miu.edu/shiksha/vyasa_shiksha.html" target="_blank" rel="noreferrer">व्यासशिक्षा 392–414</a> discusses the production of sound. Verses 409–410 distinguish the contact of the stops and the stronger contact of the second and fourth in each row. Verse 413 identifies the nasal fifth.</p>
+</details>
+</section>
+<div class="firstSteps">
+<article aria-labelledby="firstTitle">
+<small>01 · Name each sound</small>
+<h2 id="firstTitle" lang="sa">शिवा॑य</h2>
+<p>Say the three syllables. Read down each column to find the consonant and its vowel.</p>
+<div class="splitWord" lang="sa">
+<div><b>शि</b><span>श् + इ</span></div>
+<div><b>वा॑</b><span>व् + <strong>आ</strong></span></div>
+<div><b>य</b><span>य् + अ</span></div>
+</div>
+<p>In शि, you say श् first, even though ि appears on the left. In वा॑, the long आ takes two mātrās. The vowels इ and अ take one each.</p>
+<small>Say the names aloud</small>
+<p class="sayIt" lang="sa">शकार- इकार, वकार- आकार, यकार- अकाराः</p>
+<p>Start with the names alone. The next reading adds the accents.</p>
+<button id="learnShiva">See all five readings →</button>
+</article>
+<article aria-labelledby="secondTitle">
+<small>02 · Listen for doubling</small>
+<h2 id="secondTitle" lang="sa">ऊर्जे</h2>
+<p>Read the written sounds first. Now follow the change after र्, called रेफः.</p>
+<div class="doubleWord">
+<div><span>Written</span><b lang="sa">ऊ · र् · ज् · ए</b></div>
+<div><span>Recited</span><b lang="sa">ऊ · र् · <mark>ज्</mark> · ज् · ए</b></div>
+</div>
+<p>Here र् follows the vowel ऊ. The next consonant ज् doubles. Keep र् single and name ज् twice. This is <strong>द्वित्वम्</strong>.</p>
+<small>Name the five sounds separately</small>
+<p class="sayIt" lang="sa">ऊकारः · रेफः · जकारः · जकारः · एकारः</p>
+<p>Try holding the doubled ज् without adding a vowel between the two sounds.</p>
+<button id="learnUrje">Inspect the extra ज् →</button>
+</article>
+</div>
+<section class="firstCheck">
+<small>अभ्यासः · Your turn</small>
+<h2>In <span lang="sa">अर्क</span>, which sound doubles?</h2>
+<div><button id="tryR" lang="sa">र्</button> <button id="tryK" lang="sa">क्</button> <button id="tryNeither">Neither</button></div>
+<p id="firstAnswer" role="status">Start with अ + र् + क् + अ. Apply the rule from ऊर्जे.</p>
+<details><summary>प्रमाणम् · Why name the extra sound?</summary>
+<p>Vyāsaśikṣā 367–370 tells the learner to include doubling and insertion when naming the sounds. Compare 337–339 for doubling and 359–360 for the exception concerning र्.</p>
+<a href="https://vedicreserve.miu.edu/shiksha/vyasa_shiksha.html" target="_blank" rel="noreferrer">व्यासशिक्षा ↗</a> · <a href="https://sanskritweb.net/yajurveda/tp-comb.pdf#page=42" target="_blank" rel="noreferrer">तैत्तिरीयप्रातिशाख्यम् 14.4, 14.15 ↗</a>
+</details>
+</section>
+<h2>One passage, five ways to study it</h2>
+<ol class="progression">
+<li><b>शुद्ध</b> Name the sounds.</li>
+<li><b>स्वर</b> Add the accents.</li>
+<li><b>मात्रा</b> Give each sound its duration.</li>
+<li><b>अङ्ग</b> Identify which vowel each consonant belongs to.</li>
+<li><b>वर्णसार</b> Describe how each sound is produced.</li>
+</ol>
 <details id="course">
 <summary>वर्णक्रमशिक्षा · Lessons 01–03</summary>
 <p>Follow one syllable from the written text to the names you say aloud. Try each question before opening its answer.</p>
@@ -150,7 +262,9 @@ select{max-width:100%;font:inherit;color:inherit;background:#fffdf6;border:1px s
 <p>Now try your own text. Choose a sound below the input and see whether you can name it.</p>
 </details>
 <section id="input">
-<div class="bar"><label for="verse"><strong>संहितापाठः · Devanāgarī</strong></label><small>H20 · Study draft</small></div>
+<h2>Try a Rudram passage</h2>
+<p>Paste a continuous passage with or without accents, or start with नमः शिवाय च शिवतराय च. Choose शुद्धवर्णक्रमः to focus on the names first.</p>
+<div class="bar"><label for="verse"><strong>संहितापाठः · Devanāgarī</strong></label><small>H20a · Study draft</small></div>
 <textarea id="verse" rows="2" spellcheck="false" placeholder="इ॒षे त्वो॒र्जे त्वा॑ ।"></textarea>
 <div id="marks" class="bar" aria-label="Accent signs">
  <span>स्वरचिह्नानि</span>
@@ -184,6 +298,15 @@ select{max-width:100%;font:inherit;color:inherit;background:#fffdf6;border:1px s
 <details id="decisions"><summary id="count"></summary><ol id="notes"></ol></details>
 </section>
 <details><summary>अभ्यासः · Three steps to reading the accents</summary><div id="lesson"></div></details>
+<h2>Sources and review</h2>
+<details><summary>तैत्तिरीयसंहिता · पदपाठः · 7 kāṇḍas</summary>
+<p>Open a VedaVMS PDF with the continuous and separate readings. All 44 praśnas are linked. Offline matching covers Rudram (4.5).</p><div id="shelf"></div></details>
+<details id="timing-review"><summary>विरामः · Nine divisions for review</summary>
+<p>These stanzas have several internal divisions. Open a passage, then use “Classify internal divider(s)” to try a reading. Your choices stay in this reading only. Compare the meter and the understood refrain in Anuvāka 11.</p>
+<div id="review-breaks"></div></details>
+<details id="review"><summary>रुद्रम् · 8 svaras and 24 forms reviewed</summary>
+<p>Open an example to compare the two readings. The number after TS identifies the vowel within the full section. The study button opens a short excerpt with its own numbering. These are proposed explanations for study.</p>
+<div id="audit"></div></details>
 <details><summary>प्रमाणसङ्ग्रहः · Compare the two texts</summary>
 <p>Choose a topic. Sanskrit excerpts are followed by teaching summaries. The Prātiśākhya links open Whitney’s edition near the rule. Vyāsa numbers follow the digital text. The accent marks are modern reading aids.</p>
 <div id="catalog"></div><div id="entry"></div></details>
@@ -820,6 +943,10 @@ function focusSound(button,t,events=t.events){
  active=button
  if(button)button.classList.add('chosen')
  proof.hidden=false;proof.replaceChildren()
+ if(t.k==='c'&&row(t.s)){
+  const g=row(t.s),[title,place,effort,ref]=stopGuide(rows.indexOf(g),g.indexOf(t.s))
+  proof.append(make('h3',title),make('p',place),make('p',effort),make('small',ref),make('p',''),btn('Return to the pronunciation chart ↑',()=>el('articulation').scrollIntoView({block:'start'})))
+ }
  if(t.link){const card=bridgeCard(t);card.open=true;proof.append(card)}
  if(['length','profile','all','limb'].includes(view)&&t.k!=='unknown'){
   proof.append(make('h3',literal(t)+' · '+soundName({...t,mark:''})))
@@ -1107,6 +1234,67 @@ el('copy').onclick=async()=>{
 for(const [key,row] of Object.entries(rules)){
  el('catalog').append(btn(row[0],()=>{el('entry').replaceChildren();compare(el('entry'),key);el('entry').scrollIntoView({block:'nearest'})}))
 }
+const stopPlaces=[
+ ['Back','हनुमूलम्','जिह्वामूलम्','Raise the back of the tongue to the back of the mouth, near the root of the jaw.'],
+ ['Palate','तालु','जिह्वामध्यम्','Bring the middle of the tongue up to the hard palate.'],
+ ['Roof','मूर्धा','जिह्वाग्रम्','Curl the tongue tip back toward the roof of the mouth. Compare ट् with त्.'],
+ ['Teeth','दन्तमूलम्','जिह्वाग्रम्','Touch the base of the upper teeth with the tongue tip. Keep it forward.'],
+ ['Lips','उत्तरोष्ठः','अधरोष्ठः','Close the lower lip against the upper lip.']
+]
+const stopEfforts=[
+ ['No voice','अघोष · अल्पप्राण','Release the closure with little breath and no initial voicing.'],
+ ['Add air','अघोष · महाप्राण','Release with a stronger puff of breath and no initial voicing.'],
+ ['Voice','घोष · अल्पप्राण','Start the vibration with the consonant and release gently.'],
+ ['Voice + air','घोष · महाप्राण','Keep the voice and add a breathy release.'],
+ ['Nasal','घोष · नासिक्य','Maintain the closure in the mouth while the voice resonates through the nose.']
+]
+function stopGuide(i,j){
+ const place=stopPlaces[i],effort=stopEfforts[j]
+ return [rows[i][j]+'् · '+effort[1],place[1]+' · '+place[2]+' · '+place[3],effort[2],'TP 2.'+(35+i)+' · Vyāsa 401–413']
+}
+function buildStops(){
+ const table=make('table'),head=make('tr'),keys=[]
+ table.setAttribute('aria-label','Stops by place, voice, breath and nasal sound')
+ for(const title of ['Place',...stopEfforts.map(e=>e[0])]){
+  const th=make('th',title);th.setAttribute('scope','col');head.append(th)
+ }
+ table.append(head)
+ function choose(i,j){
+  for(const key of keys)key.setAttribute('aria-pressed',String(key===keys[i*5+j]))
+  const [title,place,effort,ref]=stopGuide(i,j)
+  el('soundTip').replaceChildren(make('h3',title),make('p',place),make('p',effort),make('small',ref))
+ }
+ rows.forEach((group,i)=>{
+  const tr=make('tr'),th=make('th',stopPlaces[i][0])
+  th.setAttribute('scope','row');tr.append(th)
+  Array.from(group).forEach((s,j)=>{
+   const td=make('td'),key=btn(s+'्',()=>choose(i,j))
+   key.lang='sa';key.setAttribute('aria-controls','soundTip')
+   keys.push(key);td.append(key);tr.append(td)
+  })
+  table.append(tr)
+ })
+ el('stopChart').append(table);choose(0,0)
+}
+buildStops()
+function showFirstExample(word,lesson,mode){
+ input.value=word
+ el('ending').value=''
+ view=mode
+ run(lesson)
+ if(mode==='sounds'){
+  const extra=data.sounds.find(t=>t.added)
+  if(extra)focusSound(null,extra)
+ }
+ el('display').scrollIntoView({block:'start'})
+}
+el('learnShiva').onclick=()=>showFirstExample('शिवा॑य','isolated','all')
+el('learnUrje').onclick=()=>showFirstExample('ऊर्जे','','sounds')
+for(const [id,explanation] of [
+ ['tryR','Keep रेफः single. Which consonant comes immediately after it?'],
+ ['tryK','Correct. अ + र् + क् + क् + अ. Say ककारः twice, then read अर्क again.'],
+ ['tryNeither','Look at अ followed by र्. Just as ज् follows र् in ऊर्जे, a consonant follows र् here. Try again.']
+])el(id).onclick=()=>{el('firstAnswer').textContent=explanation}
 const practice=[
  ['इ॒षे त्वो॒र्जे त्वा॑','Why is ओ still low after the first ए?','A word boundary always blocks svarita','The next ए is udātta',1,'Look past ओ to the next vowel.','block'],
  ['र्जे त्वा॑','Which sounds matter for the ordinary accent change?','The vowels ए and आ','The number of consonants between them',0,'Intervening consonants alone do not cancel the change.','follow'],

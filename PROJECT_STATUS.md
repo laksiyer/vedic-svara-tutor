@@ -1,3 +1,9 @@
+# Vedic Svara Tutor · H20a · 2026-12-21
+
+Begin with the stop chart. Compare क्, ख्, ग्, घ् and ङ्, then select ट् and त् to compare tongue position. Select any stop in an analysis to revisit the same explanation.
+
+Apply SvaraTutor-H20a-Update.zip over H20 (7c81d9b) or open website/public/varnakrama.html from the full package. Keep rudram-index.js alongside it. Start with शिवा॑य and ऊर्जे, try अर्क and use the analyzer. Sources and review lists now follow the practice area. The H20 oral review remains open. Publication stays with the owner.
+
 # Vedic Svara Tutor · H20 · 2026-12-21
 
 Apply SvaraTutor-H20-Update.zip to H19a (c274c60) or use SvaraTutor-H20-Full.zip alone. Open website/public/varnakrama.html alongside rudram-index.js. No build is needed for the standalone tool. The owner manages publication.

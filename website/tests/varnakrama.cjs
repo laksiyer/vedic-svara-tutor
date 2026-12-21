@@ -152,6 +152,20 @@ if(witness){
  }
  check(sums.verse===56&&sums.anu===11&&sums.check===9,'all 76 dividers')
 }
-console.log('H20 passed · 27 sections, five readings, pitch, held-out examples, isolation, source links, lessons and sound changes.')
+const chart=el('stopChart').children[0]
+check(chart.children.length===6,'five stop rows with headings')
+for(const [i,group] of rows.entries())for(const [j,s] of Array.from(group).entries()){
+ const key=chart.children[i+1].children[j+1].children[0]
+ key.onclick()
+ check(el('soundTip').children[0].textContent.includes(s+'्')&&el('soundTip').children[3].textContent.includes('2.'+(35+i)),'chart '+s)
+}
+el('learnShiva').onclick()
+check(data.lesson==='isolated'&&view==='all'&&data.vowelsOnly.map(t=>t.duration).join('/')==='१ मात्रा/२ मात्रे/१ मात्रा','intro vowel lengths')
+check(studyLine('names',true)==='शकार- इकार, वकार- आकार, यकार- अकाराः','intro name sequence')
+el('learnUrje').onclick()
+check(view==='sounds'&&data.sounds.map(literal).join('')==='ऊर्ज्ज्ए'&&proof.textContent.includes('14.4'),'intro doubling card')
+for(const id of ['tryR','tryNeither','tryK']){el(id).onclick();check(el('firstAnswer').textContent.startsWith('Correct')===(id==='tryK'),'intro quiz '+id)}
+check(proof.textContent.includes('जिह्वामध्यम्'),'chart linked to extra stop')
+console.log('H20a passed · 27 sections, five readings, pitch, held-out examples, isolation, source links, lessons and sound changes.')
 `
 vm.runInNewContext(harness+'\n'+app+'\n'+checks,{console,padaSource,witness:process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2],'utf8')):null})

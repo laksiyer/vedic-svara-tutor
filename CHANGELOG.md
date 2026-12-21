@@ -1,5 +1,12 @@
 # Change log
 
+## H20a · 2026-12-21
+
+- Added a 25-stop pronunciation chart, contact and breath exercises, and shared explanations on sound cards. Tests exercise each cell. SCHOLARLY_REVIEW.md records the teaching terminology.
+
+- website/public/varnakrama.html introduces the purpose of Varṇakrama, two guided examples, a question with feedback and a five-step reading guide. A shortcut goes directly to the analyzer.
+- website/tests/varnakrama.cjs checks both examples and all three answers. PROJECT_STATUS.md and CHANGELOG.md record the handover. The source index, pronunciation rules and SVR-021 review status are unchanged.
+
 ## H20 · 2026-12-21
 
 - website/public/varnakrama.html adds proposed duration, cluster comparisons, pause selection, nine review excerpts and rule cards.

@@ -1,5 +1,9 @@
 # Scholarly review
 
+## SVR-022 · H20a · Pronunciation introduction
+
+The questions about place and moving organ follow TP 2.33–39. The first row uses हनुमूलम् and जिह्वामूलम् from TP 2.35. The chart organizes the 25 stops by contact, voice, aspiration and nasality. See TP 2.8–11, 2.30, 2.40–45 and Vyāsa 392–414. The internal and external effort headings, simplified English labels and touch exercises are teaching aids. Vyāsa 409–410 also distinguishes degree of contact. The chart makes no change to SVR-021 or to the generated readings. The isolated example शिवा॑य retains its existing teaching context.
+
 ## SVR-021 · H20 · TS 4.5 · Timing and alternatives
 
 **Correction to SVR-019 and SVR-020.** The earlier extraction dropped the completely unmarked first line रुद्र रीरिषः ॥ in [TS 4.5.10.3](https://vedshala.org/taittiriya-samhita/4/5/10/3). It is present in both the continuous and pada sources. Comparing the full accented and plain streams in each of the 27 sections identified this one omission. The unchanged alignment generator now yields 2,903 vowels. The first five in this section continue the preceding accent flow. Historical vowel locations 71, 75 and 81 here become 76, 80 and 86. The source files and H19 records remain intact.
