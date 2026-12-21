@@ -1,5 +1,38 @@
 # Scholarly review
 
+## SVR-019 · H18 · Audit of TS 4.5
+
+The 351 gaps in SVR-018 now have the following proposed primary explanations.
+These counts describe changes from H17. They do not certify recitation.
+
+| Correspondence | Positions | Evidence |
+| --- | ---: | --- |
+| अः → ओ | 205 | TP 9.7–8 and Vyāsa 206. Check TP 11 for a following अ |
+| Two vowels into one | 31 | TP 10.1–7 and Vyāsa 240–244 |
+| ए → अय् → अ | 6 | TP 9.11–13, 10.19 and Vyāsa 231, 234–235 |
+| Pada apparatus | 100 | 91 use the separated member, 9 infer a possible pre-iti ending |
+| Length | 6 | TP 3.1, 3.8–10 and Vyāsa 102, 121–126. Check the individual contexts |
+| Changed surrounding consonants | 2 | TP 5.22, 5.34, 14.1, 14.5 and Vyāsa 161, 337, 343–344 |
+| Exact vowel recovered by realignment | 1 | Source comparison only |
+
+Nine previously single-sided links now include both padas. The DP uses
+sound correspondences and neighbouring context. It never imports a pada
+accent through vowel coalescence. A score, apparatus reversal or source
+match is an editorial operation. The cited rules explain sound changes.
+Check the two source strings on each card. No pāṭha decision is teacher-certified.
+
+Across all 27 complete sections the 2,898 proposals include 24 marked
+for explicit length or iti review. Eight vowel accents remain unresolved.
+The existing generator also flags 492 sound-rule review events, including
+cluster and nasal decisions. TP 21.6 and Vyāsa 316–317 motivate retaining
+the nasal sign and using its context. Verify the actual delivery orally.
+For partial passages context can change these totals. See SVR-018 for
+regeneration. All 44 VedaVMS Padam with Vaakyam links returned PDFs.
+The linked PDFs have not been converted into an offline seven-kāṇḍa corpus.
+
+The पाठक्रमदर्शिनी grouped numbers derive from the existing excerpts.
+They preserve the original limits on illustrative divisions and omit iti.
+
 ## SVR-018 · H17 · TS 4.5 · Machine alignment for review
 
 The 27 TS 4.5 sections use the local Baraha pada records with rudram.txt

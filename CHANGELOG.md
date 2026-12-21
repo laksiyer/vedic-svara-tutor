@@ -1,5 +1,17 @@
 # Change log
 
+## H18 · 2026-12-20
+
+- website/tools/rudram-index.cjs and website/public/rudram-index.js handle
+  coalescence, visarga, iti apparatus, length and consonant contexts.
+- website/public/varnakrama.html adds per-vowel evidence, nasal context
+  and a seven-kāṇḍa directory of 44 VedaVMS PDFs.
+- website/tests/varnakrama.cjs checks source cards, both contributors
+  to coalescence and five output modes when the witness is supplied.
+- website/src/AdvancedLessons.tsx shows all ten existing opening patterns
+  as grouped numbers synchronized with playback and prediction.
+- PROJECT_STATUS.md, SCHOLARLY_REVIEW.md and this log record the handover.
+
 ## H17 · 2026-12-20
 
 - website/public/varnakrama.html uses a common analysis for all five

@@ -1,3 +1,16 @@
+# Vedic Svara Tutor · H18 · 2026-12-20
+
+Open website/public/varnakrama.html with its adjacent rudram-index.js.
+Overlay H18-Update on H17 (5ee6be6) or use SvaraTutor-H18-Full.zip.
+Try नमो भवाय च रुद्राय च and expand सन्धिः. For the separate पाठक्रमदर्शिनी
+select a पाठ and follow the grouped digits. Prediction hides future digits.
+
+SVR-019 records the scope of the 2,898 proposed links. Check the 24
+reconstructions flagged for length or iti and the eight unresolved accent
+positions first. Source PDFs cover seven kāṇḍas. Local lookup covers TS 4.5.
+Run node tests/varnakrama.cjs and npm run build from website.
+The owner handles Git commits and publication.
+
 # Vedic Svara Tutor · H17 · 2026-12-20
 
 Open website/public/varnakrama.html with rudram-index.js alongside it.
