@@ -1,5 +1,9 @@
 # Change log
 
+## H20b · 2026-12-21
+
+Updated website/public/varnakrama.html and website/tests/varnakrama.cjs for the Rudram accents, joined श्श spelling, compatible partial accent input, consonant affiliation and separate review notes. Updated PROJECT_STATUS.md, CHANGELOG.md and SCHOLARLY_REVIEW.md. Original source readings and the generated index are unchanged.
+
 ## H20a · 2026-12-21
 
 - Added a 25-stop pronunciation chart, contact and breath exercises, and shared explanations on sound cards. Tests exercise each cell. SCHOLARLY_REVIEW.md records the teaching terminology.

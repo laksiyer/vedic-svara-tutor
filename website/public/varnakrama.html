@@ -117,6 +117,7 @@ select{max-width:100%;font:inherit;color:inherit;background:#fffdf6;border:1px s
 .firstSteps button{margin-top:auto;align-self:start}
 .splitWord,.doubleWord{display:grid;align-items:center;background:#e6efea;color:#174949;padding:12px 6px;border-radius:12px;margin:0 0 14px;min-height:104px}
 .splitWord{grid-template-columns:repeat(3,1fr);text-align:center;font-size:1.25rem}
+.splitWord{overflow-wrap:anywhere;font-size:clamp(.97rem,3.9vw,1.12rem)}
 .splitWord b{display:block;font-size:1.65rem}
 .splitWord div+div{border-left:1px solid #b8cec3}
 .doubleWord div{display:flex;align-items:center;justify-content:space-evenly;gap:6px;flex-wrap:wrap}
@@ -175,7 +176,7 @@ select{max-width:100%;font:inherit;color:inherit;background:#fffdf6;border:1px s
 <p>Hold your palm in front of your mouth. Alternate <b>क and ख</b>. The stronger puff in ख is <b>महाप्राण</b>. The smaller puff in क is <b>अल्पप्राण</b>.</p>
 <p>Rest two fingers lightly on your throat. Alternate <b>क and ग</b>. Listen for the vibration of ग् (<b>घोष</b>) at the start. क् is <b>अघोष</b>. The vowel अ that follows is voiced in both.</p>
 </details>
-<details><summary>What about श्, व् and य् in शिवा॑य?</summary>
+<details><summary>What about श्, व् and य् in शि॒वाय॑?</summary>
 <p><b>श् · ऊष्मा</b> The middle of the tongue approaches the palate. Leave room for air to hiss. Compare the closure in च्.</p>
 <p><b>व् · अन्तस्था</b> Bring the lower lip toward the upper teeth. Compare प्, where both lips close.</p>
 <p><b>य् · अन्तस्था</b> Raise the middle of the tongue toward the palate and glide into the vowel.</p>
@@ -190,17 +191,18 @@ select{max-width:100%;font:inherit;color:inherit;background:#fffdf6;border:1px s
 <div class="firstSteps">
 <article aria-labelledby="firstTitle">
 <small>01 · Name each sound</small>
-<h2 id="firstTitle" lang="sa">शिवा॑य</h2>
-<p>Say the three syllables. Read down each column to find the consonant and its vowel.</p>
+<h2 id="firstTitle" lang="sa">शि॒वाय॑</h2>
+<p><span lang="sa">शि॒वाय॑ च शि॒वत॑राय च॒</span> · TS 4.5.8.1</p>
+<p>Say the three syllables of the first word. Read down each column to find the consonant and its vowel.</p>
 <div class="splitWord" lang="sa">
-<div><b>शि</b><span>श् + इ</span></div>
-<div><b>वा॑</b><span>व् + <strong>आ</strong></span></div>
-<div><b>य</b><span>य् + अ</span></div>
+<div><b>शि॒</b><span>श् + इ</span><br>अनुदात्तः</div>
+<div><b>वा</b><span>व् + <strong>आ</strong></span><br>उदात्तः</div>
+<div><b>य॑</b><span>य् + अ</span><br>स्वरितः</div>
 </div>
-<p>In शि, you say श् first, even though ि appears on the left. In वा॑, the long आ takes two mātrās. The vowels इ and अ take one each.</p>
+<p>In शि, you say श् first, even though ि appears on the left. In वा, the long आ takes two mātrās. The vowels इ and अ take one each.</p>
 <small>Say the names aloud</small>
 <p class="sayIt" lang="sa">शकार- इकार, वकार- आकार, यकार- अकाराः</p>
-<p>Start with the names alone. The next reading adds the accents.</p>
+<p>The lower mark belongs to इ, the unmarked आ carries the udātta, and the raised mark belongs to the final अ. Continue into च without a word-final pause.</p>
 <button id="learnShiva">See all five readings →</button>
 </article>
 <article aria-labelledby="secondTitle">
@@ -264,7 +266,7 @@ select{max-width:100%;font:inherit;color:inherit;background:#fffdf6;border:1px s
 <section id="input">
 <h2>Try a Rudram passage</h2>
 <p>Paste a continuous passage with or without accents, or start with नमः शिवाय च शिवतराय च. Choose शुद्धवर्णक्रमः to focus on the names first.</p>
-<div class="bar"><label for="verse"><strong>संहितापाठः · Devanāgarī</strong></label><small>H20a · Study draft</small></div>
+<div class="bar"><label for="verse"><strong>संहितापाठः · Devanāgarī</strong></label><small>H20b · Study draft</small></div>
 <textarea id="verse" rows="2" spellcheck="false" placeholder="इ॒षे त्वो॒र्जे त्वा॑ ।"></textarea>
 <div id="marks" class="bar" aria-label="Accent signs">
  <span>स्वरचिह्नानि</span>
@@ -273,7 +275,7 @@ select{max-width:100%;font:inherit;color:inherit;background:#fffdf6;border:1px s
  <button data-sign="᳚" title="Add two upper strokes at the cursor">अ᳚ · दीर्घस्वरितः</button>
  <button data-sign="" title="Remove the adjacent accent mark">Remove sign</button>
 </div>
-<div class="bar"><div class="bar"><button id="rudram" class="primary">रुद्रम् · नमः शिवाय च शिवतराय च</button><button id="shiva" lang="sa">शिवा॑य</button><button id="prajapati" lang="sa">प्रजापतिः</button><button id="example">TS 1.1.1 · स्वराः</button><button id="artha">अर्थ</button><button id="agni">अग्नि</button><button id="clear">Clear</button></div><button class="primary" id="run">वर्णक्रमः · Analyze →</button></div>
+<div class="bar"><div class="bar"><button id="rudram" class="primary">रुद्रम् · नमः शिवाय च शिवतराय च</button><button id="shiva" lang="sa">शि॒वाय॑</button><button id="prajapati" lang="sa">प्रजापतिः</button><button id="example">TS 1.1.1 · स्वराः</button><button id="artha">अर्थ</button><button id="agni">अग्नि</button><button id="clear">Clear</button></div><button class="primary" id="run">वर्णक्रमः · Analyze →</button></div>
 <p>Use the continuous reading with its existing marks. Spaces stay visible. The analysis runs on your device.</p>
 </section>
 <div role="status" id="message"></div>
@@ -438,6 +440,38 @@ function boundaryAt(blocks,j){
  return 'verse'
 }
 function matchSource(raw,choice){
+ const exact=matchSpelling(raw,choice)
+ if(exact.hits.length||exact.conflict)return exact
+ // TP 9.2, 9.5. Match the visarga spelling only if the full passage agrees.
+ // A change of spelling changes the number of code points, so restore the
+ // entered consonants after applying the witness offsets to the lookup text.
+ const joins=[]
+ const lookup=raw.replace(/श्\s*श/g,(part,at)=>{
+  joins.push({part,number:raw.slice(0,at).split('ः').length-1+joins.length})
+  return 'ः श'
+ })
+ if(!joins.length)return exact
+ const match=matchSpelling(lookup,choice)
+ for(const hit of match.hits){
+  const witness=markedText(lookup,hit)
+  let n=0
+  const reading=witness.replace(/ः(\s*श)?/g,part=>{const i=n++;return joins.find(j=>j.number===i)?.part||part})
+  hit.variant={witness,reading}
+ }
+ return match
+}
+function agreesWithWitness(raw,positions){
+ const clean=s=>s.replace(/ः([॒॑᳚])/g,'$1ः').replace(/[\s।॥\u200c\u200d]/g,'')
+ const supplied=clean(raw)
+ const expected=clean(markedText(raw.replace(/[॒॑᳚]/g,''),{positions}))
+ let i=0
+ for(const c of expected){
+  if(c===supplied[i])i++
+  else if(!/[॒॑᳚]/.test(c))return false
+ }
+ return i===supplied.length
+}
+function matchSpelling(raw,choice){
  const plain=raw.replace(/[॒॑᳚\s\u200c\u200d]/g,'').replace(/[।॥]+$/,'')
  const typed=splitSounds(raw).filter(t=>t.k==='v')
  if(typeof rudramIndex==='undefined'||!plain||typed.length<2)return {hits:[]}
@@ -461,7 +495,7 @@ function matchSource(raw,choice){
    labels.add(section.ref)
    for(const [mark,p,pm,kind,other,review,pair,restored,prefix,lengthRule] of links)tones.push({mark,p,pm,kind,other,review,pair,restored,prefix,lengthRule,section})
    if(offset===plain.length&&tones.length===typed.length){
-    if(typed.some((t,k)=>t.mark&&t.mark!==tones[k].mark)||(/[॒॑᳚]/.test(raw)&&markedText(raw,{positions}).replace(/[\s।॥]/g,'')!==markedText(raw.replace(/[॒॑᳚]/g,''),{positions}).replace(/[\s।॥]/g,''))){conflict=true;break}
+    if(typed.some((t,k)=>t.mark&&t.mark!==tones[k].mark)||(/[॒॑᳚]/.test(raw)&&!agreesWithWitness(raw,positions))){conflict=true;break}
     const previous=blocks[i-1]?.word,next=blocks[j+1]?.word
     hits.push({boundaries,edgeType:boundaryAt(blocks,j+1),edgeMark:blocks[j+1]?.word,nextPada:id+1===section.words.length&&blocks[j+1]?.section.ref.split('.')[2]===section.ref.split('.')[2]?blocks[j+1].section.d[0]:null,key,positions,refs:[...labels],tones,before:Array.isArray(previous)?previous[2].at(-1)?.[0]:null,after:Array.isArray(next)?next[2][0]?.[0]:null})
    }
@@ -473,7 +507,7 @@ function matchSource(raw,choice){
 function markedText(raw,hit){
  const display=x=>x.replace(/ः([॒॑᳚])/g,'$1ः')
  if(!hit)return display(raw)
- if(/[॒॑᳚]/.test(raw))return display(raw)
+ raw=raw.replace(/[॒॑᳚]/g,'')
  const offsets=new Map(hit.positions)
  let i=0
  return display(Array.from(raw,c=>/[\s\u200c\u200d]/.test(c)?c:c+(offsets.get(++i)||'')).join(''))
@@ -667,7 +701,7 @@ function grammarNote(host){
  d.append(make('summary','विभक्तिः कुत्र? · Why does only the last name end in आः?'),
   make('p','शकार- इकार, वकार- आकार, यकार- अकाराः','line'),
   make('p','शकारः । इकारः । वकारः । आकारः । यकारः । अकारः ।','line'),
-  make('p','Compare the isolated exercise शिवा॑य with the six names pronounced individually. श् + अ + कार gives शकार. इ + कार gives इकार. The extra अ helps name श्. It adds no vowel to शि.'),
+  make('p','Compare the Rudram word शि॒वाय॑ with the six names pronounced individually. श् + अ + कार gives शकार. इ + कार gives इकार. The extra अ helps name श्. It adds no vowel to शि.'),
   make('p','The first line preserves a teaching convention. The final आः looks like a nominative plural for the whole list. An इतरेतरद्वन्द्व is one possible analysis. Ordinary sandhi would join शकार + इकार as शकारेकार. The displayed separators alone cannot establish how a teacher voices the junction.'),
   make('p','Vyāsaśikṣā 367–368 specifies the names to use. Neither this passage nor TP 1.16–19 prescribes the case endings of the list. The Rudram exercise follows the same display convention provisionally.'))
  compare(d,'name');host.append(d)
@@ -683,7 +717,7 @@ function timeReading(sounds,match,lesson,ending){
  const units=sounds.filter(isUnit),last=units.at(-1)
  const tail=sounds.at(-1)
  const edge=match.hit
- const auto=lesson==='isolated'?'pada':edge?.edgeType&&(tail?.k!=='pause'||tail.s===edge.edgeMark)?edge.edgeType:''
+ const auto=edge?.edgeType&&(tail?.k!=='pause'||tail.s===edge.edgeMark)?edge.edgeType:''
  let countV=0
  const final=ending==='continue'?'':endRules[ending]?ending:auto
  for(const [i,t] of sounds.entries()){
@@ -777,7 +811,7 @@ function timingPanel(host){
 function analyse(raw,lesson='',choice='',expanded=false,ending=''){
  const guided=!!lesson
  const match=guided?{hits:[]}:matchSource(raw,choice)
- const reading=markedText(raw,match.hit)
+ const reading=match.hit?.variant?.reading||markedText(raw,match.hit)
  const source=splitSounds(reading),sounds=[],notes=[]
  let word=0
  for(const t of source){if(['space','pause'].includes(t.k))word++;t.word=word}
@@ -896,6 +930,15 @@ function analyse(raw,lesson='',choice='',expanded=false,ending=''){
  }
  for(const [i,t] of sounds.entries()){
   if(!t.nasalRule&&t.k==='c'&&sounds[i+1]?.k==='c'&&sounds[i+2]?.k==='v'&&'यरलव'.includes(sounds[i+1].s)&&t.s!==sounds[i+1].s)t.limb=sounds[i+2]
+  // TP 21.4 and 21.7. In a sibilant + stop + glide group the
+  // initial sibilant belongs back, the dissimilar stop goes with the glide.
+  if(t.k==='c'&&'शषस'.includes(t.s)&&sounds[i-1]?.k==='v'&&row(sounds[i+1]?.s)){
+   const stop=i+(sounds[i+1].added?2:1)
+   if(row(sounds[stop]?.s)&&'यव'.includes(sounds[stop+1]?.s)&&sounds[stop+2]?.k==='v'){
+    t.limb=sounds[i-1]
+    if(sounds[i+1].added)sounds[i+1].limb=t.limb
+   }
+  }
   if(t.realized&&t.nasalRule&&sounds[i-1]?.k==='v')t.limb=sounds[i-1]
   if(soundProfiles[t.s])t.detail=soundProfiles[t.s][0]
  }
@@ -1015,7 +1058,7 @@ function studyLine(mode,spoken=false){
   let name=recitalName(t)
   if(t===last&&t.k==='v'&&units.length>2&&['names','accent'].includes(mode))name+='ाः'
   fields.push(t.added||t.changed?'['+name+']':name)
-  if(t.events?.some(e=>e.review))fields.push('(?)')
+
   if(['length','limb','profile'].includes(mode)){
    if(t.rest==='check')fields.push('[विरामः?]')
    else if(t.rest)fields.push(endRules[t.rest][2]+(t===last?(/[।॥]/.test(data.sounds.at(-1)?.s)?' विरामः':' विरामः ।'):' विराम'))
@@ -1024,7 +1067,7 @@ function studyLine(mode,spoken=false){
   if(spoken&&t.k==='v'&&pieces.at(-1)?.endsWith('-'))pieces[pieces.length-1]+=' '+phrase
   else pieces.push(phrase+(spoken&&t.k==='c'&&t.limb&&t.sourceIndex<t.limb.sourceIndex?'-':''))
  }
- if(spoken)return pieces.join(', ').replace(/विराम, /g,'विराम\n').replace(/, \n, /g,'\n').replace(/, ([।॥])/g,' $1').replace(/-, /g,'- ')
+ if(spoken)return pieces.join(', ').replace(/, \n, /g,'\n').replace(/विराम, /g,'विराम\n').replace(/, ([।॥])/g,' $1').replace(/-, /g,'- ')
  return pieces.join(' · ')
 }
 function vakya(target,text,draft=false){
@@ -1034,9 +1077,10 @@ function vakya(target,text,draft=false){
   try{await navigator.clipboard.writeText(text);b.textContent='Copied'}
   catch{window.getSelection().selectAllChildren(line);b.textContent='Selected · Ctrl/Cmd+C'}
  })
- bar.append(make('strong',draft?'पाठवाक्यम् · Draft':'पाठवाक्यम्'),copy)
+ bar.append(make('strong',draft?'पाठवाक्यम् · Draft'+(data.notes.some(e=>e.review)?' · Review above':''):'पाठवाक्यम्'),copy)
  block.append(bar,line);target.append(block)
 }
+// Historical transcription for a different accent pattern. Excluded from Rudram results.
 const referencePhrases=[
  'विवृतकण्ठोत्थित विवाराऽघोष महाप्राणाख्य बाह्यप्रयत्नविशिष्ट श्वासध्वनिजनित, तालुस्थान, विवृत जिह्वामध्यकरण विवृत प्रयत्न अर्धमात्रिक, पराङ्गभूत, वायुदेवताक, शूद्रजातिक, ‘शकार’',
  'संवृतकण्ठोत्थित संवाराख्य बाह्यप्रयत्नसहित-नादध्वनिजनित, तालुस्थान, अत्युपसंहतकल्प ओष्ठसहित-जिह्वामध्यकरण, विवृतप्रयत्न, एकमात्रिक, भूमिदेवताक ब्राह्मणजातिक सत्त्वगुणसहित तर्जन्यङ्गुलि मध्यरेखान्यासयोग्य, शरीरायाम रूक्षीकृत गलबिलविनिस्सृत परुषध्वनिक अजाकृत तुल्य गान्धारस्वर हेतुभूत मूर्धस्थानोत्पन्न ‘उदात्तस्वर’ गुणक, अग्निदेवताक, ब्राह्मणजातिक, ‘इकार’',
@@ -1076,13 +1120,25 @@ function drawReading(){
  host.hidden=view!=='all'&&!modeName[view]
  if(host.hidden)return ''
  const output=[]
+ const pending=data.notes.filter(e=>e.review)
+ if(pending.length){
+  const choices=make('details')
+  choices.open=pending.length<=3
+  choices.append(make('summary','Review before reciting · '+pending.length+' pronunciation choices'))
+  for(const note of pending){
+   choices.append(btn(literal(note.t)+' · '+(rules[note.rule]?.[0]||'Sign'),()=>{
+    focusSound(null,note.t,[note]);proof.scrollIntoView({block:'nearest'})
+   }),make('p',note.why))
+  }
+  host.append(choices)
+ }
  for(const mode of modes){
   host.append(make('h3',modeName[mode],'readingTitle'))
   const rec=studyLine(mode,true)
   vakya(host,rec,true)
   output.push(modeName[mode]+'\n'+rec)
  }
- host.append(make('p','Draft · Check ? and bracketed sounds. Line breaks show spaces. Select the ending above when known.','note'))
+ host.append(make('p','Draft · Brackets indicate supplied sounds or unresolved details. Review the choices below before reciting.','note'))
  timingPanel(host)
  sourcePanel(host)
  if(modes.includes('names')||modes.includes('accent'))grammarNote(host)
@@ -1092,12 +1148,6 @@ function drawReading(){
  host.append(evidence)
  if(modes.includes('profile')){
   genericProfiles(host)
-  if(data.lesson==='isolated'){
-   const d=make('details')
-   d.append(make('summary','Darśikā · Compare the transcribed example'),make('p','Reference only. Check रूक्षीकृत against the original.'))
-   for(const phrase of referencePhrases)d.append(make('p',phrase,'line'))
-   host.append(d)
-  }
  }
  return output.join('\n\n')
 }
@@ -1132,7 +1182,7 @@ function draw(){
   }
   if((view==='profile'||view==='all'))rec+=' · '+(t.accent||t.limb?.accent||'अनिर्णीतः')+' · '+(t.duration||'Review')+' · '+affiliation(t)+(t.detail?' · '+t.detail:'')
   if(t.added||t.changed)rec='['+rec+']'
-  if(t.events?.some(e=>e.review))rec+=' (?)'
+
   button.title=t.added?'Supplied by rule':t.events?.length?'Inspect this decision':'Inspect this sound'
   box.append(button);parts.push(rec);prior=true
  }
@@ -1182,6 +1232,8 @@ function run(lesson='',choice=''){
  el('source').textContent=data.reading
  el('reading').hidden=false
  el('reading').textContent=data.match.hit?'TS '+data.match.hit.refs.join(' / ')+' · Matching witness. The typed text is unchanged.':data.guided?'Isolated teaching example · Check the accent in its own context.':'Study draft · '+data.vowelsOnly.filter(t=>t.accent==='अनिर्णीतः').length+' unresolved accents'
+ if(data.match.hit?.variant)el('reading').textContent='TS '+data.match.hit.refs.join(' / ')+' · Indexed reading '+data.match.hit.variant.witness+' · Your श्श spelling is retained. Compare TP 9.2 and 9.5.'
+ if(data.match.hit&&/[॒॑᳚]/.test(raw)&&data.reading!==markedText(raw,null))el('reading').textContent+=' Missing signs supplied from the matching text.'
  teach(data.source)
  const count=data.notes.filter(x=>x.review).length
  el('message').textContent='Study draft · '+data.sounds.filter(t=>['c','v','extra'].includes(t.k)).length+' varṇas · '+data.sounds.filter(x=>x.added).length+' added · '+count+' rule checks · '+data.vowelsOnly.filter(t=>t.accent==='अनिर्णीतः').length+' unresolved accents'
@@ -1218,7 +1270,7 @@ for(const button of document.querySelectorAll('[data-sign]'))button.onclick=()=>
  input.focus();reset()
 }
 el('rudram').onclick=()=>{input.value='नमः शिवाय च शिवतराय च';view='all';run()}
-el('shiva').onclick=()=>{input.value='शिवा॑य';view='all';run('isolated')}
+el('shiva').onclick=()=>{input.value='शि॒वाय॑';view='all';run()}
 el('prajapati').onclick=()=>{input.value='प्र॒जाप॑तिः';view='names';run('prajapati')}
 el('example').onclick=()=>{input.value=opening;view='accent';run('opening')}
 for(const [id,word] of [['artha','अर्थ'],['agni','अग्नि']]){
@@ -1227,7 +1279,7 @@ for(const [id,word] of [['artha','अर्थ'],['agni','अग्नि']]){
 el('clear').onclick=()=>{input.value='';el('ending').value='';el('breaks').replaceChildren();reset();input.focus()}
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;el('copy').textContent='Copy this view';draw()}
 el('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText('वर्णक्रमः · Study draft\n'+el('source').textContent+'\n'+copyText+'\n'+el('message').textContent+'\n[ ] supplied · (?) review');el('copy').textContent='Copied'}
+ try{await navigator.clipboard.writeText('वर्णक्रमः · Study draft\n'+el('source').textContent+'\n'+copyText+'\n'+el('message').textContent+'\n[ ] supplied or unresolved · see review notes');el('copy').textContent='Copied'}
  catch{el('continuous').open=true;window.getSelection().selectAllChildren(el('sequence'));el('copy').textContent='Selected · Press Ctrl/Cmd+C'}
 }
 
@@ -1288,7 +1340,7 @@ function showFirstExample(word,lesson,mode){
  }
  el('display').scrollIntoView({block:'start'})
 }
-el('learnShiva').onclick=()=>showFirstExample('शिवा॑य','isolated','all')
+el('learnShiva').onclick=()=>showFirstExample('शि॒वाय॑','','all')
 el('learnUrje').onclick=()=>showFirstExample('ऊर्जे','','sounds')
 for(const [id,explanation] of [
  ['tryR','Keep रेफः single. Which consonant comes immediately after it?'],

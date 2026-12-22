@@ -1,5 +1,11 @@
 # Scholarly review
 
+## SVR-023 · H20b · TS 4.5.8.1–2
+
+Supersedes the introductory isolated reading in SVR-022. In शि॒वाय॑ च शि॒वत॑राय च॒ the first three vowel pitches are anudātta, udātta and svarita. Both shortcuts use the matching TS 4.5.8.1 passage without an automatic isolated ending. The previous transcription remains historical and is excluded from the lesson.
+
+When direct matching fails, test श्श against ः श (TP 9.2 and 9.5). Require agreement across the whole selection and every supplied sign. Show the witness separately. In ष्प्य the initial ष् belongs to the earlier vowel and प् before य् to the following one (TP 21.4, 21.7). The insertion after ष् remains a separate choice under TP 14.9–11 and Vyāsa 351–352. Bracketed unknown values still require review. The H20 oral review remains open.
+
 ## SVR-022 · H20a · Pronunciation introduction
 
 The questions about place and moving organ follow TP 2.33–39. The first row uses हनुमूलम् and जिह्वामूलम् from TP 2.35. The chart organizes the 25 stops by contact, voice, aspiration and nasality. See TP 2.8–11, 2.30, 2.40–45 and Vyāsa 392–414. The internal and external effort headings, simplified English labels and touch exercises are teaching aids. Vyāsa 409–410 also distinguishes degree of contact. The chart makes no change to SVR-021 or to the generated readings. The isolated example शिवा॑य retains its existing teaching context.

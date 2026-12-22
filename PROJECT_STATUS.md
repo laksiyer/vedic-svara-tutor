@@ -1,3 +1,7 @@
+# Vedic Svara Tutor · H20b · 2026-12-21
+
+Apply SvaraTutor-H20b-Update.zip over H20a (cb51b9a) or open website/public/varnakrama.html beside rudram-index.js from the full ZIP. Start with शि॒वाय॑ from TS 4.5.8.1. Try नम॒श्शष्प्या॑य च॒ and compare the visarga spelling in the source panel. Review choices are separate from the recitable line. See SVR-023. Owner handles publication.
+
 # Vedic Svara Tutor · H20a · 2026-12-21
 
 Begin with the stop chart. Compare क्, ख्, ग्, घ् and ङ्, then select ट् and त् to compare tongue position. Select any stop in an analysis to revisit the same explanation.

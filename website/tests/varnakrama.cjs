@@ -45,9 +45,9 @@ el('shiva').onclick()
 check(view==='all'&&box.hidden,'all readings by default')
 const spoken=el('recite').children.filter(x=>x.className==='vakya')
 check(spoken.length===5,'five recitation blocks')
-check(spoken[1].children[1].textContent==='शकार- उदात्त इकार, वकार- अल्पतरप्रयत्न तैरोव्यञ्जन स्वरित आकार, यकार- प्रचय अकाराः','spoken accent')
+check(spoken[1].children[1].textContent==='शकार- अनुदात्त इकार, वकार- उदात्त आकार, यकार- अल्पतरप्रयत्न तैरोव्यञ्जन स्वरित अकाराः','spoken accent')
 check(spoken[3].children[1].textContent.split('\n').length===3,'three timed lines')
-check(data.vowelsOnly.map(v=>v.accent).join('/')==='उदात्तः/स्वरितः/प्रचयः','isolated')
+check(data.vowelsOnly.map(v=>v.accent).join('/')==='अनुदात्तः/उदात्तः/स्वरितः','TS 4.5.8.1')
 for(const example of ['example','prajapati','artha','agni']){
  el(example).onclick()
  for(const mode of ['names','accent','length','limb','profile','all']){
@@ -160,12 +160,22 @@ for(const [i,group] of rows.entries())for(const [j,s] of Array.from(group).entri
  check(el('soundTip').children[0].textContent.includes(s+'्')&&el('soundTip').children[3].textContent.includes('2.'+(35+i)),'chart '+s)
 }
 el('learnShiva').onclick()
-check(data.lesson==='isolated'&&view==='all'&&data.vowelsOnly.map(t=>t.duration).join('/')==='१ मात्रा/२ मात्रे/१ मात्रा','intro vowel lengths')
+check(data.match.hit?.refs[0]==='4.5.8.1'&&!data.final&&view==='all'&&data.vowelsOnly.map(t=>t.duration).join('/')==='१ मात्रा/२ मात्रे/१ मात्रा','intro vowel lengths')
 check(studyLine('names',true)==='शकार- इकार, वकार- आकार, यकार- अकाराः','intro name sequence')
 el('learnUrje').onclick()
 check(view==='sounds'&&data.sounds.map(literal).join('')==='ऊर्ज्ज्ए'&&proof.textContent.includes('14.4'),'intro doubling card')
 for(const id of ['tryR','tryNeither','tryK']){el(id).onclick();check(el('firstAnswer').textContent.startsWith('Correct')===(id==='tryK'),'intro quiz '+id)}
 check(proof.textContent.includes('जिह्वामध्यम्'),'chart linked to extra stop')
-console.log('H20a passed · 27 sections, five readings, pitch, held-out examples, isolation, source links, lessons and sound changes.')
+check(!analyse('शिवा॑य').match.hit,'reject old accent')
+for(const sample of ['नम॒श्शष्प्या॑य च॒','नमश्शष्प्याय च','नम॒श्शष्प्या॑य च','नम॒ः शष्प्या॑य च॒']){
+ input.value=sample;view='all';run()
+ check(data.match.hit?.refs[0]==='4.5.8.2'&&input.value===sample,'source and typed variant')
+ check(data.vowelsOnly.map(v=>v.accent).join('/')==='उदात्तः/अनुदात्तः/उदात्तः/स्वरितः/प्रचयः/अनुदात्तः','variant pitch')
+ check(data.notes.some(n=>n.rule==='spiral'&&n.review),'oral question retained')
+ check(Object.keys(modeName).every(k=>!studyLine(k,true).includes('?')),'five clean readings')
+ if(sample.includes('श्श'))check(data.reading==='नम॒श्शष्प्या॑य च॒','preserve joined spelling')
+}
+check(!analyse('नम॑श्शष्प्या॑य च॒').match.hit,'reject conflicting joined accent')
+console.log('H20b passed · 27 sections, five readings, pitch, held-out examples, isolation, source links, lessons and sound changes.')
 `
 vm.runInNewContext(harness+'\n'+app+'\n'+checks,{console,padaSource,witness:process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2],'utf8')):null})
